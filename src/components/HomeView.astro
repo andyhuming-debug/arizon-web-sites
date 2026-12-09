@@ -4,7 +4,7 @@ import AdSlot from './AdSlot.astro';
 import LeadCtaBox from './LeadCtaBox.astro';
 import { currentSite, getLangPrefix } from '../config/sites';
 import { UI_TEXT, type LangCode } from '../i18n/ui';
-import { DEFAULT_HUHUI_DATA, type HuhuiSiteData } from '../pages/api/huhui';
+import { DEFAULT_HUHUI_DATA } from '../data/huhuiDefault';
 
 interface Props {
   lang: LangCode;
@@ -13,17 +13,6 @@ const { lang } = Astro.props;
 const t = UI_TEXT[lang];
 const prefix = getLangPrefix(lang);
 const isHuhui = currentSite.id === 'huhuitech';
-
-let huhuiData: HuhuiSiteData = DEFAULT_HUHUI_DATA;
-if (isHuhui) {
-  try {
-    const kv = (Astro.locals as any)?.runtime?.env?.HUHUI_KV;
-    if (kv) {
-      const saved = await kv.get('site_data', 'json');
-      if (saved) huhuiData = saved as HuhuiSiteData;
-    }
-  } catch {}
-}
 
 const badgeText =
   currentSite.id === 'tm'
@@ -44,13 +33,12 @@ const heroTitle =
     : t.hero.titleHuhui;
 
 const siteCards = t.cards[currentSite.id];
-const telHref = `tel:${huhuiData.phone.replace(/\s+/g, '')}`;
 ---
 
 <BaseLayout title={t.nav.home} lang={lang}>
-  {isHuhui && huhuiData.notice && (
-    <div class="mb-6 px-4 py-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-sm flex items-center justify-between gap-3">
-      <span>📢 <strong>服务公告：</strong>{huhuiData.notice}</span>
+  {isHuhui && (
+    <div id="huhuiNoticeBar" class="mb-6 px-4 py-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-sm flex items-center justify-between gap-3">
+      <span>📢 <strong>服务公告：</strong><span id="huhuiNoticeText">{DEFAULT_HUHUI_DATA.notice}</span></span>
       <a href="/qrcode" class="text-xs font-semibold text-sky-700 underline shrink-0">扫码分享</a>
     </div>
   )}
@@ -68,11 +56,12 @@ const telHref = `tel:${huhuiData.phone.replace(/\s+/g, '')}`;
     <div class="flex flex-wrap gap-4">
       {isHuhui ? (
         <a
-          href={telHref}
+          id="huhuiHeroPhoneBtn"
+          href="tel:13970205868"
           class="px-6 py-3 rounded-lg text-white font-semibold shadow-sm hover:opacity-90 transition"
           style={`background-color: ${currentSite.primaryColor}`}
         >
-          📞 立即致电胡晖：{huhuiData.phone}
+          📞 立即致电胡晖：{DEFAULT_HUHUI_DATA.phone}
         </a>
       ) : (
         <a
@@ -110,18 +99,15 @@ const telHref = `tel:${huhuiData.phone.replace(/\s+/g, '')}`;
     </div>
   </section>
 
-  {isHuhui && huhuiData.cases.length > 0 && (
+  {isHuhui && (
     <section class="mt-10">
       <div class="flex items-center justify-between mb-4">
         <h2 class="text-2xl font-bold text-slate-900">最新维修与商显工程实录</h2>
         <a href="/articles" class="text-sm font-medium text-sky-700 hover:underline">查看全部 →</a>
       </div>
-      <div class="grid md:grid-cols-2 gap-6">
-        {huhuiData.cases.slice(0, 4).map((item) => (
+      <div id="huhuiHomeCases" class="grid md:grid-cols-2 gap-6">
+        {DEFAULT_HUHUI_DATA.cases.slice(0, 4).map((item) => (
           <article class="bg-white rounded-xl border border-slate-100 shadow-sm overflow-hidden flex flex-col justify-between">
-            {item.image && (
-              <img src={item.image} alt={item.title} class="w-full h-48 object-cover" />
-            )}
             <div class="p-6">
               <div class="flex items-center justify-between text-xs text-sky-700 font-semibold mb-2">
                 <span>{item.tag}</span>
@@ -137,4 +123,45 @@ const telHref = `tel:${huhuiData.phone.replace(/\s+/g, '')}`;
   )}
 
   <LeadCtaBox lang={lang} />
+
+  {isHuhui && (
+    <script>
+      fetch('/api/huhui')
+        .then((r) => r.json())
+        .then((data) => {
+          if (!data) return;
+          const noticeBar = document.getElementById('huhuiNoticeBar');
+          const noticeText = document.getElementById('huhuiNoticeText');
+          if (noticeBar && noticeText) {
+            if (data.notice) {
+              noticeText.textContent = data.notice;
+            } else {
+              noticeBar.style.display = 'none';
+            }
+          }
+          const phoneBtn = document.getElementById('huhuiHeroPhoneBtn');
+          if (phoneBtn && data.phone) {
+            phoneBtn.href = 'tel:' + data.phone.replace(/\s+/g, '');
+            phoneBtn.textContent = '📞 立即致电胡晖：' + data.phone;
+          }
+          const grid = document.getElementById('huhuiHomeCases');
+          if (grid && Array.isArray(data.cases)) {
+            grid.innerHTML = data.cases.slice(0, 4).map((item) => `
+              <article class="bg-white rounded-xl border border-slate-100 shadow-sm overflow-hidden flex flex-col justify-between">
+                ${item.image ? `<img src="${item.image}" alt="${item.title}" class="w-full h-48 object-cover" />` : ''}
+                <div class="p-6">
+                  <div class="flex items-center justify-between text-xs text-sky-700 font-semibold mb-2">
+                    <span>${item.tag || ''}</span>
+                    <span class="text-slate-400 font-normal">${item.date || ''}</span>
+                  </div>
+                  <h3 class="font-bold text-lg text-slate-900 mb-2">${item.title || ''}</h3>
+                  <p class="text-sm text-slate-600">${item.desc || ''}</p>
+                </div>
+              </article>
+            `).join('');
+          }
+        })
+        .catch(() => {});
+    </script>
+  )}
 </BaseLayout>
