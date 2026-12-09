@@ -12,10 +12,10 @@ export const onRequestPost = async (context: any) => {
       );
     }
 
-    const kv = env.HUHUI_KV;
+    const kv = env.SALES_KV;
     if (!kv) {
       return new Response(
-        JSON.stringify({ ok: false, error: '存储空间未绑定：请在 Cloudflare salesmap101 项目的 Settings -> Bindings 绑定 HUHUI_KV' }),
+        JSON.stringify({ ok: false, error: '存储空间未绑定：请在 Cloudflare salesmap101 项目的 Settings -> Bindings 绑定 SALES_KV' }),
         { status: 500, headers: { 'Content-Type': 'application/json' } }
       );
     }

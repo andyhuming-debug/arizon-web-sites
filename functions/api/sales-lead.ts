@@ -13,7 +13,7 @@ export const onRequestPost = async (context: any) => {
       );
     }
 
-    const kv = context.env?.HUHUI_KV;
+    const kv = context.env?.SALES_KV;
     if (kv) {
       const existing = (await kv.get('sales_leads', 'json')) || [];
       existing.unshift({
