@@ -1,0 +1,53 @@
+---
+import '../styles/global.css';
+import { currentSite } from '../config/sites';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description = currentSite.tagline } = Astro.props;
+---
+
+<!doctype html>
+<html lang={currentSite.lang}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title} | {currentSite.name}</title>
+    <meta name="description" content={description} />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+  </head>
+  <body class="bg-slate-50 text-slate-800 font-sans antialiased flex flex-col min-h-screen">
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-50">
+      <div class="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between">
+        <a href="/" class="font-bold text-xl tracking-tight" style={`color: ${currentSite.primaryColor}`}>
+          {currentSite.name}
+        </a>
+        <nav class="flex gap-6 text-sm font-medium text-slate-600">
+          {currentSite.nav.map((item) => (
+            <a href={item.href} class="hover:text-slate-900 transition-colors">{item.label}</a>
+          ))}
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-grow max-w-5xl w-full mx-auto px-4 py-8">
+      <slot />
+    </main>
+
+    <footer class="bg-white border-t border-slate-200 mt-12">
+      <div class="max-w-5xl mx-auto px-4 py-8 text-sm text-slate-500 flex flex-col md:flex-row justify-between items-center gap-4">
+        <div>
+          © {new Date().getFullYear()} {currentSite.name} ({currentSite.domain}). All rights reserved.
+        </div>
+        <div class="flex gap-6">
+          <a href="/about" class="hover:underline">{currentSite.id === 'tm' ? 'About Us' : '关于我们'}</a>
+          <a href="/privacy" class="hover:underline">{currentSite.id === 'tm' ? 'Privacy & Cookie Policy' : '隐私与Cookie政策'}</a>
+          <a href="/contact" class="hover:underline">{currentSite.id === 'tm' ? 'Contact' : '联系我们'}</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

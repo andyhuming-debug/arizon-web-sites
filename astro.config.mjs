@@ -1,5 +1,16 @@
-// @ts-check
 import { defineConfig } from 'astro/config';
+import tailwindcss from '@tailwindcss/vite';
+import sitemap from '@astrojs/sitemap';
 
-// https://astro.build/config
-export default defineConfig({});
+const siteUrl =
+  process.env.SITE_ID === 'chinahrd'
+    ? 'https://chinahrd.club'
+    : 'https://training-manager.com';
+
+export default defineConfig({
+  site: siteUrl,
+  vite: {
+    plugins: [tailwindcss()],
+  },
+  integrations: [sitemap()],
+});

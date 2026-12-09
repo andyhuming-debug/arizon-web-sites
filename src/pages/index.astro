@@ -1,16 +1,64 @@
 ---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { currentSite } from '../config/sites';
+
+const isTM = currentSite.id === 'tm';
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout title={isTM ? 'Home - L&D Toolkits & Training Templates' : '首页 - 中国人力资源与组织发展智库'}>
+  <section class="bg-white rounded-2xl p-8 md:p-12 shadow-sm border border-slate-100 mb-8">
+    <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold mb-4 bg-slate-100 text-slate-700">
+      {isTM ? 'FOR L&D LEADERS & HR MANAGERS' : 'HRD · 组织发展 · 领导力实战'}
+    </span>
+    <h1 class="text-3xl md:text-4xl font-bold text-slate-900 mb-4 leading-tight">
+      {isTM
+        ? 'Actionable Training Templates, Workshop Guides & Team Diagnostics'
+        : '打造高绩效组织：企业人才发展与领导力实战智库'}
+    </h1>
+    <p class="text-lg text-slate-600 mb-6 max-w-2xl">
+      {currentSite.tagline}
+    </p>
+    <div class="flex flex-wrap gap-4">
+      <a
+        href={currentSite.cta.link}
+        class="px-6 py-3 rounded-lg text-white font-medium shadow-sm hover:opacity-90 transition"
+        style={`background-color: ${currentSite.primaryColor}`}
+      >
+        {currentSite.cta.buttonText}
+      </a>
+      <a
+        href="/about"
+        class="px-6 py-3 rounded-lg bg-slate-100 text-slate-700 font-medium hover:bg-slate-200 transition"
+      >
+        {isTM ? 'Explore Frameworks' : '了解智库定位'}
+      </a>
+    </div>
+  </section>
+
+  <section class="grid md:grid-cols-3 gap-6">
+    <div class="bg-white p-6 rounded-xl border border-slate-100 shadow-sm">
+      <h2 class="font-bold text-lg mb-2">{isTM ? 'Training Needs Analysis' : '培训需求诊断 (TNA)'}</h2>
+      <p class="text-sm text-slate-600">
+        {isTM
+          ? 'Structured templates to align employee skill gaps with business KPIs.'
+          : '从业务痛点出发，建立可落地的年度人才培养地图与课程体系。'}
+      </p>
+    </div>
+    <div class="bg-white p-6 rounded-xl border border-slate-100 shadow-sm">
+      <h2 class="font-bold text-lg mb-2">{isTM ? 'Leadership & Team Dynamics' : '跨部门协作与领导力'}</h2>
+      <p class="text-sm text-slate-600">
+        {isTM
+          ? 'Behavioral style frameworks to resolve workplace conflict and boost team trust.'
+          : '基于行为风格洞察与团队协作模型，破解跨部门沟通壁垒。'}
+      </p>
+    </div>
+    <div class="bg-white p-6 rounded-xl border border-slate-100 shadow-sm">
+      <h2 class="font-bold text-lg mb-2">{isTM ? 'ROI & Kirkpatrick Evaluation' : '培训效果评估与转化'}</h2>
+      <p class="text-sm text-slate-600">
+        {isTM
+          ? 'Ready-to-use survey sheets and manager follow-up checklists.'
+          : '柯氏四级评估实战表单与训后90天行为转化追踪指南。'}
+      </p>
+    </div>
+  </section>
+</BaseLayout>
