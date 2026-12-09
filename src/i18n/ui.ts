@@ -13,9 +13,11 @@ export const UI_TEXT: Record<LangCode, {
     badgeTM: string;
     badgeHRD: string;
     badgeSales: string;
+    badgeHuhui: string;
     titleTM: string;
     titleHRD: string;
     titleSales: string;
+    titleHuhui: string;
     ctaBtn: string;
     secondaryBtn: string;
   };
@@ -23,6 +25,7 @@ export const UI_TEXT: Record<LangCode, {
     tm: { c1Title: string; c1Desc: string; c2Title: string; c2Desc: string; c3Title: string; c3Desc: string };
     chinahrd: { c1Title: string; c1Desc: string; c2Title: string; c2Desc: string; c3Title: string; c3Desc: string };
     salesmap: { c1Title: string; c1Desc: string; c2Title: string; c2Desc: string; c3Title: string; c3Desc: string };
+    huhuitech: { c1Title: string; c1Desc: string; c2Title: string; c2Desc: string; c3Title: string; c3Desc: string };
   };
   articles: {
     heading: string;
@@ -42,16 +45,18 @@ export const UI_TEXT: Record<LangCode, {
   };
 }> = {
   en: {
-    nav: { home: 'Home', articles: 'Playbooks & Tools', assessment: 'Free Buyer Style Check', about: 'About' },
+    nav: { home: 'Home', articles: 'Playbooks & Tools', assessment: 'Free Assessment', about: 'About' },
     hero: {
       badgeTM: 'FOR L&D LEADERS & HR MANAGERS',
       badgeHRD: 'HRD · OD · LEADERSHIP INSIGHTS',
       badgeSales: 'B2B SALES PLAYBOOKS & DEAL MAPPING',
+      badgeHuhui: 'LOCAL REPAIR & COMMERCIAL DISPLAY ENGINEERING',
       titleTM: 'Actionable Training Templates, Workshop Guides & Team Diagnostics',
       titleHRD: 'Building High-Performing Organizations: Talent & Leadership Hub',
       titleSales: 'Navigate Complex B2B Buying Committees & Close High-Value Deals',
+      titleHuhui: 'Home Appliance Repair & Commercial LCD Display Installation',
       ctaBtn: 'Start 3-Min Free Assessment →',
-      secondaryBtn: 'Explore Playbooks',
+      secondaryBtn: 'Explore Guides',
     },
     cards: {
       tm: {
@@ -78,10 +83,18 @@ export const UI_TEXT: Record<LangCode, {
         c3Title: 'Discovery & Objection Scripts',
         c3Desc: 'Field-tested MEDDIC discovery questions and executive value-proposition frameworks.',
       },
+      huhuitech: {
+        c1Title: 'Home Appliance On-Site Repair',
+        c1Desc: 'Fast diagnostics and component-level repair for TVs, air conditioners, washing machines, and kitchen appliances.',
+        c2Title: 'Commercial LCD & Video Wall Installation',
+        c2Desc: 'Turnkey mounting, calibration, and signal debugging for conference rooms, retail stores, and command centers.',
+        c3Title: 'Engineering Maintenance & Support',
+        c3Desc: 'Scheduled inspection, backlight/power board replacement, and rapid local response in Jiujiang.',
+      },
     },
     articles: {
-      heading: 'Practical Playbooks & Case Studies',
-      sub: 'Field-tested templates, diagnostic guides, and actionable frameworks.',
+      heading: 'Practical Guides & Case Studies',
+      sub: 'Field-tested solutions, maintenance checklists, and engineering cases.',
       readMore: 'Read Full Guide →',
       back: '← Back to All Articles',
     },
@@ -98,11 +111,13 @@ export const UI_TEXT: Record<LangCode, {
       badgeTM: '企业培训管理者与 L&D 实战工具库',
       badgeHRD: 'HRD · 组织发展 · 领导力实战智库',
       badgeSales: 'B2B 销售顾问实战地图与成单指南',
+      badgeHuhui: '九江柴桑区实体门店 · 上门快修与弱电商显工程',
       titleTM: '可落地的企业培训模板、工作坊指南与团队诊断工具',
       titleHRD: '打造高绩效组织：企业人才发展与领导力实战智库',
       titleSales: '洞察大客户决策链与采购心理，让复杂 B2B 销售可预测',
+      titleHuhui: '专业家庭电器上门维修 · 液晶显示屏安装与工程维保',
       ctaBtn: '免费体验3分钟沟通风格测评 →',
-      secondaryBtn: '浏览实战工具包',
+      secondaryBtn: '浏览服务与案例',
     },
     cards: {
       tm: {
@@ -129,12 +144,20 @@ export const UI_TEXT: Record<LangCode, {
         c3Title: '高价值需求挖掘话术',
         c3Desc: '实战版 SPIN 与 MEDDIC 提问清单，帮销售顾问在首次拜访中切中业务痛点。',
       },
+      huhuitech: {
+        c1Title: '家庭电器快速上门维修',
+        c1Desc: '精修各类液晶电视、空调、洗衣机、冰箱及厨房电器，芯片级故障排查，明码标价。',
+        c2Title: '液晶显示屏安装与工程施工',
+        c2Desc: '承接企业会议室大屏、商超广告机、监控中心液晶拼接屏挂装、布线与画面调试。',
+        c3Title: '商业显示设备定期维保',
+        c3Desc: '提供背光灯条更换、电源主板维修、信号矩阵调试及九江本地快速应急上门服务。',
+      },
     },
     articles: {
-      heading: '实战工具包与深度案例',
-      sub: '经过一线企业验证的模板、诊断工具与成单方法论。',
-      readMore: '阅读全文 →',
-      back: '← 返回文章列表',
+      heading: '服务项目与工程案例',
+      sub: '常见问题自查指南、施工标准与维保解决方案。',
+      readMore: '查看详情 →',
+      back: '← 返回列表',
     },
     ctaBox: {
       title: '免费体验：3分钟测出你的销售沟通与影响力风格',
@@ -149,11 +172,13 @@ export const UI_TEXT: Record<LangCode, {
       badgeTM: 'POUR RESPONSABLES FORMATION & RH',
       badgeHRD: 'DRH · DÉVELOPPEMENT ORGANISATIONNEL',
       badgeSales: 'STRATÉGIE COMMERCIALE B2B & CARTOGRAPHIE',
+      badgeHuhui: 'RÉPARATION À DOMICILE & ÉCRANS LCD PRO',
       titleTM: 'Modèles de Formation, Guides d’Ateliers et Diagnostics d’Équipe',
       titleHRD: 'Bâtir des Organisations Performantes : Centre RH & Leadership',
       titleSales: 'Cartographiez vos Comptes Clés et Accélérez vos Ventes B2B',
+      titleHuhui: 'Réparation d’Électroménager & Installation d’Écrans LCD',
       ctaBtn: 'Démarrer le Test Gratuit (3 min) →',
-      secondaryBtn: 'Découvrir nos Méthodes',
+      secondaryBtn: 'Découvrir nos Services',
     },
     cards: {
       tm: {
@@ -180,10 +205,18 @@ export const UI_TEXT: Record<LangCode, {
         c3Title: 'Guides de Découverte MEDDIC',
         c3Desc: 'Questions structurées pour qualifier les enjeux business dès le premier rendez-vous.',
       },
+      huhuitech: {
+        c1Title: 'Réparation Électroménager',
+        c1Desc: 'Diagnostic rapide et réparation à domicile de téléviseurs, climatiseurs et appareils ménagers.',
+        c2Title: 'Installation d’Écrans LCD Pro',
+        c2Desc: 'Pose murale, câblage et calibrage de murs d’images pour salles de réunion et commerces.',
+        c3Title: 'Maintenance & Dépannage',
+        c3Desc: 'Remplacement de cartes d’alimentation, rétroéclairage et support technique rapide.',
+      },
     },
     articles: {
-      heading: 'Boîte à Outils & Études de Cas',
-      sub: 'Guides pratiques et modèles éprouvés sur le terrain.',
+      heading: 'Guides Pratiques & Études de Cas',
+      sub: 'Solutions éprouvées sur le terrain et conseils de maintenance.',
       readMore: 'Lire l’article →',
       back: '← Retour aux articles',
     },
@@ -200,11 +233,13 @@ export const UI_TEXT: Record<LangCode, {
       badgeTM: 'PARA LÍDERES DE FORMACIÓN Y RR.HH.',
       badgeHRD: 'RR.HH. · DESARROLLO ORGANIZACIONAL',
       badgeSales: 'MAPAS DE VENTAS B2B Y CONSULTORÍA COMERCIAL',
+      badgeHuhui: 'REPARACIÓN EN HOGAR E INGENIERÍA DE PANTALLAS LCD',
       titleTM: 'Plantillas de Capacitación, Guías de Talleres y Diagnóstico de Equipos',
       titleHRD: 'Organizaciones de Alto Rendimiento: Centro de Talento y Liderazgo',
       titleSales: 'Domina los Comités de Compra B2B y Cierra Ventas Complejas',
+      titleHuhui: 'Reparación de Electrodomésticos e Instalación de Pantallas LCD',
       ctaBtn: 'Iniciar Evaluación Gratuita (3 min) →',
-      secondaryBtn: 'Explorar Marcos',
+      secondaryBtn: 'Explorar Servicios',
     },
     cards: {
       tm: {
@@ -231,10 +266,18 @@ export const UI_TEXT: Record<LangCode, {
         c3Title: 'Guiones de Descubrimiento MEDDIC',
         c3Desc: 'Preguntas probadas en campo para descubrir el dolor real del negocio.',
       },
+      huhuitech: {
+        c1Title: 'Reparación de Electrodomésticos',
+        c1Desc: 'Diagnóstico rápido a domicilio para televisores, aires acondicionados y línea blanca.',
+        c2Title: 'Instalación de Pantallas LCD',
+        c2Desc: 'Montaje, cableado y calibración de videowalls para salas de juntas y comercios.',
+        c3Title: 'Mantenimiento Técnico',
+        c3Desc: 'Reparación de fuentes, retroiluminación y soporte técnico local garantizado.',
+      },
     },
     articles: {
-      heading: 'Herramientas Prácticas y Casos de Estudio',
-      sub: 'Plantillas probadas en campo y guías de desarrollo.',
+      heading: 'Guías Prácticas y Casos de Estudio',
+      sub: 'Soluciones probadas en campo y guías de mantenimiento.',
       readMore: 'Leer guía completa →',
       back: '← Volver a los artículos',
     },

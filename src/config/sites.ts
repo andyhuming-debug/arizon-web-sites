@@ -1,6 +1,6 @@
 import type { LangCode } from '../i18n/ui';
 
-export type SiteKey = 'tm' | 'chinahrd' | 'salesmap';
+export type SiteKey = 'tm' | 'chinahrd' | 'salesmap' | 'huhuitech';
 
 export interface SiteConfig {
   id: SiteKey;
@@ -11,6 +11,9 @@ export interface SiteConfig {
   tagline: Record<LangCode, string>;
   primaryColor: string;
   contactEmail: string;
+  contactPerson?: string;
+  contactPhone?: string;
+  address?: string;
 }
 
 export const SITES: Record<SiteKey, SiteConfig> = {
@@ -58,6 +61,24 @@ export const SITES: Record<SiteKey, SiteConfig> = {
     },
     primaryColor: '#b45309',
     contactEmail: 'hello@salesmap101.com',
+  },
+  huhuitech: {
+    id: 'huhuitech',
+    domain: 'huhuitech.com',
+    url: 'https://huhuitech.com',
+    defaultLang: 'zh',
+    name: '胡晖科技 · 家电维修与商显工程',
+    tagline: {
+      zh: '九江本地专业家庭电器上门维修 · 液晶拼接屏/LED大屏安装调试与工程维保',
+      en: 'Professional Home Appliance Repair & Commercial LCD Display Engineering',
+      fr: 'Réparation d’appareils ménagers et installation d’écrans LCD professionnels',
+      es: 'Reparación de electrodomésticos e ingeniería de pantallas LCD comerciales',
+    },
+    primaryColor: '#0369a1',
+    contactEmail: 'service@huhuitech.com',
+    contactPerson: '胡晖',
+    contactPhone: '139 7020 5868',
+    address: '江西省九江市柴桑区庐山西路152号',
   },
 };
 

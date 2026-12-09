@@ -10,6 +10,7 @@ interface Props {
 const { type, lang } = Astro.props;
 const t = UI_TEXT[lang];
 const isZh = lang === 'zh';
+const isHuhui = currentSite.id === 'huhuitech';
 
 const pageTitle =
   type === 'about' ? t.footer.about : type === 'privacy' ? t.footer.privacy : t.footer.contact;
@@ -20,7 +21,18 @@ const pageTitle =
     <h1 class="text-2xl md:text-3xl font-bold text-slate-900 mb-4">{pageTitle}</h1>
 
     {type === 'about' && (
-      isZh ? (
+      isHuhui ? (
+        isZh ? (
+          <>
+            <p><strong>{currentSite.name}（{currentSite.domain}）</strong> 扎根江西省九江市柴桑区，专注于家庭各类电器芯片级上门维修，以及企事业单位、商超、学校的商用液晶显示屏/LED 大屏安装调试与工程维保。</p>
+            <p>我们坚持“先检测、后报价、修不好不收费”的服务原则，配备专业检测仪表与原厂级备件，为九江本地家庭及商业客户提供高效、可靠的技术支持。</p>
+          </>
+        ) : (
+          <>
+            <p><strong>{currentSite.name} ({currentSite.domain})</strong> is based in Chaisang District, Jiujiang, Jiangxi, specializing in residential home appliance repair and commercial LCD/LED display engineering projects.</p>
+          </>
+        )
+      ) : isZh ? (
         <>
           <p><strong>{currentSite.name}（{currentSite.domain}）</strong> 专注于企业人才发展（L&D）、组织发展（OD）与领导力实战工具沉淀。</p>
           <p>我们致力于为人力资源管理者、企业内训师及业务负责人提供经过实战检验的培训需求诊断模板、团队协作评估工具与管理方法论，助力企业构建高绩效组织。</p>
@@ -37,32 +49,51 @@ const pageTitle =
       isZh ? (
         <>
           <p>本隐私与 Cookie 政策说明了 <strong>{currentSite.domain}</strong> 如何收集、使用和保护访问者信息。</p>
-          <h2 class="text-lg font-bold text-slate-900 mt-4">1. Cookie 与第三方广告服务</h2>
-          <p>本站可能会使用 Cookie 来优化浏览体验并统计访问流量。同时，我们可能会接入 Google AdSense 等第三方广告联盟展示广告，这些服务商可能会使用 Cookie 根据您的历史访问记录投放相关广告。您可随时在浏览器设置中管理或禁用 Cookie。</p>
-          <h2 class="text-lg font-bold text-slate-900 mt-4">2. 外部链接</h2>
-          <p>本站包含指向在线测评系统（如 app.discthinking.com）等外部服务的链接，请在使用相关服务时参阅其独立的隐私条款。</p>
+          <h2 class="text-lg font-bold text-slate-900 mt-4">1. 信息保护原则</h2>
+          <p>本站严格保护访问者隐私。仅在您主动致电或预约上门维修/工程勘测时，用于与您核对服务地址与设备故障情况，绝不向无关第三方泄露。</p>
+          <h2 class="text-lg font-bold text-slate-900 mt-4">2. Cookie 使用说明</h2>
+          <p>本站仅使用基础的必要 Cookie 以保障多语种切换与浏览加载速度，您可随时在浏览器设置中管理或清除 Cookie。</p>
         </>
       ) : (
         <>
           <p>This Privacy & Cookie Policy explains how <strong>{currentSite.domain}</strong> handles visitor data and cookies.</p>
-          <h2 class="text-lg font-bold text-slate-900 mt-4">1. Cookies & Third-Party Advertising</h2>
-          <p>We use essential cookies to improve site performance and analyze traffic. Third-party vendors, including Google AdSense, may use cookies to serve ads based on a user's prior visits to this website or other websites. Users may opt out of personalized advertising by visiting Google Ads Settings.</p>
-          <h2 class="text-lg font-bold text-slate-900 mt-4">2. External Links</h2>
-          <p>Our website contains links to external assessment tools (such as app.discthinking.com). Please review their respective privacy policies when interacting with those services.</p>
+          <h2 class="text-lg font-bold text-slate-900 mt-4">1. Cookies & Data Protection</h2>
+          <p>We use essential cookies to improve site performance and language preferences. Any contact information shared for service inquiries is used solely to fulfill your request.</p>
         </>
       )
     )}
 
     {type === 'contact' && (
-      isZh ? (
+      isHuhui ? (
+        isZh ? (
+          <>
+            <p>无论是家庭电器突发故障上门快修，还是会议室/店铺液晶显示屏安装工程报价，欢迎随时致电或到店咨询：</p>
+            <div class="bg-slate-50 p-6 rounded-xl border border-slate-200 space-y-2 not-prose">
+              <p class="text-base"><strong>联系人：</strong> {currentSite.contactPerson}</p>
+              <p class="text-base"><strong>联系电话 / 微信同号：</strong> <a href="tel:13970205868" class="text-sky-700 font-bold underline">139 7020 5868</a></p>
+              <p class="text-base"><strong>门店与工程部地址：</strong> {currentSite.address}</p>
+              <p class="text-base"><strong>服务区域：</strong> 江西省九江市柴桑区及周边城区（支持上门勘测与急修）</p>
+            </div>
+          </>
+        ) : (
+          <>
+            <p>For home appliance repair or commercial LCD display installation quotes, please contact us directly:</p>
+            <div class="bg-slate-50 p-6 rounded-xl border border-slate-200 space-y-2 not-prose">
+              <p><strong>Contact Person:</strong> Hu Hui ({currentSite.contactPerson})</p>
+              <p><strong>Phone:</strong> <a href="tel:13970205868" class="text-sky-700 font-bold underline">139 7020 5868</a></p>
+              <p><strong>Address:</strong> No. 152 Lushan West Road, Chaisang District, Jiujiang, Jiangxi, China</p>
+            </div>
+          </>
+        )
+      ) : isZh ? (
         <>
-          <p>如您对本站工具模板、文章内容或企业内训与团队测评合作有任何疑问，欢迎通过以下方式与我们联系：</p>
+          <p>如您对本站工具模板、文章内容或合作有任何疑问，欢迎通过以下方式与我们联系：</p>
           <p><strong>官方邮箱：</strong> <a href={`mailto:${currentSite.contactEmail}`} class="text-blue-600 underline">{currentSite.contactEmail}</a></p>
           <p><strong>在线测评体验：</strong> <a href="https://app.discthinking.com" target="_blank" class="text-blue-600 underline">https://app.discthinking.com</a></p>
         </>
       ) : (
         <>
-          <p>For inquiries regarding our training toolkits, editorial content, or corporate workshop collaborations, please reach out to us:</p>
+          <p>For inquiries regarding our toolkits, editorial content, or collaborations, please reach out to us:</p>
           <p><strong>Email:</strong> <a href={`mailto:${currentSite.contactEmail}`} class="text-blue-600 underline">{currentSite.contactEmail}</a></p>
           <p><strong>Online Assessment Platform:</strong> <a href="https://app.discthinking.com" target="_blank" class="text-blue-600 underline">https://app.discthinking.com</a></p>
         </>

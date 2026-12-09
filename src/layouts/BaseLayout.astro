@@ -17,6 +17,7 @@ const {
 
 const t = UI_TEXT[lang];
 const prefix = getLangPrefix(lang);
+const isHuhui = currentSite.id === 'huhuitech';
 ---
 
 <!doctype html>
@@ -31,19 +32,26 @@ const prefix = getLangPrefix(lang);
   <body class="bg-slate-50 text-slate-800 font-sans antialiased flex flex-col min-h-screen">
     <header class="bg-white border-b border-slate-200 sticky top-0 z-50">
       <div class="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between gap-4">
-        <a href={prefix || '/'} class="font-bold text-lg md:text-xl tracking-tight shrink-0" style={`color: ${currentSite.primaryColor}`}>
+        <a href={prefix || '/'} class="font-bold text-base md:text-xl tracking-tight shrink-0" style={`color: ${currentSite.primaryColor}`}>
           {currentSite.name}
         </a>
 
         <div class="flex items-center gap-4 md:gap-6">
           <nav class="hidden sm:flex gap-5 text-sm font-medium text-slate-600">
             <a href={prefix || '/'} class="hover:text-slate-900 transition-colors">{t.nav.home}</a>
-            <a href={`${prefix}/articles`} class="hover:text-slate-900 transition-colors">{t.nav.articles}</a>
-            <a href="https://app.discthinking.com" target="_blank" class="hover:text-slate-900 transition-colors">{t.nav.assessment}</a>
-            <a href={`${prefix}/about`} class="hover:text-slate-900 transition-colors">{t.nav.about}</a>
+            <a href={`${prefix}/articles`} class="hover:text-slate-900 transition-colors">
+              {isHuhui && lang === 'zh' ? '维修项目与案例' : t.nav.articles}
+            </a>
+            {isHuhui ? (
+              <a href="tel:13970205868" class="font-semibold hover:opacity-80 transition-colors" style={`color: ${currentSite.primaryColor}`}>
+                📞 139 7020 5868
+              </a>
+            ) : (
+              <a href="https://app.discthinking.com" target="_blank" class="hover:text-slate-900 transition-colors">{t.nav.assessment}</a>
+            )}
+            <a href={`${prefix}/contact`} class="hover:text-slate-900 transition-colors">{t.footer.contact}</a>
           </nav>
 
-          <!-- 多语种一键切换选择器 -->
           <div class="relative">
             <select
               aria-label="Select Language"
@@ -70,11 +78,15 @@ const prefix = getLangPrefix(lang);
 
     <footer class="bg-white border-t border-slate-200 mt-12">
       <div class="max-w-5xl mx-auto px-4 py-8 text-sm text-slate-500 flex flex-col md:flex-row justify-between items-center gap-4">
-        <div>
-          © {new Date().getFullYear()} {currentSite.name} ({currentSite.domain}). All rights reserved.
+        <div class="text-center md:text-left">
+          <div>© {new Date().getFullYear()} {currentSite.name} ({currentSite.domain})</div>
+          {isHuhui && (
+            <div class="text-xs text-slate-400 mt-1">
+              联系人：{currentSite.contactPerson} · 电话：{currentSite.contactPhone} · 地址：{currentSite.address}
+            </div>
+          )}
         </div>
         <div class="flex flex-wrap gap-6">
-          <a href={`${prefix}/articles`} class="hover:underline">{t.nav.articles}</a>
           <a href={`${prefix}/about`} class="hover:underline">{t.footer.about}</a>
           <a href={`${prefix}/privacy`} class="hover:underline">{t.footer.privacy}</a>
           <a href={`${prefix}/contact`} class="hover:underline">{t.footer.contact}</a>

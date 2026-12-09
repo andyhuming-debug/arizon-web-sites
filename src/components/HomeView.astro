@@ -11,20 +11,25 @@ interface Props {
 const { lang } = Astro.props;
 const t = UI_TEXT[lang];
 const prefix = getLangPrefix(lang);
+const isHuhui = currentSite.id === 'huhuitech';
 
 const badgeText =
   currentSite.id === 'tm'
     ? t.hero.badgeTM
     : currentSite.id === 'chinahrd'
     ? t.hero.badgeHRD
-    : t.hero.badgeSales;
+    : currentSite.id === 'salesmap'
+    ? t.hero.badgeSales
+    : t.hero.badgeHuhui;
 
 const heroTitle =
   currentSite.id === 'tm'
     ? t.hero.titleTM
     : currentSite.id === 'chinahrd'
     ? t.hero.titleHRD
-    : t.hero.titleSales;
+    : currentSite.id === 'salesmap'
+    ? t.hero.titleSales
+    : t.hero.titleHuhui;
 
 const siteCards = t.cards[currentSite.id];
 ---
@@ -41,24 +46,34 @@ const siteCards = t.cards[currentSite.id];
       {currentSite.tagline[lang]}
     </p>
     <div class="flex flex-wrap gap-4">
+      {isHuhui ? (
+        <a
+          href="tel:13970205868"
+          class="px-6 py-3 rounded-lg text-white font-semibold shadow-sm hover:opacity-90 transition"
+          style={`background-color: ${currentSite.primaryColor}`}
+        >
+          📞 {lang === 'zh' ? '立即致电胡晖：139 7020 5868' : 'Call Hu Hui: 139 7020 5868'}
+        </a>
+      ) : (
+        <a
+          href="https://app.discthinking.com"
+          target="_blank"
+          class="px-6 py-3 rounded-lg text-white font-medium shadow-sm hover:opacity-90 transition"
+          style={`background-color: ${currentSite.primaryColor}`}
+        >
+          {t.hero.ctaBtn}
+        </a>
+      )}
       <a
-        href="https://app.discthinking.com"
-        target="_blank"
-        class="px-6 py-3 rounded-lg text-white font-medium shadow-sm hover:opacity-90 transition"
-        style={`background-color: ${currentSite.primaryColor}`}
-      >
-        {t.hero.ctaBtn}
-      </a>
-      <a
-        href={`${prefix}/articles`}
+        href={`${prefix}/contact`}
         class="px-6 py-3 rounded-lg bg-slate-100 text-slate-700 font-medium hover:bg-slate-200 transition"
       >
-        {t.hero.secondaryBtn}
+        {isHuhui && lang === 'zh' ? '查看门店地址与服务范围' : t.hero.secondaryBtn}
       </a>
     </div>
   </section>
 
-  <AdSlot slotType="banner" />
+  {!isHuhui && <AdSlot slotType="banner" />}
 
   <section class="grid md:grid-cols-3 gap-6">
     <div class="bg-white p-6 rounded-xl border border-slate-100 shadow-sm">
