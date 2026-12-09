@@ -73,7 +73,7 @@ export const UI_TEXT: Record<LangCode, {
       salesmap: {
         c1Title: 'Account & Power Mapping',
         c1Desc: 'Visual templates to identify Economic Buyers, Champions, and hidden blockers in complex deals.',
-        c2Title: 'Buyer Behavioral Styles (DiSC)',
+        c2Title: 'Buyer Behavioral Styles (DISC)',
         c2Desc: 'Decode executive decision-making styles and tailor your sales pitch to close faster.',
         c3Title: 'Discovery & Objection Scripts',
         c3Desc: 'Field-tested MEDDIC discovery questions and executive value-proposition frameworks.',
@@ -124,8 +124,8 @@ export const UI_TEXT: Record<LangCode, {
       salesmap: {
         c1Title: '大客户权力地图 (Power Map)',
         c1Desc: '精准识别关键决策人（EB）、内部教练（Champion）与潜在反对者，告别盲目跟单。',
-        c2Title: '买家行为风格洞察 (DiSC)',
-        c2Desc: '3分钟识别 D/i/S/C 四类客户决策偏好，用对方听得进的方式推进成交。',
+        c2Title: '买家行为风格洞察 (DISC)',
+        c2Desc: '3分钟识别 D/I/S/C 四类客户决策偏好，用对方听得进的方式推进成交。',
         c3Title: '高价值需求挖掘话术',
         c3Desc: '实战版 SPIN 与 MEDDIC 提问清单，帮销售顾问在首次拜访中切中业务痛点。',
       },
