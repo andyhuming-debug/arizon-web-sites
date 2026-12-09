@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import AdSlot from './AdSlot.astro';
 import LeadCtaBox from './LeadCtaBox.astro';
+import { currentSite, getLangPrefix } from '../config/sites';
 import { UI_TEXT, type LangCode } from '../i18n/ui';
 
 interface Props {
@@ -9,63 +10,109 @@ interface Props {
 }
 const { lang } = Astro.props;
 const t = UI_TEXT[lang];
+const isHuhui = currentSite.id === 'huhuitech';
+const prefix = getLangPrefix(lang);
 ---
 
-<BaseLayout title={t.articles.heading} lang={lang}>
+<BaseLayout title={isHuhui && lang === 'zh' ? '维修项目与工程案例' : t.articles.heading} lang={lang}>
   <div class="mb-8">
-    <h1 class="text-3xl font-bold text-slate-900 mb-2">{t.articles.heading}</h1>
+    <h1 class="text-3xl font-bold text-slate-900 mb-2">
+      {isHuhui && lang === 'zh' ? '维修项目与工程案例' : t.articles.heading}
+    </h1>
     <p class="text-slate-600">{t.articles.sub}</p>
   </div>
 
-  <AdSlot slotType="banner" />
+  {!isHuhui && <AdSlot slotType="banner" />}
 
-  <div class="grid md:grid-cols-2 gap-6">
-    <article class="bg-white p-6 rounded-xl border border-slate-100 shadow-sm flex flex-col justify-between">
-      <div>
-        <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Framework · 2026</span>
-        <h2 class="text-xl font-bold text-slate-900 mt-1 mb-3">
-          {lang === 'zh'
-            ? '如何用行为风格模型（DISC）解决跨部门项目推不动的问题？'
-            : lang === 'fr'
-            ? 'Résoudre les blocages inter-équipes grâce aux styles comportementaux'
-            : lang === 'es'
-            ? 'Cómo resolver los bloqueos entre departamentos con estilos conductuales'
-            : 'How to Resolve Cross-Department Friction Using Behavioral Style Frameworks'}
-        </h2>
-        <p class="text-sm text-slate-600 mb-4">
-          {lang === 'zh'
-            ? '拆解高支配型（D）、高影响型（i）、高稳健型（S）与高严谨型（C）管理者在项目评审中的典型冲突与破局话术。'
-            : 'A practical checklist for L&D and team leaders to align communication styles during high-stakes projects.'}
-        </p>
-      </div>
-      <a href="https://app.discthinking.com" target="_blank" class="text-sm font-semibold text-blue-600 hover:underline">
-        {t.articles.readMore}
-      </a>
-    </article>
+  {isHuhui ? (
+    <div class="grid md:grid-cols-2 gap-6">
+      <article class="bg-white p-6 rounded-xl border border-slate-100 shadow-sm flex flex-col justify-between">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-wider text-sky-700">家庭维修 · 芯片级精修</span>
+          <h2 class="text-xl font-bold text-slate-900 mt-1 mb-3">
+            {lang === 'zh'
+              ? '液晶电视有声音无图像 / 屏幕闪烁？常见背光灯条与电源板故障排查'
+              : 'LCD TV No Picture or Flickering? Backlight & Power Board Diagnostics'}
+          </h2>
+          <p class="text-sm text-slate-600 mb-4">
+            {lang === 'zh'
+              ? '无需整机报废！针对主流品牌液晶电视黑屏、花屏、电源指示灯不亮等故障，提供九江柴桑区及周边快速上门检测与原厂级灯条/主板更换服务。'
+              : 'Fast on-site diagnostics and component-level backlight/power board replacement for major TV brands.'}
+          </p>
+        </div>
+        <a href={`${prefix}/contact`} class="text-sm font-semibold text-sky-700 hover:underline">
+          {lang === 'zh' ? '预约胡晖师傅上门检测 →' : 'Book On-Site Service →'}
+        </a>
+      </article>
 
-    <article class="bg-white p-6 rounded-xl border border-slate-100 shadow-sm flex flex-col justify-between">
-      <div>
-        <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Toolkit · Template</span>
-        <h2 class="text-xl font-bold text-slate-900 mt-1 mb-3">
-          {lang === 'zh'
-            ? '年度培训需求诊断（TNA）三步访谈法与业务对齐表单'
-            : lang === 'fr'
-            ? 'Guide d’entretien en 3 étapes pour l’analyse des besoins de formation (TNA)'
-            : lang === 'es'
-            ? 'Guía de entrevistas en 3 pasos para el diagnóstico de necesidades (DNC)'
-            : '3-Step Training Needs Analysis (TNA) Interview Guide for Business Leaders'}
-        </h2>
-        <p class="text-sm text-slate-600 mb-4">
-          {lang === 'zh'
-            ? '告别“拍脑袋定课”，直接用于业务部门总监 1 对 1 访谈的结构化提问清单。'
-            : 'Move beyond generic course catalogs with structured diagnostic questions for department heads.'}
-        </p>
-      </div>
-      <a href="https://app.discthinking.com" target="_blank" class="text-sm font-semibold text-blue-600 hover:underline">
-        {t.articles.readMore}
-      </a>
-    </article>
-  </div>
+      <article class="bg-white p-6 rounded-xl border border-slate-100 shadow-sm flex flex-col justify-between">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-wider text-sky-700">弱电工程 · 商显安装</span>
+          <h2 class="text-xl font-bold text-slate-900 mt-1 mb-3">
+            {lang === 'zh'
+              ? '企业会议室大屏与商超液晶拼接屏：承重支架安装与信号调试标准'
+              : 'Commercial LCD Video Wall Mounting & Signal Calibration Standards'}
+          </h2>
+          <p class="text-sm text-slate-600 mb-4">
+            {lang === 'zh'
+              ? '承接九江本地企事业单位、学校、医院及连锁商超的液晶拼接屏、广告机墙面/落地支架安装、矩阵布线及色彩一致性校准工程。'
+              : 'Turnkey mounting, structured cabling, and color calibration for conference rooms and retail displays.'}
+          </p>
+        </div>
+        <a href={`${prefix}/contact`} class="text-sm font-semibold text-sky-700 hover:underline">
+          {lang === 'zh' ? '获取工程勘测与报价 →' : 'Request Project Quote →'}
+        </a>
+      </article>
+    </div>
+  ) : (
+    <div class="grid md:grid-cols-2 gap-6">
+      <article class="bg-white p-6 rounded-xl border border-slate-100 shadow-sm flex flex-col justify-between">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Framework · 2026</span>
+          <h2 class="text-xl font-bold text-slate-900 mt-1 mb-3">
+            {lang === 'zh'
+              ? '如何用行为风格模型（DISC）解决跨部门项目推不动的问题？'
+              : lang === 'fr'
+              ? 'Résoudre les blocages inter-équipes grâce aux styles comportementaux'
+              : lang === 'es'
+              ? 'Cómo resolver los bloqueos entre departamentos con estilos conductuales'
+              : 'How to Resolve Cross-Department Friction Using Behavioral Style Frameworks'}
+          </h2>
+          <p class="text-sm text-slate-600 mb-4">
+            {lang === 'zh'
+              ? '拆解高支配型（D）、高影响型（I）、高稳健型（S）与高严谨型（C）管理者在项目评审中的典型冲突与破局话术。'
+              : 'A practical checklist for L&D and team leaders to align communication styles during high-stakes projects.'}
+          </p>
+        </div>
+        <a href="https://app.discthinking.com" target="_blank" class="text-sm font-semibold text-blue-600 hover:underline">
+          {t.articles.readMore}
+        </a>
+      </article>
+
+      <article class="bg-white p-6 rounded-xl border border-slate-100 shadow-sm flex flex-col justify-between">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Toolkit · Template</span>
+          <h2 class="text-xl font-bold text-slate-900 mt-1 mb-3">
+            {lang === 'zh'
+              ? '年度培训需求诊断（TNA）三步访谈法与业务对齐表单'
+              : lang === 'fr'
+              ? 'Guide d’entretien en 3 étapes pour l’analyse des besoins de formation (TNA)'
+              : lang === 'es'
+              ? 'Guía de entrevistas en 3 pasos para el diagnóstico de necesidades (DNC)'
+              : '3-Step Training Needs Analysis (TNA) Interview Guide for Business Leaders'}
+          </h2>
+          <p class="text-sm text-slate-600 mb-4">
+            {lang === 'zh'
+              ? '告别“拍脑袋定课”，直接用于业务部门总监 1 对 1 访谈的结构化提问清单。'
+              : 'Move beyond generic course catalogs with structured diagnostic questions for department heads.'}
+          </p>
+        </div>
+        <a href="https://app.discthinking.com" target="_blank" class="text-sm font-semibold text-blue-600 hover:underline">
+          {t.articles.readMore}
+        </a>
+      </article>
+    </div>
+  )}
 
   <LeadCtaBox lang={lang} />
 </BaseLayout>
