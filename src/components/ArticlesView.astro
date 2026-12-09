@@ -19,7 +19,9 @@ const isHuhui = currentSite.id === 'huhuitech';
     <h1 class="text-3xl font-bold text-slate-900 mb-2">
       {isHuhui ? '维修项目与工程案例' : t.articles.heading}
     </h1>
-    <p class="text-slate-600">{t.articles.sub}</p>
+    <p class="text-slate-600">
+      {isHuhui ? '常见问题自查指南、施工标准与维保解决方案。' : t.articles.sub}
+    </p>
   </div>
 
   {!isHuhui && <AdSlot slotType="banner" />}
@@ -52,15 +54,23 @@ const isHuhui = currentSite.id === 'huhuitech';
           <h2 class="text-xl font-bold text-slate-900 mt-1 mb-3">
             {lang === 'zh'
               ? '如何用行为风格模型（DISC）解决跨部门项目推不动的问题？'
-              : 'How to Resolve Cross-Department Friction Using Behavioral Style Frameworks'}
+              : lang === 'fr'
+              ? 'Résoudre les blocages inter-équipes grâce aux styles comportementaux (DISC)'
+              : lang === 'es'
+              ? 'Cómo resolver bloqueos entre departamentos con estilos conductuales (DISC)'
+              : 'How to Resolve Cross-Department Friction Using Behavioral Style Frameworks (DISC)'}
           </h2>
           <p class="text-sm text-slate-600 mb-4">
             {lang === 'zh'
               ? '拆解高支配型（D）、高影响型（I）、高稳健型（S）与高严谨型（C）管理者在项目评审中的典型冲突与破局话术。'
-              : 'A practical checklist for L&D and team leaders to align communication styles during high-stakes projects.'}
+              : lang === 'fr'
+              ? 'Une grille pratique pour aligner les styles de communication D, I, S et C lors des projets stratégiques.'
+              : lang === 'es'
+              ? 'Una guía práctica para alinear los estilos de comunicación D, I, S y C en proyectos clave.'
+              : 'A practical checklist for leaders and sales teams to align D, I, S, and C styles during high-stakes deals.'}
           </p>
         </div>
-        <a href="https://app.discthinking.com" target="_blank" class="text-sm font-semibold text-blue-600 hover:underline">
+        <a href={currentSite.id === 'salesmap' ? '/assessment' : 'https://app.discthinking.com'} class="text-sm font-semibold text-blue-600 hover:underline">
           {t.articles.readMore}
         </a>
       </article>
@@ -70,16 +80,24 @@ const isHuhui = currentSite.id === 'huhuitech';
           <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Toolkit · Template</span>
           <h2 class="text-xl font-bold text-slate-900 mt-1 mb-3">
             {lang === 'zh'
-              ? '年度培训需求诊断（TNA）三步访谈法与业务对齐表单'
-              : '3-Step Training Needs Analysis (TNA) Interview Guide for Business Leaders'}
+              ? '大客户权力地图与需求诊断（MEDDIC）三步访谈清单'
+              : lang === 'fr'
+              ? 'Cartographie des décideurs et guide d’entretien MEDDIC en 3 étapes'
+              : lang === 'es'
+              ? 'Mapa de poder y guía de entrevista de diagnóstico MEDDIC en 3 pasos'
+              : '3-Step Executive Power Mapping & MEDDIC Discovery Interview Guide'}
           </h2>
           <p class="text-sm text-slate-600 mb-4">
             {lang === 'zh'
-              ? '告别“拍脑袋定课”，直接用于业务部门总监 1 对 1 访谈的结构化提问清单。'
-              : 'Move beyond generic course catalogs with structured diagnostic questions for department heads.'}
+              ? '告别盲目跟单，直接用于关键决策人（EB）1 对 1 访谈的结构化诊断问题清单。'
+              : lang === 'fr'
+              ? 'Des questions structurées pour qualifier les enjeux business auprès des décideurs clés.'
+              : lang === 'es'
+              ? 'Preguntas estructuradas para diagnosticar prioridades reales con los tomadores de decisiones.'
+              : 'Move beyond generic pitches with structured diagnostic questions for economic buyers.'}
           </p>
         </div>
-        <a href="https://app.discthinking.com" target="_blank" class="text-sm font-semibold text-blue-600 hover:underline">
+        <a href={currentSite.id === 'salesmap' ? '/assessment' : 'https://app.discthinking.com'} class="text-sm font-semibold text-blue-600 hover:underline">
           {t.articles.readMore}
         </a>
       </article>
@@ -87,37 +105,4 @@ const isHuhui = currentSite.id === 'huhuitech';
   )}
 
   <LeadCtaBox lang={lang} />
-
-  {isHuhui && (
-    <script>
-      fetch('/api/huhui')
-        .then((r) => r.json())
-        .then((data) => {
-          if (!data || !Array.isArray(data.cases)) return;
-          const phone = data.phone || '139 7020 5868';
-          const grid = document.getElementById('huhuiAllCases');
-          if (grid) {
-            grid.innerHTML = data.cases.map((item) => `
-              <article class="bg-white rounded-xl border border-slate-100 shadow-sm overflow-hidden flex flex-col justify-between">
-                ${item.image ? `<img src="${item.image}" alt="${item.title}" class="w-full h-52 object-cover" />` : ''}
-                <div class="p-6 flex-grow flex flex-col justify-between">
-                  <div>
-                    <div class="flex items-center justify-between text-xs font-semibold text-sky-700 mb-2">
-                      <span>${item.tag || ''}</span>
-                      <span class="text-slate-400 font-normal">${item.date || ''}</span>
-                    </div>
-                    <h2 class="text-xl font-bold text-slate-900 mb-3">${item.title || ''}</h2>
-                    <p class="text-sm text-slate-600 mb-4">${item.desc || ''}</p>
-                  </div>
-                  <a href="tel:${phone.replace(/\s+/g, '')}" class="text-sm font-semibold text-sky-700 hover:underline">
-                    📞 预约同类维修/工程报价：${phone} →
-                  </a>
-                </div>
-              </article>
-            `).join('');
-          }
-        })
-        .catch(() => {});
-    </script>
-  )}
 </BaseLayout>
