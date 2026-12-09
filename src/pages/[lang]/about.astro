@@ -4,6 +4,7 @@ import { currentSite } from '../../config/sites';
 import { LANGUAGES, type LangCode } from '../../i18n/ui';
 
 export function getStaticPaths() {
+  if (currentSite.id === 'huhuitech') return [];
   return (Object.keys(LANGUAGES) as LangCode[])
     .filter((code) => code !== currentSite.defaultLang)
     .map((lang) => ({ params: { lang } }));

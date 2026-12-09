@@ -40,7 +40,7 @@ const isHuhui = currentSite.id === 'huhuitech';
           <nav class="hidden sm:flex gap-5 text-sm font-medium text-slate-600">
             <a href={prefix || '/'} class="hover:text-slate-900 transition-colors">{t.nav.home}</a>
             <a href={`${prefix}/articles`} class="hover:text-slate-900 transition-colors">
-              {isHuhui && lang === 'zh' ? '维修项目与案例' : t.nav.articles}
+              {isHuhui ? '维修项目与案例' : t.nav.articles}
             </a>
             {isHuhui ? (
               <a href="tel:13970205868" class="font-semibold hover:opacity-80 transition-colors" style={`color: ${currentSite.primaryColor}`}>
@@ -52,22 +52,25 @@ const isHuhui = currentSite.id === 'huhuitech';
             <a href={`${prefix}/contact`} class="hover:text-slate-900 transition-colors">{t.footer.contact}</a>
           </nav>
 
-          <div class="relative">
-            <select
-              aria-label="Select Language"
-              onchange="if(this.value) window.location.href=this.value"
-              class="text-xs md:text-sm bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium rounded-lg px-2.5 py-1.5 border border-slate-200 cursor-pointer focus:outline-none"
-            >
-              {(Object.entries(LANGUAGES) as [LangCode, string][]).map(([code, label]) => {
-                const targetUrl = getLangPrefix(code) || '/';
-                return (
-                  <option value={targetUrl} selected={code === lang}>
-                    🌐 {label}
-                  </option>
-                );
-              })}
-            </select>
-          </div>
+          {/* 仅非 huhuitech 站点显示多语种切换器 */}
+          {!isHuhui && (
+            <div class="relative">
+              <select
+                aria-label="Select Language"
+                onchange="if(this.value) window.location.href=this.value"
+                class="text-xs md:text-sm bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium rounded-lg px-2.5 py-1.5 border border-slate-200 cursor-pointer focus:outline-none"
+              >
+                {(Object.entries(LANGUAGES) as [LangCode, string][]).map(([code, label]) => {
+                  const targetUrl = getLangPrefix(code) || '/';
+                  return (
+                    <option value={targetUrl} selected={code === lang}>
+                      🌐 {label}
+                    </option>
+                  );
+                })}
+              </select>
+            </div>
+          )}
         </div>
       </div>
     </header>
