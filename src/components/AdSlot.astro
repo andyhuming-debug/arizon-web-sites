@@ -1,0 +1,15 @@
+---
+interface Props {
+  slotType?: 'banner' | 'in-article';
+}
+const { slotType = 'banner' } = Astro.props;
+const minHeight = slotType === 'banner' ? 'min-h-[90px]' : 'min-h-[250px]';
+---
+
+<aside
+  aria-label="Advertisement"
+  class={`w-full ${minHeight} my-6 rounded-xl border border-dashed border-slate-200 bg-slate-100/60 flex items-center justify-center text-xs text-slate-400 select-none overflow-hidden`}
+>
+  <!-- 未来申请通过 Google AdSense 后，将广告单元代码粘贴于此容器中，固定最小高度可避免页面跳动 -->
+  <span>Sponsored / Ad Space</span>
+</aside>

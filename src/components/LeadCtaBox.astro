@@ -1,0 +1,27 @@
+---
+import { currentSite } from '../config/sites';
+import { UI_TEXT, type LangCode } from '../i18n/ui';
+
+interface Props {
+  lang: LangCode;
+}
+const { lang } = Astro.props;
+const t = UI_TEXT[lang].ctaBox;
+---
+
+<section class="my-10 rounded-2xl p-6 md:p-8 text-white shadow-md" style={`background-color: ${currentSite.primaryColor}`}>
+  <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+    <div>
+      <h3 class="text-xl md:text-2xl font-bold mb-2">{t.title}</h3>
+      <p class="text-white/90 text-sm md:text-base max-w-2xl">{t.desc}</p>
+    </div>
+    <a
+      href="https://app.discthinking.com"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="shrink-0 bg-white text-slate-900 font-semibold px-6 py-3 rounded-lg shadow hover:bg-slate-100 transition"
+    >
+      {t.btn}
+    </a>
+  </div>
+</section>

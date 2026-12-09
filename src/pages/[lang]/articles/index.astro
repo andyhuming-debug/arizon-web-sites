@@ -1,0 +1,14 @@
+---
+import ArticlesView from '../../../components/ArticlesView.astro';
+import { currentSite } from '../../../config/sites';
+import { LANGUAGES, type LangCode } from '../../../i18n/ui';
+
+export function getStaticPaths() {
+  return (Object.keys(LANGUAGES) as LangCode[])
+    .filter((code) => code !== currentSite.defaultLang)
+    .map((lang) => ({ params: { lang } }));
+}
+
+const { lang } = Astro.params as { lang: LangCode };
+---
+<ArticlesView lang={lang} />

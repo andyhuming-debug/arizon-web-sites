@@ -1,0 +1,72 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { currentSite } from '../config/sites';
+import { UI_TEXT, type LangCode } from '../i18n/ui';
+
+interface Props {
+  type: 'about' | 'privacy' | 'contact';
+  lang: LangCode;
+}
+const { type, lang } = Astro.props;
+const t = UI_TEXT[lang];
+const isZh = lang === 'zh';
+
+const pageTitle =
+  type === 'about' ? t.footer.about : type === 'privacy' ? t.footer.privacy : t.footer.contact;
+---
+
+<BaseLayout title={pageTitle} lang={lang}>
+  <article class="bg-white rounded-2xl p-8 md:p-10 shadow-sm border border-slate-100 prose max-w-none text-slate-700 leading-relaxed space-y-4">
+    <h1 class="text-2xl md:text-3xl font-bold text-slate-900 mb-4">{pageTitle}</h1>
+
+    {type === 'about' && (
+      isZh ? (
+        <>
+          <p><strong>{currentSite.name}（{currentSite.domain}）</strong> 专注于企业人才发展（L&D）、组织发展（OD）与领导力实战工具沉淀。</p>
+          <p>我们致力于为人力资源管理者、企业内训师及业务负责人提供经过实战检验的培训需求诊断模板、团队协作评估工具与管理方法论，助力企业构建高绩效组织。</p>
+        </>
+      ) : (
+        <>
+          <p><strong>{currentSite.name} ({currentSite.domain})</strong> is dedicated to practical Learning & Development (L&D), Organizational Development (OD), and leadership frameworks.</p>
+          <p>We provide HR leaders, corporate trainers, and people managers with field-tested templates, behavioral assessments, and actionable management guides to build high-performing teams.</p>
+        </>
+      )
+    )}
+
+    {type === 'privacy' && (
+      isZh ? (
+        <>
+          <p>本隐私与 Cookie 政策说明了 <strong>{currentSite.domain}</strong> 如何收集、使用和保护访问者信息。</p>
+          <h2 class="text-lg font-bold text-slate-900 mt-4">1. Cookie 与第三方广告服务</h2>
+          <p>本站可能会使用 Cookie 来优化浏览体验并统计访问流量。同时，我们可能会接入 Google AdSense 等第三方广告联盟展示广告，这些服务商可能会使用 Cookie 根据您的历史访问记录投放相关广告。您可随时在浏览器设置中管理或禁用 Cookie。</p>
+          <h2 class="text-lg font-bold text-slate-900 mt-4">2. 外部链接</h2>
+          <p>本站包含指向在线测评系统（如 app.discthinking.com）等外部服务的链接，请在使用相关服务时参阅其独立的隐私条款。</p>
+        </>
+      ) : (
+        <>
+          <p>This Privacy & Cookie Policy explains how <strong>{currentSite.domain}</strong> handles visitor data and cookies.</p>
+          <h2 class="text-lg font-bold text-slate-900 mt-4">1. Cookies & Third-Party Advertising</h2>
+          <p>We use essential cookies to improve site performance and analyze traffic. Third-party vendors, including Google AdSense, may use cookies to serve ads based on a user's prior visits to this website or other websites. Users may opt out of personalized advertising by visiting Google Ads Settings.</p>
+          <h2 class="text-lg font-bold text-slate-900 mt-4">2. External Links</h2>
+          <p>Our website contains links to external assessment tools (such as app.discthinking.com). Please review their respective privacy policies when interacting with those services.</p>
+        </>
+      )
+    )}
+
+    {type === 'contact' && (
+      isZh ? (
+        <>
+          <p>如您对本站工具模板、文章内容或企业内训与团队测评合作有任何疑问，欢迎通过以下方式与我们联系：</p>
+          <p><strong>官方邮箱：</strong> <a href={`mailto:${currentSite.contactEmail}`} class="text-blue-600 underline">{currentSite.contactEmail}</a></p>
+          <p><strong>在线测评体验：</strong> <a href="https://app.discthinking.com" target="_blank" class="text-blue-600 underline">https://app.discthinking.com</a></p>
+        </>
+      ) : (
+        <>
+          <p>For inquiries regarding our training toolkits, editorial content, or corporate workshop collaborations, please reach out to us:</p>
+          <p><strong>Email:</strong> <a href={`mailto:${currentSite.contactEmail}`} class="text-blue-600 underline">{currentSite.contactEmail}</a></p>
+          <p><strong>Online Assessment Platform:</strong> <a href="https://app.discthinking.com" target="_blank" class="text-blue-600 underline">https://app.discthinking.com</a></p>
+        </>
+      )
+    )}
+  </article>
+</BaseLayout>

@@ -1,17 +1,26 @@
 ---
 import '../styles/global.css';
-import { currentSite } from '../config/sites';
+import { currentSite, getLangPrefix } from '../config/sites';
+import { LANGUAGES, UI_TEXT, type LangCode } from '../i18n/ui';
 
 interface Props {
   title: string;
   description?: string;
+  lang?: LangCode;
 }
 
-const { title, description = currentSite.tagline } = Astro.props;
+const {
+  lang = currentSite.defaultLang,
+  title,
+  description = currentSite.tagline[lang],
+} = Astro.props;
+
+const t = UI_TEXT[lang];
+const prefix = getLangPrefix(lang);
 ---
 
 <!doctype html>
-<html lang={currentSite.lang}>
+<html lang={lang}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -21,15 +30,37 @@ const { title, description = currentSite.tagline } = Astro.props;
   </head>
   <body class="bg-slate-50 text-slate-800 font-sans antialiased flex flex-col min-h-screen">
     <header class="bg-white border-b border-slate-200 sticky top-0 z-50">
-      <div class="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between">
-        <a href="/" class="font-bold text-xl tracking-tight" style={`color: ${currentSite.primaryColor}`}>
+      <div class="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between gap-4">
+        <a href={prefix || '/'} class="font-bold text-lg md:text-xl tracking-tight shrink-0" style={`color: ${currentSite.primaryColor}`}>
           {currentSite.name}
         </a>
-        <nav class="flex gap-6 text-sm font-medium text-slate-600">
-          {currentSite.nav.map((item) => (
-            <a href={item.href} class="hover:text-slate-900 transition-colors">{item.label}</a>
-          ))}
-        </nav>
+
+        <div class="flex items-center gap-4 md:gap-6">
+          <nav class="hidden sm:flex gap-5 text-sm font-medium text-slate-600">
+            <a href={prefix || '/'} class="hover:text-slate-900 transition-colors">{t.nav.home}</a>
+            <a href={`${prefix}/articles`} class="hover:text-slate-900 transition-colors">{t.nav.articles}</a>
+            <a href="https://app.discthinking.com" target="_blank" class="hover:text-slate-900 transition-colors">{t.nav.assessment}</a>
+            <a href={`${prefix}/about`} class="hover:text-slate-900 transition-colors">{t.nav.about}</a>
+          </nav>
+
+          <!-- 多语种一键切换选择器 -->
+          <div class="relative">
+            <select
+              aria-label="Select Language"
+              onchange="if(this.value) window.location.href=this.value"
+              class="text-xs md:text-sm bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium rounded-lg px-2.5 py-1.5 border border-slate-200 cursor-pointer focus:outline-none"
+            >
+              {(Object.entries(LANGUAGES) as [LangCode, string][]).map(([code, label]) => {
+                const targetUrl = getLangPrefix(code) || '/';
+                return (
+                  <option value={targetUrl} selected={code === lang}>
+                    🌐 {label}
+                  </option>
+                );
+              })}
+            </select>
+          </div>
+        </div>
       </div>
     </header>
 
@@ -42,10 +73,11 @@ const { title, description = currentSite.tagline } = Astro.props;
         <div>
           © {new Date().getFullYear()} {currentSite.name} ({currentSite.domain}). All rights reserved.
         </div>
-        <div class="flex gap-6">
-          <a href="/about" class="hover:underline">{currentSite.id === 'tm' ? 'About Us' : '关于我们'}</a>
-          <a href="/privacy" class="hover:underline">{currentSite.id === 'tm' ? 'Privacy & Cookie Policy' : '隐私与Cookie政策'}</a>
-          <a href="/contact" class="hover:underline">{currentSite.id === 'tm' ? 'Contact' : '联系我们'}</a>
+        <div class="flex flex-wrap gap-6">
+          <a href={`${prefix}/articles`} class="hover:underline">{t.nav.articles}</a>
+          <a href={`${prefix}/about`} class="hover:underline">{t.footer.about}</a>
+          <a href={`${prefix}/privacy`} class="hover:underline">{t.footer.privacy}</a>
+          <a href={`${prefix}/contact`} class="hover:underline">{t.footer.contact}</a>
         </div>
       </div>
     </footer>
