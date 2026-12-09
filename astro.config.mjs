@@ -1,16 +1,12 @@
 import { defineConfig } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
-import sitemap from '@astrojs/sitemap';
-
-const siteUrl =
-  process.env.SITE_ID === 'chinahrd'
-    ? 'https://chinahrd.club'
-    : 'https://training-manager.com';
+import cloudflare from '@astrojs/cloudflare';
 
 export default defineConfig({
-  site: siteUrl,
+  site: process.env.SITE_URL || 'https://training-manager.com',
+  output: 'server',
+  adapter: cloudflare(),
   vite: {
     plugins: [tailwindcss()],
   },
-  integrations: [sitemap()],
 });

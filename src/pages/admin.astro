@@ -1,0 +1,240 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { DEFAULT_HUHUI_DATA, type HuhuiSiteData } from './api/huhui';
+
+let siteData: HuhuiSiteData = DEFAULT_HUHUI_DATA;
+try {
+  const kv = (Astro.locals as any)?.runtime?.env?.HUHUI_KV;
+  if (kv) {
+    const saved = await kv.get('site_data', 'json');
+    if (saved) siteData = saved as HuhuiSiteData;
+  }
+} catch {}
+---
+
+<BaseLayout title="网站内容管理后台" lang="zh">
+  <div class="max-w-3xl mx-auto">
+    <div id="loginBox" class="bg-white rounded-2xl p-8 shadow-sm border border-slate-100 max-w-md mx-auto">
+      <h1 class="text-2xl font-bold text-slate-900 mb-2">胡晖科技 · 网站管理后台</h1>
+      <p class="text-sm text-slate-500 mb-6">请输入管理密码，即可在手机或电脑上直接更新公告、电话与最新维修案例。</p>
+      <input
+        id="passwordInput"
+        type="password"
+        placeholder="请输入后台密码"
+        class="w-full px-4 py-3 rounded-xl border border-slate-200 mb-4 focus:outline-none focus:border-sky-600"
+      />
+      <button
+        id="loginBtn"
+        class="w-full py-3 rounded-xl bg-sky-700 text-white font-semibold hover:bg-sky-800 transition"
+      >
+        进入后台管理
+      </button>
+      <p id="loginMsg" class="text-xs text-red-600 mt-3 hidden"></p>
+    </div>
+
+    <div id="editorBox" class="hidden space-y-6">
+      <div class="bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-slate-100">
+        <div class="flex items-center justify-between mb-6">
+          <h2 class="text-xl font-bold text-slate-900">1. 店铺基础信息与首页公告</h2>
+          <a href="/qrcode" target="_blank" class="text-xs bg-sky-50 text-sky-700 px-3 py-1.5 rounded-lg font-medium hover:bg-sky-100">
+            查看/下载官网二维码 →
+          </a>
+        </div>
+
+        <div class="space-y-4">
+          <div>
+            <label class="block text-sm font-medium text-slate-700 mb-1">首页顶部服务公告（留空则不显示）</label>
+            <input id="noticeInput" type="text" value={siteData.notice} class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm" />
+          </div>
+          <div class="grid md:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-sm font-medium text-slate-700 mb-1">联系电话（胡晖）</label>
+              <input id="phoneInput" type="text" value={siteData.phone} class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm" />
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-slate-700 mb-1">门店与工程部地址</label>
+              <input id="addressInput" type="text" value={siteData.address} class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-slate-100">
+        <div class="flex items-center justify-between mb-4">
+          <h2 class="text-xl font-bold text-slate-900">2. 最新维修与液晶屏工程案例</h2>
+          <button id="addCaseBtn" type="button" class="px-4 py-2 rounded-lg bg-slate-900 text-white text-xs font-semibold hover:bg-slate-800">
+            + 新增一条案例
+          </button>
+        </div>
+        <p class="text-xs text-slate-500 mb-6">支持直接在手机相册选择施工现场照片上传（系统会自动压缩以保证网页秒开）。</p>
+
+        <div id="casesContainer" class="space-y-6"></div>
+      </div>
+
+      <div class="sticky bottom-4 bg-white/95 backdrop-blur p-4 rounded-2xl shadow-lg border border-slate-200 flex items-center justify-between gap-4">
+        <span id="saveStatus" class="text-sm text-slate-600">修改完成后点击右侧保存即可全网实时生效</span>
+        <button id="saveBtn" type="button" class="px-8 py-3 rounded-xl bg-sky-700 text-white font-bold shadow hover:bg-sky-800 transition shrink-0">
+          保存并立即发布
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script define:vars={{ initialData: siteData }}>
+    let currentData = initialData;
+    let savedPassword = '';
+
+    const loginBox = document.getElementById('loginBox');
+    const editorBox = document.getElementById('editorBox');
+    const passwordInput = document.getElementById('passwordInput');
+    const loginBtn = document.getElementById('loginBtn');
+    const loginMsg = document.getElementById('loginMsg');
+    const casesContainer = document.getElementById('casesContainer');
+
+    function compressImage(file) {
+      return new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.createElement('canvas');
+            const maxW = 800;
+            const scale = img.width > maxW ? maxW / img.width : 1;
+            canvas.width = img.width * scale;
+            canvas.height = img.height * scale;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL('image/jpeg', 0.78));
+          };
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function renderCases() {
+      casesContainer.innerHTML = '';
+      currentData.cases.forEach((item, idx) => {
+        const card = document.createElement('div');
+        card.className = 'p-5 rounded-xl border border-slate-200 bg-slate-50/70 space-y-3';
+        card.innerHTML = `
+          <div class="flex justify-between items-center">
+            <span class="text-xs font-bold text-sky-700">案例 #${idx + 1}</span>
+            <button type="button" data-del="${idx}" class="text-xs text-red-600 hover:underline">删除此条</button>
+          </div>
+          <div class="grid md:grid-cols-2 gap-3">
+            <input type="text" data-field="tag" data-idx="${idx}" value="${item.tag || ''}" placeholder="分类标签（如：弱电工程 · 商显安装）" class="px-3 py-2 rounded-lg border border-slate-200 bg-white text-sm" />
+            <input type="text" data-field="date" data-idx="${idx}" value="${item.date || ''}" placeholder="日期（如：2026-12）" class="px-3 py-2 rounded-lg border border-slate-200 bg-white text-sm" />
+          </div>
+          <input type="text" data-field="title" data-idx="${idx}" value="${item.title || ''}" placeholder="案例标题" class="w-full px-3 py-2 rounded-lg border border-slate-200 bg-white text-sm font-medium" />
+          <textarea data-field="desc" data-idx="${idx}" rows="3" placeholder="详细说明故障原因、施工方案或维修结果..." class="w-full px-3 py-2 rounded-lg border border-slate-200 bg-white text-sm">${item.desc || ''}</textarea>
+          <div class="flex items-center gap-4">
+            <label class="cursor-pointer inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-medium text-slate-700 hover:bg-slate-100">
+              📷 选择现场照片
+              <input type="file" accept="image/*" data-img="${idx}" class="hidden" />
+            </label>
+            ${item.image ? `<img src="${item.image}" class="h-14 w-20 object-cover rounded border" />` : '<span class="text-xs text-slate-400">暂无配图</span>'}
+          </div>
+        `;
+        casesContainer.appendChild(card);
+      });
+
+      casesContainer.querySelectorAll('[data-field]').forEach((el) => {
+        el.addEventListener('input', (e) => {
+          const i = Number(e.target.dataset.idx);
+          const f = e.target.dataset.field;
+          currentData.cases[i][f] = e.target.value;
+        });
+      });
+
+      casesContainer.querySelectorAll('[data-del]').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          const i = Number(e.target.dataset.del);
+          currentData.cases.splice(i, 1);
+          renderCases();
+        });
+      });
+
+      casesContainer.querySelectorAll('[data-img]').forEach((inp) => {
+        inp.addEventListener('change', async (e) => {
+          const file = e.target.files?.[0];
+          if (!file) return;
+          const i = Number(e.target.dataset.img);
+          const base64 = await compressImage(file);
+          currentData.cases[i].image = base64;
+          renderCases();
+        });
+      });
+    }
+
+    loginBtn.addEventListener('click', async () => {
+      const pwd = passwordInput.value.trim();
+      if (!pwd) return;
+      loginBtn.textContent = '验证中...';
+      const res = await fetch('/api/huhui', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          password: pwd,
+          data: {
+            notice: document.getElementById('noticeInput').value,
+            phone: document.getElementById('phoneInput').value,
+            address: document.getElementById('addressInput').value,
+            cases: currentData.cases,
+          },
+        }),
+      });
+      const json = await res.json();
+      if (json.ok) {
+        savedPassword = pwd;
+        loginBox.classList.add('hidden');
+        editorBox.classList.remove('hidden');
+        renderCases();
+      } else {
+        loginBtn.textContent = '进入后台管理';
+        loginMsg.textContent = json.error || '密码错误';
+        loginMsg.classList.remove('hidden');
+      }
+    });
+
+    document.getElementById('addCaseBtn').addEventListener('click', () => {
+      currentData.cases.unshift({
+        id: String(Date.now()),
+        tag: '弱电工程 · 现场案例',
+        title: '',
+        desc: '',
+        date: new Date().toISOString().slice(0, 7),
+      });
+      renderCases();
+    });
+
+    document.getElementById('saveBtn').addEventListener('click', async () => {
+      const statusEl = document.getElementById('saveStatus');
+      const saveBtn = document.getElementById('saveBtn');
+      saveBtn.textContent = '正在发布...';
+      statusEl.textContent = '正在保存数据到云端...';
+
+      const payload = {
+        notice: document.getElementById('noticeInput').value,
+        phone: document.getElementById('phoneInput').value,
+        address: document.getElementById('addressInput').value,
+        cases: currentData.cases,
+      };
+
+      const res = await fetch('/api/huhui', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ password: savedPassword, data: payload }),
+      });
+      const json = await res.json();
+      saveBtn.textContent = '保存并立即发布';
+      if (json.ok) {
+        statusEl.textContent = '✅ 已成功发布！刷新首页即可看到最新内容。';
+        statusEl.className = 'text-sm text-emerald-700 font-semibold';
+      } else {
+        statusEl.textContent = '❌ ' + (json.error || '保存失败');
+        statusEl.className = 'text-sm text-red-600 font-semibold';
+      }
+    });
+  </script>
+</BaseLayout>

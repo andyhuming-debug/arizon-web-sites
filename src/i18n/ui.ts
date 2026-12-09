@@ -25,47 +25,13 @@ export const UI_TEXT: Record<LangCode, {
     tm: { c1Title: string; c1Desc: string; c2Title: string; c2Desc: string; c3Title: string; c3Desc: string };
     chinahrd: { c1Title: string; c1Desc: string; c2Title: string; c2Desc: string; c3Title: string; c3Desc: string };
     salesmap: { c1Title: string; c1Desc: string; c2Title: string; c2Desc: string; c3Title: string; c3Desc: string };
-    huhuitech: { c1Title: string; c1Desc: string; c2Title: string; c2Desc: string; c3Title: string; c3Desc: string };
-  };
-  articles: {
-    heading: string;
-    sub: string;
-    readMore: string;
-    back: string;
-  };
-  ctaBox: {
-    title: string;
-    desc: string;
-    btn: string;
-  };
-  footer: {
-    about: string;
-    privacy: string;
-    contact: string;
-  };
-}> = {
-  en: {
-    nav: { home: 'Home', articles: 'Playbooks & Tools', assessment: 'Free Assessment', about: 'About' },
-    hero: {
-      badgeTM: 'FOR L&D LEADERS & HR MANAGERS',
-      badgeHRD: 'HRD · OD · LEADERSHIP INSIGHTS',
-      badgeSales: 'B2B SALES PLAYBOOKS & DEAL MAPPING',
-      badgeHuhui: 'LOCAL REPAIR & COMMERCIAL DISPLAY ENGINEERING',
-      titleTM: 'Actionable Training Templates, Workshop Guides & Team Diagnostics',
-      titleHRD: 'Building High-Performing Organizations: Talent & Leadership Hub',
-      titleSales: 'Navigate Complex B2B Buying Committees & Close High-Value Deals',
-      titleHuhui: 'Home Appliance Repair & Commercial LCD Display Installation',
-      ctaBtn: 'Start 3-Min Free Assessment →',
-      secondaryBtn: 'Explore Guides',
-    },
-    cards: {
-      tm: {
-        c1Title: 'Training Needs Analysis (TNA)',
-        c1Desc: 'Structured templates to align employee skill gaps with measurable business KPIs.',
-        c2Title: 'Leadership & Team Dynamics',
-        c2Desc: 'Behavioral style frameworks to resolve workplace conflict and strengthen cross-team trust.',
-        c3Title: 'ROI & Kirkpatrick Evaluation',
-        c3Desc: 'Ready-to-use survey sheets and 90-day post-training behavior transfer checklists.',
+    huhuitech: {
+        c1Title: '智能手机芯片级快修',
+        c1Desc: '精修苹果、华为、小米、OPPO/vivo等各品牌手机碎屏更换、原装电池、进水不开机及主板故障。',
+        c2Title: '家庭电器快速上门维修',
+        c2Desc: '承接液晶电视、空调、洗衣机、冰箱及厨房电器上门检测与芯片级维修，先检测后报价。',
+        c3Title: '液晶显示屏安装与工程维保',
+        c3Desc: '企业会议室大屏、商超广告机、监控中心液晶拼接屏挂装施工、信号调试与定期维保。',
       },
       chinahrd: {
         c1Title: 'Training Needs Analysis (TNA)',
