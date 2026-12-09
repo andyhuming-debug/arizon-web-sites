@@ -1,0 +1,338 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { currentSite } from '../config/sites';
+import { SALES_QUESTIONS } from '../data/salesAssessment';
+---
+
+<BaseLayout title="B2B 销售顾问情景行为风格测评（简版）" lang="zh">
+  <div class="max-w-3xl mx-auto">
+    <!-- 步骤 1：免邀请码，填写姓名与邮箱即可开始 -->
+    <section id="introStep" class="bg-white rounded-2xl p-8 md:p-10 shadow-sm border border-slate-100">
+      <div class="flex items-center justify-between gap-2 mb-4">
+        <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-800">
+          B2B 销售实战版 · 16 组核心情景 · 约 3 分钟
+        </span>
+        <a href="/qrcode" class="text-xs font-medium text-amber-700 hover:underline">📱 扫码分享给团队 →</a>
+      </div>
+
+      <h1 class="text-2xl md:text-3xl font-bold text-slate-900 mb-3">
+        测测你的 B2B 销售沟通与大客户攻单风格（DISC）
+      </h1>
+      <p class="text-slate-600 text-sm md:text-base mb-6 leading-relaxed">
+        无需邀请码，直接填写您的姓名与邮箱即可开启测评。系统将基于真实 B2B 拜访破冰、异议处理、方案报价与谈判情景，生成您的专属销售风格报告及 <strong>D / I / S / C 四类买家应对策略</strong>。
+      </p>
+
+      <div class="bg-slate-50 rounded-xl p-6 border border-slate-200/80 space-y-4">
+        <div class="grid md:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-sm font-semibold text-slate-700 mb-1">您的姓名 <span class="text-red-500">*</span></label>
+            <input
+              id="userName"
+              type="text"
+              placeholder="例如：张明"
+              class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-sm focus:outline-none focus:border-amber-600"
+            />
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-slate-700 mb-1">工作邮箱（用于接收完整报告） <span class="text-red-500">*</span></label>
+            <input
+              id="userEmail"
+              type="email"
+              placeholder="name@company.com"
+              class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-sm focus:outline-none focus:border-amber-600"
+            />
+          </div>
+        </div>
+        <p id="introError" class="text-xs text-red-600 hidden"></p>
+        <button
+          id="startBtn"
+          type="button"
+          class="w-full py-3.5 rounded-xl text-white font-bold shadow-sm hover:opacity-95 transition"
+          style={`background-color: ${currentSite.primaryColor}`}
+        >
+          立即开始销售情景测评 →
+        </button>
+      </div>
+    </section>
+
+    <!-- 步骤 2：16 题情景测评答题区 -->
+    <section id="quizStep" class="hidden space-y-6">
+      <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 sticky top-20 z-30">
+        <div class="flex justify-between text-xs font-semibold text-slate-600 mb-2">
+          <span>测评人：<strong id="displayUserName"></strong></span>
+          <span>已完成 <strong id="answeredCount" class="text-amber-700">0</strong> / {SALES_QUESTIONS.length} 题</span>
+        </div>
+        <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+          <div id="progressBar" class="h-full bg-amber-600 transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <div id="questionsList" class="space-y-5">
+        {SALES_QUESTIONS.map((q, index) => (
+          <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100" data-q-card={q.id}>
+            <div class="text-xs font-bold text-amber-700 mb-1">第 {index + 1} 题 / 共 {SALES_QUESTIONS.length} 题</div>
+            <h2 class="text-base md:text-lg font-bold text-slate-900 mb-4">{q.scenario}</h2>
+            <div class="space-y-2.5">
+              {q.options.map((opt) => (
+                <label class="flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 hover:border-amber-500 hover:bg-amber-50/40 cursor-pointer transition">
+                  <input
+                    type="radio"
+                    name={`q_${q.id}`}
+                    value={opt.type}
+                    data-qid={q.id}
+                    class="mt-1 accent-amber-700"
+                  />
+                  <span class="text-sm text-slate-700 leading-relaxed">{opt.text}</span>
+                </label>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 text-center">
+        <p id="quizError" class="text-xs text-red-600 mb-3 hidden"></p>
+        <button
+          id="submitQuizBtn"
+          type="button"
+          class="w-full md:w-auto px-10 py-3.5 rounded-xl text-white font-bold shadow hover:opacity-95 transition"
+          style={`background-color: ${currentSite.primaryColor}`}
+        >
+          生成我的专属销售风格报告
+        </button>
+      </div>
+    </section>
+
+    <!-- 步骤 3：个性化销售风格报告 -->
+    <section id="resultStep" class="hidden space-y-6">
+      <div class="bg-white rounded-2xl p-8 shadow-sm border border-slate-100">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <span class="px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-900" id="resBadge"></span>
+          <span class="text-xs text-slate-400" id="resMeta"></span>
+        </div>
+
+        <h1 class="text-2xl md:text-3xl font-bold text-slate-900 mb-2">
+          您的销售主导风格：<span class="text-amber-700" id="resTitle"></span>
+        </h1>
+        <p class="text-slate-600 text-sm md:text-base leading-relaxed mb-6" id="resSummary"></p>
+
+        <!-- 四维度得分条 (D / I / S / C 全大写) -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6" id="scoreBars"></div>
+
+        <div class="grid md:grid-cols-2 gap-6 pt-4 border-t border-slate-100">
+          <div class="bg-emerald-50/60 rounded-xl p-5 border border-emerald-100">
+            <h3 class="font-bold text-emerald-900 text-sm mb-3">✅ 您的核心销售优先性与赢单优势</h3>
+            <ul id="resPriorities" class="space-y-2 text-sm text-emerald-900/90 list-disc pl-4"></ul>
+          </div>
+          <div class="bg-amber-50/60 rounded-xl p-5 border border-amber-100">
+            <h3 class="font-bold text-amber-900 text-sm mb-3">⚠️ 跨风格沟通挑战与盲区提醒</h3>
+            <ul id="resBlindSpots" class="space-y-2 text-sm text-amber-900/90 list-disc pl-4"></ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- 四类买家应对作战地图 -->
+      <div class="bg-white rounded-2xl p-8 shadow-sm border border-slate-100">
+        <h2 class="text-xl font-bold text-slate-900 mb-2">实战指南：如何调整您的风格以攻克 D / I / S / C 四类买家？</h2>
+        <p class="text-xs text-slate-500 mb-6">在拜访关键决策人（EB）与技术把关人前，对照下表快速调整您的开场与提案策略：</p>
+        <div id="buyerPlaybookGrid" class="grid md:grid-cols-2 gap-4"></div>
+      </div>
+
+      <!-- 导流至深度完整版测评 -->
+      <div class="bg-slate-900 text-white rounded-2xl p-8 text-center">
+        <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-amber-500/20 text-amber-300 mb-3">
+          企业团队诊断与 25 页完整版个人发展报告
+        </span>
+        <h3 class="text-xl md:text-2xl font-bold mb-2">想要获取包含 12 区域雷达定位与客户匹配度的完整版报告？</h3>
+        <p class="text-sm text-slate-300 max-w-xl mx-auto mb-6">
+          当前为 B2B 销售顾问简版自测报告。如需为销售团队开展全员行为风格画像、大客户拜访工作坊或获取完整版专业评估，请前往深度测评平台。
+        </p>
+        <div class="flex flex-wrap justify-center gap-4">
+          <a
+            href="https://app.discthinking.com"
+            target="_blank"
+            class="px-6 py-3 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-bold text-sm transition"
+          >
+            前往完整版自适应测评系统 →
+          </a>
+          <button
+            type="button"
+            onclick="window.location.reload()"
+            class="px-6 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-medium text-sm transition"
+          >
+            重新测试
+          </button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const totalQuestions = 16;
+    const answers = {};
+    let userName = '';
+    let userEmail = '';
+
+    const introStep = document.getElementById('introStep');
+    const quizStep = document.getElementById('quizStep');
+    const resultStep = document.getElementById('resultStep');
+    const startBtn = document.getElementById('startBtn');
+    const introError = document.getElementById('introError');
+
+    startBtn.addEventListener('click', () => {
+      userName = document.getElementById('userName').value.trim();
+      userEmail = document.getElementById('userEmail').value.trim();
+
+      if (!userName || !userEmail || !userEmail.includes('@')) {
+        introError.textContent = '请填写您的真实姓名以及有效的邮箱地址（无需邀请码）。';
+        introError.classList.remove('hidden');
+        return;
+      }
+      introError.classList.add('hidden');
+      document.getElementById('displayUserName').textContent = `${userName} (${userEmail})`;
+      introStep.classList.add('hidden');
+      quizStep.classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    document.querySelectorAll('input[type="radio"]').forEach((radio) => {
+      radio.addEventListener('change', (e) => {
+        const qid = Number(e.target.dataset.qid);
+        answers[qid] = e.target.value;
+        const count = Object.keys(answers).length;
+        document.getElementById('answeredCount').textContent = String(count);
+        document.getElementById('progressBar').style.width = `${Math.round((count / totalQuestions) * 100)}%`;
+      });
+    });
+
+    const META = {
+      D: {
+        name: '掌控结果型 (D)',
+        badge: '快节奏 · 结果导向 · 决断力强',
+        summary: '你在销售中目标极其明确，擅长直击核心商业价值，不惧怕客户的强硬挑战，在推进大单拍板和突破决策僵局方面具备天然优势。',
+        priorities: ['聚焦最终结果与 ROI 回报', '快速推进销售进程与行动', '展现驾驭复杂局面的胜任力'],
+        blindSpots: [
+          '面对注重人情关系的客户（I / S 型）时，过快切入业务容易显得生硬或缺乏温度。',
+          '在客户尚未充分消化细节前急于施压成交，可能引发严谨型（C 型）客户的防御心理。',
+        ],
+      },
+      I: {
+        name: '热情影响型 (I)',
+        badge: '快节奏 · 感染力强 · 关系破冰',
+        summary: '你拥有极强的社交感染力与乐观能量，擅长在短时间内打破陌生壁垒、点燃客户对合作愿景的兴奋感，是天生的关系拓展与高层破冰高手。',
+        priorities: ['激发客户对方案的热情与愿景', '建立友好互信的个人连接', '保持高能量的快速行动节奏'],
+        blindSpots: [
+          '面对高度理性、只看数据证据的采购或技术决策人（C / DC 型）时，过度热情易被视为“不够务实”。',
+          '承诺愿景后若缺乏严谨的细节清单与交付跟进，容易在复购阶段受损。',
+        ],
+      },
+      S: {
+        name: '诚意沉稳型 (S)',
+        badge: '稳节奏 · 深度倾听 · 长期信赖',
+        summary: '你真诚谦和、极富同理心，擅长通过耐心倾听挖掘客户的真实顾虑，能给决策链中的保守派带来极强的安全感，在存量深耕与大客户维系上表现卓越。',
+        priorities: ['传递真诚可靠的服务诚意', '建立稳固持久的信任关系', '确保合作方案的可信性与低风险'],
+        blindSpots: [
+          '面对快节奏、讲究效率的强势买家（D 型）时，铺垫过长容易让对方感到缺乏紧迫感。',
+          '因顾虑破坏和谐关系，在临门一脚时往往不够果断，容易被拖入漫长的“再考虑一下”。',
+        ],
+      },
+      C: {
+        name: '质量严谨型 (C)',
+        badge: '稳节奏 · 数据实证 · 专家权威',
+        summary: '你逻辑严密、注重细节与交付品质，习惯用客观数据和实证案例支撑每一个商业主张，在复杂技术型 B2B 销售与标书方案评估中极具权威说服力。',
+        priorities: ['确保方案与交付的高品质标准', '用数据与专业胜任力建立权威', '提供零隐患的可信性保障'],
+        blindSpots: [
+          '在初次沟通时呈现过多技术细节，容易让只关心核心结果的买家（D / I 型）失去耐心。',
+          '过度谨慎与分析可能延缓报单和逼单节奏，让竞争对手抢占先机。',
+        ],
+      },
+    };
+
+    const PLAYBOOK = [
+      {
+        type: 'D',
+        label: '掌控型买家 (D) · 要结果、怕浪费时间',
+        cues: '说话直接、打断寒暄、频繁看表、直问“最终能省多少钱/提升多少效率”。',
+        strategy: '结论先行，3 分钟内给出核心 ROI 摘要与 2 个清晰选项；展现专业自信，不纠缠细枝末节。',
+      },
+      {
+        type: 'I',
+        label: '影响型买家 (I) · 重感觉、爱创新、讲交情',
+        cues: '热情健谈、爱聊行业趋势与个人故事、对枯燥参数表容易走神。',
+        strategy: '先建立轻松友好的个人连接，用标杆客户故事与创新亮点点燃其兴奋感，再简明敲定下一步。',
+      },
+      {
+        type: 'S',
+        label: '沉稳型买家 (S) · 求稳妥、怕担责、重真诚',
+        cues: '语速温和、善于倾听、反复确认“实施会不会影响现有团队、售后谁来负责”。',
+        strategy: '放慢节奏真诚倾听，重点展示平滑过渡方案、售后服务承诺与同行业稳健落地案例。',
+      },
+      {
+        type: 'C',
+        label: '严谨型买家 (C) · 抠细节、重逻辑、持怀疑态度',
+        cues: '表情克制、追问技术参数与合同条款、对任何夸大宣传本能反感。',
+        strategy: '用详实数据、测试报告与对比矩阵说话，不催促拍板，给足其独立分析验证的时间与材料。',
+      },
+    ];
+
+    document.getElementById('submitQuizBtn').addEventListener('click', async () => {
+      const quizError = document.getElementById('quizError');
+      if (Object.keys(answers).length < totalQuestions) {
+        quizError.textContent = `您还有 ${totalQuestions - Object.keys(answers).length} 道情景题未选择，请全部完成后再生成报告。`;
+        quizError.classList.remove('hidden');
+        return;
+      }
+      quizError.classList.add('hidden');
+
+      const scores = { D: 0, I: 0, S: 0, C: 0 };
+      Object.values(answers).forEach((t) => { scores[t] += 1; });
+
+      const sorted = ['D', 'I', 'S', 'C'].sort((a, b) => scores[b] - scores[a]);
+      const primary = sorted[0];
+      const second = sorted[1];
+      const hasSecond = (scores[primary] - scores[second] <= 2) && scores[second] >= 3;
+      const profileCode = hasSecond ? `${primary}${second}` : primary;
+      const meta = META[primary];
+
+      // 异步保存销售线索至云端 KV
+      fetch('/api/sales-lead', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name: userName, email: userEmail, profileCode, scores }),
+      }).catch(() => {});
+
+      document.getElementById('resBadge').textContent = meta.badge;
+      document.getElementById('resMeta').textContent = `测评人：${userName} (${userEmail}) · 类型代码：${profileCode}`;
+      document.getElementById('resTitle').textContent = hasSecond ? `${meta.name} · 兼具 ${second} 倾向` : meta.name;
+      document.getElementById('resSummary').textContent = meta.summary;
+
+      const labels = { D: 'D 掌控型', I: 'I 影响型', S: 'S 沉稳型', C: 'C 严谨型' };
+      document.getElementById('scoreBars').innerHTML = ['D', 'I', 'S', 'C'].map((k) => `
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+          <div class="flex justify-between text-xs font-bold text-slate-700 mb-1.5">
+            <span>${labels[k]}</span>
+            <span>${Math.round((scores[k] / totalQuestions) * 100)}%</span>
+          </div>
+          <div class="w-full bg-slate-200 h-2 rounded-full overflow-hidden">
+            <div class="h-full bg-amber-600" style="width: ${Math.round((scores[k] / totalQuestions) * 100)}%"></div>
+          </div>
+        </div>
+      `).join('');
+
+      document.getElementById('resPriorities').innerHTML = meta.priorities.map((p) => `<li>${p}</li>`).join('');
+      document.getElementById('resBlindSpots').innerHTML = meta.blindSpots.map((b) => `<li>${b}</li>`).join('');
+
+      document.getElementById('buyerPlaybookGrid').innerHTML = PLAYBOOK.map((item) => `
+        <div class="p-5 rounded-xl border border-slate-200 bg-slate-50/60">
+          <div class="font-bold text-slate-900 text-sm mb-2">${item.label}</div>
+          <p class="text-xs text-slate-600 mb-2"><strong>识别信号：</strong>${item.cues}</p>
+          <p class="text-xs text-amber-900 bg-amber-50 p-2.5 rounded-lg border border-amber-100"><strong>攻单策略：</strong>${item.strategy}</p>
+        </div>
+      `).join('');
+
+      quizStep.classList.add('hidden');
+      resultStep.classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  </script>
+</BaseLayout>

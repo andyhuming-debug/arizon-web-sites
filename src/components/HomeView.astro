@@ -65,8 +65,8 @@ const siteCards = t.cards[currentSite.id];
         </a>
       ) : (
         <a
-          href="https://app.discthinking.com"
-          target="_blank"
+          href={currentSite.id === "salesmap" ? "/assessment" : "https://app.discthinking.com"}
+          target={currentSite.id === "salesmap" ? "_self" : "_blank"}
           class="px-6 py-3 rounded-lg text-white font-medium shadow-sm hover:opacity-90 transition"
           style={`background-color: ${currentSite.primaryColor}`}
         >

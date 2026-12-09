@@ -47,7 +47,11 @@ const isHuhui = currentSite.id === 'huhuitech';
                 📞 139 7020 5868
               </a>
             ) : (
-              <a href="https://app.discthinking.com" target="_blank" class="hover:text-slate-900 transition-colors">{t.nav.assessment}</a>
+              {currentSite.id === "salesmap" ? (
+                <a href="/assessment" class="hover:text-slate-900 transition-colors">{t.nav.assessment}</a>
+              ) : (
+                <a href="https://app.discthinking.com" target="_blank" class="hover:text-slate-900 transition-colors">{t.nav.assessment}</a>
+              )}
             )}
             <a href={`${prefix}/contact`} class="hover:text-slate-900 transition-colors">{t.footer.contact}</a>
           </nav>
