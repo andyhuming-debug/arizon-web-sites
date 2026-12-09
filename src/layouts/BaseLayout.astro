@@ -54,6 +54,7 @@ const isHuhui = currentSite.id === 'huhuitech';
 
           {/* 仅非 huhuitech 站点显示多语种切换器 */}
           {!isHuhui && (
+            {!isHuhui && (
             <div class="relative">
               <select
                 aria-label="Select Language"
@@ -61,7 +62,7 @@ const isHuhui = currentSite.id === 'huhuitech';
                 class="text-xs md:text-sm bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium rounded-lg px-2.5 py-1.5 border border-slate-200 cursor-pointer focus:outline-none"
               >
                 {(Object.entries(LANGUAGES) as [LangCode, string][]).map(([code, label]) => {
-                  const targetUrl = getLangPrefix(code) || '/';
+                  const targetUrl = getLangPrefix(code) || "/";
                   return (
                     <option value={targetUrl} selected={code === lang}>
                       🌐 {label}
@@ -70,6 +71,7 @@ const isHuhui = currentSite.id === 'huhuitech';
                 })}
               </select>
             </div>
+          )}
           )}
         </div>
       </div>

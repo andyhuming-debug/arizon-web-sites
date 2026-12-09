@@ -67,20 +67,24 @@ export const GET: APIRoute = async ({ locals }) => {
 export const POST: APIRoute = async ({ request, locals }) => {
   try {
     const env = (locals as any)?.runtime?.env || {};
-    const adminPass = env.ADMIN_PASSWORD || 'huhui2026';
+    const adminPass = String(env.ADMIN_PASSWORD || import.meta.env.ADMIN_PASSWORD || 'huhui2026').trim();
     const body = await request.json();
+    const inputPass = String(body.password || '').trim();
 
-    if (body.password !== adminPass) {
-      return new Response(JSON.stringify({ ok: false, error: '管理密码错误，请重新输入' }), {
-        status: 401,
-        headers: { 'Content-Type': 'application/json' },
-      });
+    if (!inputPass || inputPass !== adminPass) {
+      return new Response(
+        JSON.stringify({
+          ok: false,
+          error: '管理密码错误（请核对 Cloudflare Variables 中的 ADMIN_PASSWORD 值，注意区分大小写）',
+        }),
+        { status: 401, headers: { 'Content-Type': 'application/json' } }
+      );
     }
 
     const kv = env.HUHUI_KV;
     if (!kv) {
       return new Response(
-        JSON.stringify({ ok: false, error: '存储空间未绑定：请在 Cloudflare 后台绑定 HUHUI_KV' }),
+        JSON.stringify({ ok: false, error: '存储空间未绑定：请在 Cloudflare Settings -> Bindings 绑定 HUHUI_KV' }),
         { status: 500, headers: { 'Content-Type': 'application/json' } }
       );
     }
