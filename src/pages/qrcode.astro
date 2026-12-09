@@ -7,10 +7,7 @@ const targetUrl = currentSite.url;
 const qrDataUrl = await QRCode.toDataURL(targetUrl, {
   width: 600,
   margin: 2,
-  color: {
-    dark: '#0f172a',
-    light: '#ffffff',
-  },
+  color: { dark: '#0f172a', light: '#ffffff' },
 });
 ---
 
@@ -21,20 +18,15 @@ const qrDataUrl = await QRCode.toDataURL(targetUrl, {
     </span>
     <h1 class="text-2xl font-bold text-slate-900 mb-2">{currentSite.name}</h1>
     <p class="text-sm text-slate-500 mb-6">长按保存或点击下方按钮下载高清二维码，可用于名片、店铺门头及保修单印刷</p>
-
     <div class="p-4 bg-white border-2 border-slate-200 rounded-2xl inline-block mb-6 shadow-inner">
       <img src={qrDataUrl} alt="扫码进入官网" class="w-60 h-60 mx-auto" />
       <p class="text-xs font-mono text-slate-500 mt-2">{targetUrl}</p>
     </div>
-
-    {currentSite.id === 'huhuitech' && (
-      <div class="text-xs text-slate-600 bg-slate-50 rounded-xl p-4 mb-6 text-left space-y-1">
-        <p><strong>联系人：</strong>{currentSite.contactPerson}（139 7020 5868）</p>
-        <p><strong>门店地址：</strong>{currentSite.address}</p>
-        <p><strong>主营业务：</strong>家庭电器上门维修 · 液晶显示屏安装与工程维保</p>
-      </div>
-    )}
-
+    <div class="text-xs text-slate-600 bg-slate-50 rounded-xl p-4 mb-6 text-left space-y-1">
+      <p><strong>联系人：</strong>{currentSite.contactPerson}（139 7020 5868）</p>
+      <p><strong>门店地址：</strong>{currentSite.address}</p>
+      <p><strong>主营业务：</strong>智能手机精修 · 家用电器上门维修 · 液晶显示屏安装与工程维保</p>
+    </div>
     <a
       href={qrDataUrl}
       download={`${currentSite.domain}-qrcode.png`}
