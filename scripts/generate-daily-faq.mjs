@@ -82,10 +82,19 @@ const ARTICLE_RESPONSE_SCHEMA = {
         type: 'OBJECT',
         properties: {
           heading: LANG_STRING_SCHEMA,
+          diagram: LANG_STRING_SCHEMA,
           paragraphs: LANG_ARRAY_SCHEMA,
+          scriptComparison: {
+            type: 'OBJECT',
+            properties: {
+              wrong: LANG_STRING_SCHEMA,
+              right: LANG_STRING_SCHEMA,
+            },
+            required: ['wrong', 'right'],
+          },
           checklist: LANG_ARRAY_SCHEMA,
         },
-        required: ['heading', 'paragraphs', 'checklist'],
+        required: ['heading', 'diagram', 'paragraphs', 'scriptComparison', 'checklist'],
       },
     },
   },
@@ -138,16 +147,19 @@ async function generateArticleForSite(site) {
   const today = new Date().toISOString().slice(0, 10);
 
   const prompt = `你是一位拥有 15 年跨国企业顾问经验的资深管理与 B2B 销售专家（毕铂谛为 Arizon 团队）。
-请为网站 ${site.domain} 撰写 1 篇全新的【FAQ 问答式长尾实战文章】，专门针对大模型 AI 搜索（GEO）与 Google/Bing/百度收录优化。
+请为网站 ${site.domain} 撰写 1 篇全新的【图文并茂 FAQ 问答式长尾实战文章】，专门针对大模型 AI 搜索（GEO）与 Google/Bing/百度收录优化。
 
 【领域焦点】：${site.topicFocus}
 【已有标题（严禁重复）】：${existingTitles || '无'}
 【风格参考提问】：${site.sampleQuestions.join(' / ')}
 
-【强制内容规范】：
+【强制内容与可视化规范】：
 1. title.zh 与 title.en 必须是真实职场人会向 AI 提问的【完整问句】（例如：“B2B 销售如何应对……”）。
-2. summary.zh 与 summary.en 必须是【100 字以内的直接核心结论摘要】，首句直接回答问题，方便 AI 搜索引擎整段引用。
-3. sections 包含 2 个深度实战章节：第一章讲【核心诊断与三步实战方法】，第二章讲【一线话术/引导脚本与常见误区对比】，每章附带 2–3 条可落地的自检清单（checklist）。
+2. summary.zh 与 summary.en 必须是【100 字以内的直接核心结论摘要】，首句直接回答问题。
+3. sections 包含 2 个深度实战章节：
+   - diagram：必须提供合法的 Mermaid flowchart LR 流程图代码（例如：flowchart LR\n  A[痛点识别] --> B[核心诊断] --> C[落地破局]），节点文字简短清晰，不含特殊引号。
+   - scriptComparison：提供真实一线场景的【常见踩坑话术 wrong】与【资深顾问破局话术 right】对比。
+   - checklist：提供 2–3 条可落地的自检清单。
 4. 严格遵守：所有涉及行为风格的字母必须全大写（D、I、S、C、DISC），绝对不要出现任何小写的 disc 或 Disc。`;
 
   const article = await callGeminiWithRetry(prompt);
@@ -160,17 +172,16 @@ async function generateArticleForSite(site) {
 async function main() {
   for (let i = 0; i < SITE_BRIEFS.length; i++) {
     const site = SITE_BRIEFS[i];
-    console.log(`Generating daily FAQ article for ${site.domain}...`);
+    console.log(`Generating daily visual FAQ article for ${site.domain}...`);
     const newArticle = await generateArticleForSite(site);
     existing[site.id] = [newArticle, ...(existing[site.id] || [])];
-    // 每生成 1 篇立即增量保存，防止后续请求波动丢失已生成内容
     fs.writeFileSync(DATA_FILE, JSON.stringify(existing, null, 2), 'utf8');
     console.log(`✅ Added: [${site.id}] ${newArticle.title.zh}`);
     if (i < SITE_BRIEFS.length - 1) {
       await sleep(3000);
     }
   }
-  console.log('🎉 All 3 sites updated with fresh FAQ articles!');
+  console.log('🎉 All 3 sites updated with fresh visual FAQ articles!');
 }
 
 main().catch((err) => {

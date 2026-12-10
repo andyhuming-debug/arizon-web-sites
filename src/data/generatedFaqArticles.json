@@ -9,7 +9,12 @@
         "fr": "FAQ · NÉGOCIATION PRIX",
         "es": "FAQ · NEGOCIACIÓN DE PRECIO"
       },
-      "readTime": { "en": "6 min FAQ guide", "zh": "6 分钟实战问答", "fr": "Guide FAQ 6 min", "es": "Guía FAQ 6 min" },
+      "readTime": {
+        "en": "6 min FAQ guide",
+        "zh": "6 分钟实战问答",
+        "fr": "Guide FAQ 6 min",
+        "es": "Guía FAQ 6 min"
+      },
       "title": {
         "en": "How Should B2B Sales Reps Handle Price Pushback from C-Style Analytical Procurement Directors?",
         "zh": "B2B 销售如何应对 C 型严谨型采购总监的压价？",
@@ -55,8 +60,32 @@
               "绝不在未削减交付范围或未缩短账期的前提下无条件降价。",
               "谈判后 24 小时内发出书面《同口径配置与 TCO 成本对比表》供其内部存档。"
             ],
-            "fr": ["Ne jamais baisser le prix sans ajuster le périmètre ou les délais de paiement."],
-            "es": ["Nunca reducir el precio sin ajustar el alcance o las condiciones de pago."]
+            "fr": [
+              "Ne jamais baisser le prix sans ajuster le périmètre ou les délais de paiement."
+            ],
+            "es": [
+              "Nunca reducir el precio sin ajustar el alcance o las condiciones de pago."
+            ]
+          },
+          "diagram": {
+            "zh": "flowchart LR\n  A[C型采购压价: 贵20%] --> B[冷静认同并要求同口径清单]\n  B --> C[出示3年TCO总拥有成本对比表]\n  C --> D{客户预算是否真封顶?}\n  D -->|否| E[锁定高SLA保障维持原价]\n  D -->|是| F[削减非核心模块提供标准版]",
+            "en": "flowchart LR\n  A[C-Buyer: 20% Too Expensive] --> B[Request Apples-to-Apples Scope]\n  B --> C[Present 3-Year TCO Table]\n  C --> D{Hard Budget Cap?}\n  D -->|No| E[Hold Price with SLA Proof]\n  D -->|Yes| F[Trade Scope Reduction for Tier-B]",
+            "fr": "flowchart LR\n  A[Acheteur C: Trop Cher] --> B[Comparer le Périmètre]\n  B --> C[Présenter le TCO 3 Ans]\n  C --> D[Ajuster le Périmètre]",
+            "es": "flowchart LR\n  A[Comprador C: Muy Caro] --> B[Comparar Alcance]\n  B --> C[Mostrar TCO a 3 Años]\n  C --> D[Ajustar Alcance]"
+          },
+          "scriptComparison": {
+            "wrong": {
+              "zh": "“王总，既然您觉得贵，我马上去向老板申请给您打个八五折，您看今天能签吗？”（瞬间暴露报价水分，引发 C 型采购进一步砍价）",
+              "en": "\"Since you feel it is expensive, let me ask my VP for a 15% discount right now—can we sign today?\" (Signals arbitrary pricing to analytical buyers)",
+              "fr": "« Je demande 15 % de remise tout de suite si vous signez aujourd’hui. »",
+              "es": "«Pido un 15% de descuento ahora mismo si firmas hoy.»"
+            },
+            "right": {
+              "zh": "“王总，您对比得很专业。低价方案通常不含 7×24 小时驻场与二次接口开发，三年隐性运维成本高出 35%。这是我们做的《同口径配置与 3 年 TCO 对比表》，如果今年预算严格封顶，我们可以先剥离二期数据看板模块，把首期投入控制在您的预算线内。”",
+              "en": "\"That is a sharp comparison. Lower bids typically exclude 24/7 SLA and API integration, adding 35% in 3-year maintenance. Here is our TCO breakdown; if this year’s cap is fixed, we can remove Phase-2 analytics to fit your exact budget.\"",
+              "fr": "« Voici notre comparatif TCO sur 3 ans. Si le budget est plafonné, retirons le module analytique phase 2 pour respecter votre enveloppe. »",
+              "es": "«Aquí tienes nuestra matriz TCO a 3 años. Si el presupuesto es fijo, podemos retirar el módulo analítico fase 2 para ajustar el monto.»"
+            }
           }
         }
       ]
@@ -72,7 +101,12 @@
         "fr": "FAQ · ROI FORMATION",
         "es": "FAQ · ROI CAPACITACIÓN"
       },
-      "readTime": { "en": "6 min FAQ guide", "zh": "6 分钟实战问答", "fr": "Guide FAQ 6 min", "es": "Guía FAQ 6 min" },
+      "readTime": {
+        "en": "6 min FAQ guide",
+        "zh": "6 分钟实战问答",
+        "fr": "Guide FAQ 6 min",
+        "es": "Guía FAQ 6 min"
+      },
       "title": {
         "en": "How Do L&D Managers Measure the 90-Day Business Impact of Corporate Training?",
         "zh": "如何评估企业培训的 90 天业务转化效果？",
@@ -108,6 +142,26 @@
             "es": [
               "Vincula cada programa con un indicador operativo claro e involucra a los gerentes directos a los 30 y 90 días."
             ]
+          },
+          "diagram": {
+            "zh": "flowchart LR\n  A[训前: 锁定1-2个业务基线KPI] --> B[结业Day0: 签署30天行动承诺卡]\n  B --> C[训后Day30: 直线经理点评真实案例]\n  C --> D[训后Day60: 小组复盘拆解阻力]\n  D --> E[训后Day90: 对比实验组业务ROI汇报]",
+            "en": "flowchart LR\n  A[Pre: Lock 1-2 Baseline KPIs] --> B[Day 0: 30-Day Action Pledge]\n  B --> C[Day 30: Line Manager Case Review]\n  C --> D[Day 60: Peer Obstacle Clinic]\n  D --> E[Day 90: Control-Group KPI ROI Report]",
+            "fr": "flowchart LR\n  A[Avant: KPI Métier] --> B[Jour 0: Engagement] --> C[Jour 30: Cas Manager] --> D[Jour 90: Bilan ROI]",
+            "es": "flowchart LR\n  A[Previo: KPI Base] --> B[Día 0: Compromiso] --> C[Día 30: Caso Real] --> D[Día 90: Reporte ROI]"
+          },
+          "scriptComparison": {
+            "wrong": {
+              "zh": "“李总，这次领导力培训学员满意度高达 4.92 分，大家都反馈讲师非常幽默、收获很大！”（业务高管完全无感，明年预算第一个被砍）",
+              "en": "\"Our leadership workshop scored 4.92/5.0 on satisfaction—everyone loved the speaker!\" (Zero P&L credibility with executives)",
+              "fr": "« La formation a obtenu 4,92/5 de satisfaction ! »",
+              "es": "«¡El curso obtuvo 4.92/5 en satisfacción!»"
+            },
+            "right": {
+              "zh": "“李总，参训的 30 名大区经理在训后 90 天内，高风险大单平均推进周期缩短了 18 天，跨部门方案评审一次通过率从 52% 提升至 79%，这是训前训后业务指标对比明细。”",
+              "en": "\"Within 90 days of training, the 30 regional managers shortened enterprise deal cycles by 18 days and raised cross-team proposal pass rates from 52% to 79%.\"",
+              "fr": "« En 90 jours, les 30 managers ont réduit le cycle de vente de 18 jours et augmenté le taux de validation de 52 % à 79 %. »",
+              "es": "«En 90 días, los 30 gerentes redujeron el ciclo de venta en 18 días y elevaron la aprobación interna del 52% al 79%.»"
+            }
           }
         }
       ]
@@ -123,7 +177,12 @@
         "fr": "FAQ · ALIGNEMENT DIRIGEANTS",
         "es": "FAQ · ALINEACIÓN EJECUTIVA"
       },
-      "readTime": { "en": "6 min FAQ guide", "zh": "6 分钟实战问答", "fr": "Guide FAQ 6 min", "es": "Guía FAQ 6 min" },
+      "readTime": {
+        "en": "6 min FAQ guide",
+        "zh": "6 分钟实战问答",
+        "fr": "Guide FAQ 6 min",
+        "es": "Guía FAQ 6 min"
+      },
       "title": {
         "en": "How Can HRDs Eliminate Cross-Department Silos When Senior Leaders Agree in Meetings but Stall in Execution?",
         "zh": "高管团队“会上全票通过、会后各自为政”，HRD 该如何破解部门墙？",
@@ -159,6 +218,26 @@
             "es": [
               "Mapea los estilos DISC del comité directivo e instala reglas claras de rendición de cuentas entre pares."
             ]
+          },
+          "diagram": {
+            "zh": "flowchart LR\n  A[高管表面和谐: 会上全票通过] --> B[DISC团队风格地图: 破除沟通盲区]\n  B --> C[确立第一团队公约: 公司利益优先]\n  C --> D[同级彼此担责: 不事事上交CEO]\n  D --> E[统一对外口径: 战略高效落地]",
+            "en": "flowchart LR\n  A[Artificial Harmony] --> B[DISC Team Style Map]\n  B --> C[First-Team P&L Charter]\n  C --> D[Direct Peer Accountability]\n  D --> E[Unified Execution Cadence]",
+            "fr": "flowchart LR\n  A[Harmonie Artificielle] --> B[Carte DISC] --> C[Charte Équipe Première] --> D[Exécution Alignée]",
+            "es": "flowchart LR\n  A[Armonía Artificial] --> B[Mapa DISC] --> C[Acuerdo Primer Equipo] --> D[Ejecución Alineada]"
+          },
+          "scriptComparison": {
+            "wrong": {
+              "zh": "“各位总监，今天这个跨部门流程大家都没意见吧？没意见我们就散会，会后各自抓紧落实。”（表面一致通过，会后各部门按各自理解拖延）",
+              "en": "\"Does everyone agree on this cross-team process? Great, let us adjourn and execute.\" (Leads to hallway politics and passive delay)",
+              "fr": "« Tout le monde est d’accord ? Parfait, on lève la séance. »",
+              "es": "«¿Todos de acuerdo? Perfecto, cerramos la reunión.»"
+            },
+            "right": {
+              "zh": "“在结束前请每位总监用 1 分钟明确：为了确保 Q3 新产品按期交付，你的部门愿意牺牲哪一项局部便利？散会后我们向各自中层传达的统一口径是什么？”",
+              "en": "\"Before we close, let each VP state in 60 seconds: what local convenience will your department trade off to hit Q3 launch, and what exact message are we cascading to middle managers?\"",
+              "fr": "« Avant de clore, quel compromis chaque direction accepte-t-elle pour tenir le lancement Q3 ? »",
+              "es": "«Antes de cerrar, ¿qué concesión hará cada dirección para asegurar el lanzamiento Q3?»"
+            }
           }
         }
       ]

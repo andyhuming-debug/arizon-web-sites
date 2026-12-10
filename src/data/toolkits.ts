@@ -9,6 +9,11 @@ export interface ToolkitSection {
     rows: Record<LangCode, string[][]>;
   };
   checklist?: Record<LangCode, string[]>;
+  diagram?: Record<LangCode, string>;
+  scriptComparison?: {
+    wrong: Record<LangCode, string>;
+    right: Record<LangCode, string>;
+  };
 }
 
 export interface ToolkitArticle {

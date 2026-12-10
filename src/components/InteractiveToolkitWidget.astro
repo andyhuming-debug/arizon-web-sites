@@ -1,0 +1,252 @@
+---
+import { currentSite } from '../config/sites';
+import type { LangCode } from '../i18n/ui';
+
+interface Props {
+  lang?: LangCode;
+}
+
+const { lang = currentSite.defaultLang } = Astro.props;
+const siteId = currentSite.id;
+const primaryColor = currentSite.primaryColor;
+const isZh = lang === 'zh';
+---
+
+{siteId !== 'huhuitech' && (
+  <section class="my-8 rounded-2xl bg-gradient-to-br from-slate-50 to-slate-100/90 border border-slate-200/90 p-6 md:p-7 shadow-sm no-print">
+    {siteId === 'salesmap' && (
+      <div id="salesDealCalculator" class="space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold bg-blue-100 text-blue-800 mb-1.5">
+              {isZh ? '⚡ 交互式实战工具 · 实时算分' : '⚡ INTERACTIVE DIAGNOSTIC · LIVE SCORER'}
+            </span>
+            <h3 class="text-lg md:text-xl font-bold text-slate-900">
+              {isZh ? 'B2B 大单赢单率与权力地图健康度自测仪' : 'B2B Enterprise Deal Win-Rate & Power Map Health Scorer'}
+            </h3>
+          </div>
+          <div class="text-right bg-white px-4 py-2.5 rounded-xl border border-slate-200 shadow-xs">
+            <div class="text-xs text-slate-500">{isZh ? '当前赢单健康分' : 'Deal Health Score'}</div>
+            <div id="dealScoreValue" class="text-2xl font-extrabold" style={`color: ${primaryColor}`}>20 / 100</div>
+          </div>
+        </div>
+
+        <p class="text-xs md:text-sm text-slate-600">
+          {isZh
+            ? '勾选你当前正在跟进的重点项目中已经落地的动作，系统将实时评估丢单风险并给出下一步破局指令：'
+            : 'Check the milestones already verified in your active deal to calculate win probability and immediate next steps:'}
+        </p>
+
+        <div class="grid md:grid-cols-2 gap-3 text-xs md:text-sm">
+          <label class="flex items-start gap-2.5 p-3.5 rounded-xl bg-white border border-slate-200 cursor-pointer hover:border-slate-400 transition">
+            <input type="checkbox" class="deal-check mt-0.5" value="25" checked />
+            <span>{isZh ? '已明确量化客户不解决痛点的财务损失（Metrics）' : 'Quantified financial cost of inaction (Metrics)'}</span>
+          </label>
+          <label class="flex items-start gap-2.5 p-3.5 rounded-xl bg-white border border-slate-200 cursor-pointer hover:border-slate-400 transition">
+            <input type="checkbox" class="deal-check mt-0.5" value="25" />
+            <span>{isZh ? '已与真正掌握最终预算拍板权的高管（EB）直接对话' : 'Met directly with the true Economic Buyer (EB)'}</span>
+          </label>
+          <label class="flex items-start gap-2.5 p-3.5 rounded-xl bg-white border border-slate-200 cursor-pointer hover:border-slate-400 transition">
+            <input type="checkbox" class="deal-check mt-0.5" value="20" />
+            <span>{isZh ? '已识别关键决策人的 D/I/S/C 风格并定制了提案结构' : 'Mapped key buyers’ D/I/S/C styles & adapted pitch'}</span>
+          </label>
+          <label class="flex items-start gap-2.5 p-3.5 rounded-xl bg-white border border-slate-200 cursor-pointer hover:border-slate-400 transition">
+            <input type="checkbox" class="deal-check mt-0.5" value="15" />
+            <span>{isZh ? '内部教练（Champion）已主动向高层递交立项支持文件' : 'Internal Champion actively pitched our case upstairs'}</span>
+          </label>
+          <label class="flex items-start gap-2.5 p-3.5 rounded-xl bg-white border border-slate-200 cursor-pointer hover:border-slate-400 transition md:col-span-2">
+            <input type="checkbox" class="deal-check mt-0.5" value="15" />
+            <span>{isZh ? '已摸清法务、信息安全审计与招投标的完整倒推时间表' : 'Verified full legal, security & procurement timeline'}</span>
+          </label>
+        </div>
+
+        <div id="dealAdviceBox" class="p-4 rounded-xl bg-amber-50 border border-amber-200 text-xs md:text-sm text-amber-950 font-medium">
+          {isZh
+            ? '⚠️ 高危预警（20分）：目前仍处于“单线盲打”状态，极易在最后阶段成为陪跑。本周首要动作：请接口人协助共同打磨一页纸高管商业论证（Business Case），约见真正预算决策人。'
+            : '⚠️ High Risk (20/100): Single-threaded deal at high risk of stalling. Priority action: Co-build a 1-page Business Case with your contact to secure an Economic Buyer meeting.'}
+        </div>
+      </div>
+    )}
+
+    {siteId === 'tm' && (
+      <div id="tmRoiCalculator" class="space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 mb-1.5">
+              {isZh ? '📊 交互式测算器 · 向 CFO 汇报利器' : '📊 INTERACTIVE ROI SIMULATOR'}
+            </span>
+            <h3 class="text-lg md:text-xl font-bold text-slate-900">
+              {isZh ? '企业培训项目 ROI 与 90 天业务转化收益测算器' : 'Corporate Training ROI & 90-Day Business Impact Calculator'}
+            </h3>
+          </div>
+          <div class="text-right bg-white px-4 py-2.5 rounded-xl border border-slate-200 shadow-xs">
+            <div class="text-xs text-slate-500">{isZh ? '预估 90 天净回报倍数' : 'Projected 90-Day ROI'}</div>
+            <div id="tmRoiRatio" class="text-2xl font-extrabold" style={`color: ${primaryColor}`}>4.2x</div>
+          </div>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-4 bg-white p-4 rounded-xl border border-slate-200 text-xs">
+          <div>
+            <label class="font-bold text-slate-700 flex justify-between mb-1">
+              <span>{isZh ? '参训骨干人数' : 'Participants'}</span>
+              <span id="tmHeadcountVal" class="text-slate-900">30 人</span>
+            </label>
+            <input id="tmHeadcount" type="range" min="10" max="200" step="5" value="30" class="w-full" />
+          </div>
+          <div>
+            <label class="font-bold text-slate-700 flex justify-between mb-1">
+              <span>{isZh ? '培训总预算（万元）' : 'Budget ($10k / 万元)'}</span>
+              <span id="tmBudgetVal" class="text-slate-900">15 万</span>
+            </label>
+            <input id="tmBudget" type="range" min="5" max="100" step="5" value="15" class="w-full" />
+          </div>
+          <div>
+            <label class="font-bold text-slate-700 flex justify-between mb-1">
+              <span>{isZh ? '90 天行为转化率' : '90-Day Transfer Rate'}</span>
+              <span id="tmTransferVal" class="text-slate-900">65%</span>
+            </label>
+            <input id="tmTransfer" type="range" min="20" max="95" step="5" value="65" class="w-full" />
+          </div>
+        </div>
+
+        <div id="tmRoiSummary" class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-xs md:text-sm text-emerald-950 font-medium">
+          {isZh
+            ? '💡 测算结论：按 30 名核心骨干人均季度新增业绩/降本贡献 4.0 万元计算，结合 65% 的 90 天行为转化率，预计产生 78.0 万元业务增量，净投资回报率（ROI）达 420%（4.2 倍）。'
+            : '💡 Projection: With 30 learners and a 65% 90-day behavior transfer rate, projected quarterly business impact reaches 78.0 units (4.2x ROI).'}
+        </div>
+      </div>
+    )}
+
+    {siteId === 'chinahrd' && (
+      <div id="hrdAlignmentScorer" class="space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold bg-purple-100 text-purple-800 mb-1.5">
+              {isZh ? '🧭 交互式组织诊断 · 高管对齐自测' : '🧭 EXECUTIVE TEAM HEALTH DIAGNOSTIC'}
+            </span>
+            <h3 class="text-lg md:text-xl font-bold text-slate-900">
+              {isZh ? '高管团队协作内耗指数与“第一团队”健康度快速诊断器' : 'Executive Team Silo & First-Team Alignment Diagnostic'}
+            </h3>
+          </div>
+          <div class="text-right bg-white px-4 py-2.5 rounded-xl border border-slate-200 shadow-xs">
+            <div class="text-xs text-slate-500">{isZh ? '团队协同健康指数' : 'Alignment Index'}</div>
+            <div id="hrdScoreVal" class="text-2xl font-extrabold" style={`color: ${primaryColor}`}>60 / 100</div>
+          </div>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-3 bg-white p-4 rounded-xl border border-slate-200 text-xs">
+          <div>
+            <label class="font-bold text-slate-700 flex justify-between mb-1">
+              <span>{isZh ? '1. 坦诚信任（敢于暴露部门短板）' : '1. Vulnerability Trust'}</span>
+              <span id="hrdQ1Val">3 / 5</span>
+            </label>
+            <input type="range" min="1" max="5" value="3" class="hrd-slider w-full" data-label="hrdQ1Val" />
+          </div>
+          <div>
+            <label class="font-bold text-slate-700 flex justify-between mb-1">
+              <span>{isZh ? '2. 建设性冲突（会上直面分歧不和稀泥）' : '2. Constructive Debate'}</span>
+              <span id="hrdQ2Val">3 / 5</span>
+            </label>
+            <input type="range" min="1" max="5" value="3" class="hrd-slider w-full" data-label="hrdQ2Val" />
+          </div>
+          <div>
+            <label class="font-bold text-slate-700 flex justify-between mb-1">
+              <span>{isZh ? '3. 清晰共识（散会后对外口径完全一致）' : '3. Decision Clarity'}</span>
+              <span id="hrdQ3Val">3 / 5</span>
+            </label>
+            <input type="range" min="1" max="5" value="3" class="hrd-slider w-full" data-label="hrdQ3Val" />
+          </div>
+          <div>
+            <label class="font-bold text-slate-700 flex justify-between mb-1">
+              <span>{isZh ? '4. 同级担责（不事事依赖 CEO 仲裁）' : '4. Peer Accountability'}</span>
+              <span id="hrdQ4Val">3 / 5</span>
+            </label>
+            <input type="range" min="1" max="5" value="3" class="hrd-slider w-full" data-label="hrdQ4Val" />
+          </div>
+        </div>
+
+        <div id="hrdAdviceBox" class="p-4 rounded-xl bg-slate-900 text-slate-100 text-xs md:text-sm">
+          {isZh
+            ? '🔍 诊断结果（60分 · 存在隐性部门墙）：高管团队表面维持礼貌，但跨部门资源博弈依赖 CEO 拍板。建议引入《打造有凝聚力团队的五项行为®》与 DISC 团队风格地图工作坊打通同级信任。'
+            : '🔍 Diagnosis (60/100 · Moderate Silo Friction): Leaders rely too heavily on CEO escalation. Recommend a Five Behaviors® & DISC executive alignment workshop.'}
+        </div>
+      </div>
+    )}
+  </section>
+)}
+
+<script define:vars={{ siteId, isZh }}>
+  if (siteId === 'salesmap') {
+    const checks = document.querySelectorAll('.deal-check');
+    const scoreEl = document.getElementById('dealScoreValue');
+    const adviceEl = document.getElementById('dealAdviceBox');
+    const updateDeal = () => {
+      let total = 0;
+      checks.forEach((c) => { if (c.checked) total += Number(c.value); });
+      if (scoreEl) scoreEl.textContent = `${total} / 100`;
+      if (adviceEl) {
+        if (total < 50) {
+          adviceEl.className = 'p-4 rounded-xl bg-amber-50 border border-amber-200 text-xs md:text-sm text-amber-950 font-medium';
+          adviceEl.textContent = isZh
+            ? `⚠️ 高危预警（${total}分）：当前决策链覆盖严重不足，极易在招标末期因低价竞品或预算冻结丢单。建议本周立刻联合内部教练约见真正预算决策人（EB）。`
+            : `⚠️ High Risk (${total}/100): Single-threaded deal. Secure an Economic Buyer meeting this week.`;
+        } else if (total < 80) {
+          adviceEl.className = 'p-4 rounded-xl bg-blue-50 border border-blue-200 text-xs md:text-sm text-blue-950 font-medium';
+          adviceEl.textContent = isZh
+            ? `📈 稳步推进（${total}分）：核心痛点与关键角色已初步打通。下一步重点：针对采购与技术把关人的 DISC 风格提前准备 TCO 成本对比与 SLA 保障条款。`
+            : `📈 Solid Traction (${total}/100): Good momentum. Prepare TCO proof & SLA terms tailored to buyer DISC styles.`;
+        } else {
+          adviceEl.className = 'p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-xs md:text-sm text-emerald-950 font-medium';
+          adviceEl.textContent = isZh
+            ? `🏆 高胜率锁定（${total}分）：决策链、量化价值与审批节点全部闭环！可立即提出包含明确上线倒计时的双选项成交方案。`
+            : `🏆 High Win Probability (${total}/100): Buying committee aligned! Present your two-option closing proposal now.`;
+        }
+      }
+    };
+    checks.forEach((c) => c.addEventListener('change', updateDeal));
+    updateDeal();
+  }
+
+  if (siteId === 'tm') {
+    const hc = document.getElementById('tmHeadcount');
+    const bg = document.getElementById('tmBudget');
+    const tr = document.getElementById('tmTransfer');
+    const updateTm = () => {
+      const n = Number(hc?.value || 30);
+      const b = Number(bg?.value || 15);
+      const r = Number(tr?.value || 65);
+      document.getElementById('tmHeadcountVal').textContent = isZh ? `${n} 人` : `${n}`;
+      document.getElementById('tmBudgetVal').textContent = isZh ? `${b} 万` : `${b}0k`;
+      document.getElementById('tmTransferVal').textContent = `${r}%`;
+      const gain = (n * 4.0 * (r / 100)).toFixed(1);
+      const ratio = ((Number(gain) - b) / b).toFixed(1);
+      document.getElementById('tmRoiRatio').textContent = `${Math.max(0.5, Number(ratio)).toFixed(1)}x`;
+      document.getElementById('tmRoiSummary').textContent = isZh
+        ? `💡 测算结论：按 ${n} 名骨干人均季度新增业绩/降本贡献 4.0 万元计算，结合 ${r}% 的 90 天行为转化率，预计产生 ${gain} 万元业务增量，扣除 ${b} 万元预算后净回报倍数达 ${Math.max(0.5, Number(ratio)).toFixed(1)} 倍。`
+        : `💡 Projection: ${n} learners at ${r}% 90-day transfer generates ${gain} units against ${b} budget (${Math.max(0.5, Number(ratio)).toFixed(1)}x net ROI).`;
+    };
+    [hc, bg, tr].forEach((el) => el?.addEventListener('input', updateTm));
+  }
+
+  if (siteId === 'chinahrd') {
+    const sliders = document.querySelectorAll('.hrd-slider');
+    const updateHrd = () => {
+      let sum = 0;
+      sliders.forEach((s) => {
+        sum += Number(s.value);
+        const lbl = document.getElementById(s.dataset.label);
+        if (lbl) lbl.textContent = `${s.value} / 5`;
+      });
+      const score = sum * 5;
+      document.getElementById('hrdScoreVal').textContent = `${score} / 100`;
+      document.getElementById('hrdAdviceBox').textContent = score < 65
+        ? (isZh
+            ? `⚠️ 诊断结果（${score}分 · 存在明显部门墙与表面和谐）：高管团队“会上和气通过、会后各自为政”。建议开展《打造有凝聚力团队的五项行为®》高管共创工作坊，建立同级彼此担责公约。`
+            : `⚠️ Diagnosis (${score}/100 · Silo Friction): Recommend a Five Behaviors® executive workshop to establish peer accountability.`)
+        : (isZh
+            ? `✅ 诊断结果（${score}分 · 高管团队协同良好）：具备较强的“第一团队”意识，建议结合 90 天行动学习项目（Action Learning）将高管共识向下穿透至中层干部。`
+            : `✅ Diagnosis (${score}/100 · Strong Alignment): Cascade executive clarity to middle management via 90-day Action Learning.`);
+    };
+    sliders.forEach((s) => s.addEventListener('input', updateHrd));
+  }
+</script>
