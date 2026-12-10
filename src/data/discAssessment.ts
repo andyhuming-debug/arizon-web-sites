@@ -41,6 +41,10 @@ export interface AssessmentLocaleBundle {
     namePlaceholder: string;
     emailLabel: string;
     emailPlaceholder: string;
+    industryLabel: string;
+    industryPlaceholder: string;
+    roleLabel: string;
+    rolePlaceholder: string;
     startBtn: string;
     introError: string;
     respondentLabel: string;
@@ -92,8 +96,12 @@ const ZH_BUNDLE: AssessmentLocaleBundle = {
     namePlaceholder: '例如：张明',
     emailLabel: '工作邮箱（用于接收报告与工具包）',
     emailPlaceholder: 'name@company.com',
+    industryLabel: '所属行业',
+    industryPlaceholder: '例如：智能制造 / 企业软件 / 医药医疗',
+    roleLabel: '当前职位',
+    rolePlaceholder: '例如：销售总监 / HRD / 培训经理',
     startBtn: '立即开始 3 分钟免费测评 →',
-    introError: '请填写您的真实姓名以及有效的邮箱地址（无需邀请码）。',
+    introError: '请完整填写您的姓名、有效工作邮箱、所属行业与职位（提交后可免费解锁全站工具库）。',
     respondentLabel: '测评人：',
     progressTpl: '已完成 {done} / {total} 题',
     qIndexTpl: '第 {idx} 题 / 共 {total} 题',
@@ -589,8 +597,12 @@ const EN_BUNDLE: AssessmentLocaleBundle = {
     namePlaceholder: 'e.g., Alex Morgan',
     emailLabel: 'Work Email (for report & toolkit delivery)',
     emailPlaceholder: 'name@company.com',
+    industryLabel: 'Industry',
+    industryPlaceholder: 'e.g., Enterprise SaaS / Manufacturing / Healthcare',
+    roleLabel: 'Job Title / Role',
+    rolePlaceholder: 'e.g., VP of Sales / L&D Director / HRBP',
     startBtn: 'Start 3-Minute Free Assessment →',
-    introError: 'Please enter your name and a valid email address (no invite code needed).',
+    introError: 'Please complete your name, valid work email, industry, and job title.',
     respondentLabel: 'Respondent: ',
     progressTpl: 'Completed {done} / {total}',
     qIndexTpl: 'Question {idx} of {total}',
@@ -1090,8 +1102,12 @@ const FR_BUNDLE: AssessmentLocaleBundle = {
     namePlaceholder: 'ex. Camille Laurent',
     emailLabel: 'E-mail Professionnel (pour recevoir votre rapport)',
     emailPlaceholder: 'nom@entreprise.com',
+    industryLabel: 'Secteur d’Activité',
+    industryPlaceholder: 'ex. Industrie / Logiciel B2B / Santé',
+    roleLabel: 'Fonction / Poste',
+    rolePlaceholder: 'ex. Directeur Commercial / DRH',
     startBtn: 'Démarrer le Test Gratuit (3 min) →',
-    introError: 'Veuillez saisir votre nom et une adresse e-mail valide (aucun code requis).',
+    introError: 'Veuillez renseigner votre nom, e-mail valide, secteur et poste.',
     respondentLabel: 'Participant : ',
     progressTpl: 'Complété : {done} / {total}',
     qIndexTpl: 'Question {idx} sur {total}',
@@ -1138,8 +1154,12 @@ const ES_BUNDLE: AssessmentLocaleBundle = {
     namePlaceholder: 'ej. Carlos Mendoza',
     emailLabel: 'Correo Corporativo (para recibir tu informe)',
     emailPlaceholder: 'nombre@empresa.com',
+    industryLabel: 'Industria / Sector',
+    industryPlaceholder: 'ej. Manufactura / Software B2B / Salud',
+    roleLabel: 'Cargo / Puesto',
+    rolePlaceholder: 'ej. Director Comercial / Gerente de RR.HH.',
     startBtn: 'Iniciar Evaluación Gratuita (3 min) →',
-    introError: 'Por favor ingresa tu nombre y un correo electrónico válido (sin código de invitación).',
+    introError: 'Por favor completa tu nombre, correo válido, industria y cargo.',
     respondentLabel: 'Participante: ',
     progressTpl: 'Completado: {done} / {total}',
     qIndexTpl: 'Pregunta {idx} de {total}',

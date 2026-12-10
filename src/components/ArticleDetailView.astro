@@ -296,6 +296,7 @@ const gc = gateCopy[lang] || gateCopy.en;
         } catch (e) {}
 
         localStorage.setItem(UNLOCKED_KEY, 'true');
+        localStorage.setItem(`arizon_lead_profile_${siteId}`, JSON.stringify({ name, email, industry, role }));
         gatedSections.forEach((sec) => sec.classList.remove('hidden'));
         if (gateOverlay) gateOverlay.classList.add('hidden');
         if (banner) {

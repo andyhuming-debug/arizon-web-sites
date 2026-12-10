@@ -1,16 +1,15 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { currentSite } from '../config/sites';
-import { buildLocalizedHref } from '../utils/langUrl';
 import type { LangCode } from '../i18n/ui';
 import { ASSESSMENT_BUNDLES } from '../data/discAssessment';
+import { buildLocalizedHref } from '../utils/langUrl';
 
 interface Props {
   lang?: LangCode;
 }
 
 const { lang = currentSite.defaultLang } = Astro.props;
-
 const isSales = currentSite.id === 'salesmap';
 const bundle = ASSESSMENT_BUNDLES[lang] || ASSESSMENT_BUNDLES.en;
 const ui = bundle.ui;
@@ -23,7 +22,7 @@ const pageTitle = isSales ? ui.pageTitleSales : ui.pageTitleLead;
 
 <BaseLayout title={pageTitle} lang={lang}>
   <div class="max-w-3xl mx-auto">
-    <!-- 步骤 1：免邀请码，直接填写姓名与邮箱 -->
+    <!-- 步骤 1：免邀请码，填写统一 4 项基本信息即可开始并解锁全站工具库 -->
     <section id="introStep" class="bg-white rounded-2xl p-8 md:p-10 shadow-sm border border-slate-100">
       <div class="flex items-center justify-between gap-2 mb-4">
         <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700">
@@ -62,6 +61,28 @@ const pageTitle = isSales ? ui.pageTitleSales : ui.pageTitleLead;
               id="userEmail"
               type="email"
               placeholder={ui.emailPlaceholder}
+              class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-sm focus:outline-none focus:border-slate-500"
+            />
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-slate-700 mb-1">
+              {ui.industryLabel} <span class="text-red-500">*</span>
+            </label>
+            <input
+              id="userIndustry"
+              type="text"
+              placeholder={ui.industryPlaceholder}
+              class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-sm focus:outline-none focus:border-slate-500"
+            />
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-slate-700 mb-1">
+              {ui.roleLabel} <span class="text-red-500">*</span>
+            </label>
+            <input
+              id="userRole"
+              type="text"
+              placeholder={ui.rolePlaceholder}
               class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-sm focus:outline-none focus:border-slate-500"
             />
           </div>
@@ -131,7 +152,6 @@ const pageTitle = isSales ? ui.pageTitleSales : ui.pageTitleLead;
     <!-- 步骤 3：个性化行为风格报告 -->
     <section id="resultStep" class="hidden space-y-6">
       <div class="bg-white rounded-2xl p-8 shadow-sm border border-slate-100">
-        <!-- 邮件投递状态横幅 -->
         <div id="emailDeliveryBanner" class="mb-5 px-4 py-3 rounded-xl text-xs font-medium hidden"></div>
 
         <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
@@ -144,7 +164,6 @@ const pageTitle = isSales ? ui.pageTitleSales : ui.pageTitleLead;
         </h1>
         <p class="text-slate-600 text-sm md:text-base leading-relaxed mb-6" id="resSummary"></p>
 
-        <!-- 四维度得分条 (全大写 D / I / S / C) -->
         <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6" id="scoreBars"></div>
 
         <div class="grid md:grid-cols-2 gap-6 pt-4 border-t border-slate-100">
@@ -161,7 +180,6 @@ const pageTitle = isSales ? ui.pageTitleSales : ui.pageTitleLead;
         </div>
       </div>
 
-      <!-- 四类对象应对作战地图 -->
       <div class="bg-white rounded-2xl p-8 shadow-sm border border-slate-100">
         <h2 class="text-xl font-bold text-slate-900 mb-2">
           {isSales ? ui.playbookTitleSales : ui.playbookTitleLead}
@@ -207,8 +225,24 @@ const pageTitle = isSales ? ui.pageTitleSales : ui.pageTitleLead;
     const answers = {};
     let userName = '';
     let userEmail = '';
+    let userIndustry = '';
+    let userRole = '';
 
-    // 1. Fisher-Yates 随机洗牌：打乱每道题的 D/I/S/C 选项顺序，避免固定规律
+    const UNLOCKED_KEY = `arizon_toolkit_unlocked_${siteId}`;
+    const PROFILE_KEY = `arizon_lead_profile_${siteId}`;
+
+    // 若访客此前已在工具包解锁页填写过资料，自动回填表单避免重复输入
+    try {
+      const savedProfile = JSON.parse(localStorage.getItem(PROFILE_KEY) || 'null');
+      if (savedProfile) {
+        if (savedProfile.name) document.getElementById('userName').value = savedProfile.name;
+        if (savedProfile.email) document.getElementById('userEmail').value = savedProfile.email;
+        if (savedProfile.industry) document.getElementById('userIndustry').value = savedProfile.industry;
+        if (savedProfile.role) document.getElementById('userRole').value = savedProfile.role;
+      }
+    } catch (e) {}
+
+    // Fisher-Yates 随机洗牌打乱每道题的选项顺序
     document.querySelectorAll('[data-options-group]').forEach((group) => {
       const items = Array.from(group.children);
       for (let i = items.length - 1; i > 0; i--) {
@@ -230,14 +264,26 @@ const pageTitle = isSales ? ui.pageTitleSales : ui.pageTitleLead;
     startBtn.addEventListener('click', () => {
       userName = document.getElementById('userName').value.trim();
       userEmail = document.getElementById('userEmail').value.trim();
+      userIndustry = document.getElementById('userIndustry').value.trim();
+      userRole = document.getElementById('userRole').value.trim();
 
-      if (!userName || !userEmail || !userEmail.includes('@')) {
+      if (!userName || !userEmail || !userEmail.includes('@') || !userIndustry || !userRole) {
         introError.textContent = ui.introError;
         introError.classList.remove('hidden');
         return;
       }
       introError.classList.add('hidden');
-      document.getElementById('displayUserName').textContent = `${userName} (${userEmail})`;
+
+      // 填写信息开始测评后，立即缓存其身份并默认解锁全站所有工具内容
+      localStorage.setItem(UNLOCKED_KEY, 'true');
+      localStorage.setItem(PROFILE_KEY, JSON.stringify({
+        name: userName,
+        email: userEmail,
+        industry: userIndustry,
+        role: userRole,
+      }));
+
+      document.getElementById('displayUserName').textContent = `${userName} · ${userIndustry} (${userRole})`;
       introStep.classList.add('hidden');
       quizStep.classList.remove('hidden');
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -327,7 +373,6 @@ const pageTitle = isSales ? ui.pageTitleSales : ui.pageTitleLead;
       resultStep.classList.remove('hidden');
       window.scrollTo({ top: 0, behavior: 'smooth' });
 
-      // 2. 提交数据并触发后端 Resend 发送完整报告邮件，明确展示投递状态
       const banner = document.getElementById('emailDeliveryBanner');
       if (banner) {
         banner.className = 'mb-5 px-4 py-3 rounded-xl bg-slate-100 border border-slate-200 text-slate-700 text-xs font-medium';
@@ -341,24 +386,35 @@ const pageTitle = isSales ? ui.pageTitleSales : ui.pageTitleLead;
         const res = await fetch('/api/sales-lead', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ siteId, lang, name: userName, email: userEmail, profileCode, scores, report: reportPayload }),
+          body: JSON.stringify({
+            siteId,
+            lang,
+            source: 'assessment',
+            name: userName,
+            email: userEmail,
+            industry: userIndustry,
+            role: userRole,
+            profileCode,
+            scores,
+            report: reportPayload,
+          }),
         });
         const resData = await res.json();
         if (banner) {
           if (resData.emailSent) {
             const msgMap = {
-              zh: `📧 完整版测评报告已同步发送至您的邮箱：${userEmail}（如未收到请检查垃圾邮件箱）`,
-              en: `📧 Your full DISC report has been emailed to ${userEmail}`,
-              fr: `📧 Votre rapport DISC complet a été envoyé à ${userEmail}`,
-              es: `📧 Tu informe DISC completo ha sido enviado a ${userEmail}`,
+              zh: `📧 完整版测评报告已同步发送至您的邮箱：${userEmail}（且已为您永久解锁本站全部实战工具库）`,
+              en: `📧 Your full DISC report has been emailed to ${userEmail} (Full toolkit library unlocked)`,
+              fr: `📧 Votre rapport DISC complet a été envoyé à ${userEmail} (Bibliothèque débloquée)`,
+              es: `📧 Tu informe DISC completo ha sido enviado a ${userEmail} (Biblioteca desbloqueada)`,
             };
             banner.className = 'mb-5 px-4 py-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold';
             banner.textContent = msgMap[lang] || msgMap.en;
           } else {
             banner.className = 'mb-5 px-4 py-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-xs';
             banner.textContent = lang === 'zh'
-              ? `⚠️ 报告已生成并存档，但邮件未自动发出（原因：${resData.emailError || '尚未在 Cloudflare 配置 RESEND_API_KEY 或发信域名未验证'}）`
-              : `⚠️ Report saved, but email was not sent (${resData.emailError || 'RESEND_API_KEY not configured'})`;
+              ? `⚠️ 报告已生成并存档，但邮件未自动发出（原因：${resData.emailError || '尚未配置发信环境变量'}）`
+              : `⚠️ Report saved, but email was not sent (${resData.emailError || 'Missing email config'})`;
           }
         }
       } catch (err) {
