@@ -92,6 +92,47 @@ const ARTICLE_RESPONSE_SCHEMA = {
   required: ['slug', 'category', 'readTime', 'title', 'summary', 'sections'],
 };
 
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+async function callGeminiWithRetry(prompt, maxRetries = 4) {
+  for (let attempt = 1; attempt <= maxRetries; attempt++) {
+    const res = await fetch(
+      'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent',
+      {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'x-goog-api-key': API_KEY,
+        },
+        body: JSON.stringify({
+          contents: [{ parts: [{ text: prompt }] }],
+          generationConfig: {
+            temperature: 0.65,
+            responseMimeType: 'application/json',
+            responseSchema: ARTICLE_RESPONSE_SCHEMA,
+          },
+        }),
+      }
+    );
+
+    if (res.ok) {
+      const data = await res.json();
+      const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+      return JSON.parse(rawText);
+    }
+
+    const errText = await res.text();
+    const isTransient = res.status === 503 || res.status === 429 || res.status === 500;
+    if (isTransient && attempt < maxRetries) {
+      const waitSec = attempt * 6;
+      console.warn(`⏳ Gemini API ${res.status} temporary spike (attempt ${attempt}/${maxRetries}). Retrying in ${waitSec}s...`);
+      await sleep(waitSec * 1000);
+      continue;
+    }
+    throw new Error(`Gemini API error (${res.status}): ${errText}`);
+  }
+}
+
 async function generateArticleForSite(site) {
   const existingTitles = (existing[site.id] || []).map((a) => a.title.zh).join('；');
   const today = new Date().toISOString().slice(0, 10);
@@ -109,34 +150,7 @@ async function generateArticleForSite(site) {
 3. sections 包含 2 个深度实战章节：第一章讲【核心诊断与三步实战方法】，第二章讲【一线话术/引导脚本与常见误区对比】，每章附带 2–3 条可落地的自检清单（checklist）。
 4. 严格遵守：所有涉及行为风格的字母必须全大写（D、I、S、C、DISC），绝对不要出现任何小写的 disc 或 Disc。`;
 
-  const res = await fetch(
-    'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent',
-    {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'x-goog-api-key': API_KEY,
-      },
-      body: JSON.stringify({
-        contents: [{ parts: [{ text: prompt }] }],
-        generationConfig: {
-          temperature: 0.65,
-          responseMimeType: 'application/json',
-          responseSchema: ARTICLE_RESPONSE_SCHEMA,
-        },
-      }),
-    }
-  );
-
-  if (!res.ok) {
-    const errText = await res.text();
-    throw new Error(`Gemini API error for ${site.id}: ${errText}`);
-  }
-
-  const data = await res.json();
-  const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
-  const article = JSON.parse(rawText);
-
+  const article = await callGeminiWithRetry(prompt);
   const uniqueSuffix = Date.now().toString().slice(-4);
   article.slug = `${String(article.slug || 'faq-guide').toLowerCase().replace(/[^a-z0-9-]+/g, '-')}-${uniqueSuffix}`;
   article.publishedAt = today;
@@ -144,14 +158,18 @@ async function generateArticleForSite(site) {
 }
 
 async function main() {
-  for (const site of SITE_BRIEFS) {
+  for (let i = 0; i < SITE_BRIEFS.length; i++) {
+    const site = SITE_BRIEFS[i];
     console.log(`Generating daily FAQ article for ${site.domain}...`);
     const newArticle = await generateArticleForSite(site);
     existing[site.id] = [newArticle, ...(existing[site.id] || [])];
+    // 每生成 1 篇立即增量保存，防止后续请求波动丢失已生成内容
+    fs.writeFileSync(DATA_FILE, JSON.stringify(existing, null, 2), 'utf8');
     console.log(`✅ Added: [${site.id}] ${newArticle.title.zh}`);
+    if (i < SITE_BRIEFS.length - 1) {
+      await sleep(3000);
+    }
   }
-
-  fs.writeFileSync(DATA_FILE, JSON.stringify(existing, null, 2), 'utf8');
   console.log('🎉 All 3 sites updated with fresh FAQ articles!');
 }
 
