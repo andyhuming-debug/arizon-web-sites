@@ -1,6 +1,132 @@
 {
   "salesmap": [
     {
+      "slug": "b2b-sales-dealing-with-i-type-influential-buyers-chasing-shiny-objects-3547",
+      "category": {
+        "en": "B2B Sales Psychology",
+        "zh": "B2B 销售心理学",
+        "fr": "Psychologie des Ventes B2B",
+        "es": "Psicología de Ventas B2B"
+      },
+      "readTime": {
+        "en": "6 min read",
+        "zh": "阅读时间 6 分钟",
+        "fr": "6 min de lecture",
+        "es": "6 min de lectura"
+      },
+      "title": {
+        "en": "B2B sales: How to handle I type influential buyers who chase shiny objects but lack implementation details?",
+        "zh": "B2B 销售如何应对 I 型影响型买家“只追求新鲜概念却缺乏落地细节”的沟通困局？",
+        "fr": "Ventes B2B : Comment gérer les acheteurs de type I influents qui recherchent des objets brillants mais manquent de détails de mise en œuvre ?",
+        "es": "Ventas B2B: ¿Cómo manejar a los compradores influyentes de tipo I que persiguen objetos brillantes pero carecen de detalles de implementación?"
+      },
+      "summary": {
+        "en": "B2B sales must anchor I type buyers with structured milestones and visual ROI metrics, transforming their enthusiasm into concrete execution plans without killing their momentum.",
+        "zh": "B2B 销售面对热衷新概念的 I 型买家时，必须通过结构化里程碑与可视化 ROI 指标锁定其注意力，在保持其积极性的同时将其引导至具体的落地执行计划。",
+        "fr": "Les ventes B2B doivent ancrer les acheteurs de type I avec des jalons structurés et des métriques de ROI visuelles, transformant leur enthousiasme en plans d'exécution concrets.",
+        "es": "Las ventas B2B deben anclar a los compradores de tipo I con hitos estructurados y métricas de ROI visuales, transformando su entusiasmo en planes de ejecución concretos."
+      },
+      "sections": [
+        {
+          "heading": {
+            "en": "Core Diagnosis and Three-Step Execution Method for I Type Buyers",
+            "zh": "I 型买家的核心诊断与三步实战方法",
+            "fr": "Diagnostic central et méthode d'exécution en trois étapes pour les acheteurs de type I",
+            "es": "Diagnóstico central y método de ejecución de tres pasos para compradores de tipo I"
+          },
+          "paragraphs": {
+            "en": [
+              "I type buyers are energetic, optimistic, and easily attracted by innovative concepts, but they often ignore tedious implementation details and risk management. When dealing with them, B2B sales professionals should not suffocate their enthusiasm with dry technical specs, nor let them derail the project into endless brainstorms.",
+              "The first step is to validate their vision and amplify their status, making them feel like pioneers of innovation within their organization. The second step is to anchor their excitement into a visible framework by introducing rapid-prototype proofs of concept. The third step is to quietly introduce a more analytical D type or S type stakeholder to balance out execution risks before closing."
+            ],
+            "zh": [
+              "I 型买家充满活力、乐观且容易被创新概念吸引，但他们往往忽略繁琐的落地细节与风险管理。在与他们打交道时，B2B 销售顾问既不能用枯燥的技术规格压制其热情，也不能任由其将项目带入无休止的头脑风暴中。",
+              "第一步是肯定其愿景并放大其内部声誉，让他们觉得自己是组织内的创新先锋。第二步是通过引入快速概念验证（PoC），将他们的兴奋感锚定在可视化的框架内。第三步是在签约前悄然引入更具分析能力的 D 型或 S 型干系人，以平衡落地执行风险。"
+            ],
+            "fr": [
+              "Les acheteurs de type I sont énergiques, optimistes et facilement attirés par les concepts innovants, mais ils ignorent souvent les détails de mise en œuvre et la gestion des risques.",
+              "La première étape consiste à valider leur vision et à amplifier leur statut. La deuxième étape consiste à ancrer leur enthousiasme dans un cadre visible. La troisième étape consiste à introduire discrètement une partie prenante de type D ou S."
+            ],
+            "es": [
+              "Los compradores de tipo I son enérgicos, optimistas y se sienten fácilmente atraídos por conceptos innovadores, pero a menudo ignoran los detalles de implementación.",
+              "El primer paso es validar su visión y amplificar su estatus. El segundo paso es anclar su entusiasmo en un marco visible. El tercer paso es introducir discretamente a una parte interesada de tipo D o S."
+            ]
+          },
+          "checklist": {
+            "en": [
+              "Acknowledge their creative ideas within the first five minutes of the meeting.",
+              "Translate their big vision into a 30-day rapid pilot milestone.",
+              "Identify who in their team will actually handle the operational execution."
+            ],
+            "zh": [
+              "在会议前五分钟内积极肯定其提出的创意与愿景。",
+              "将宏大愿景转化为 30 天内的快速试点（Pilot）里程碑。",
+              "明确其团队内部究竟由谁来承接具体的操作执行工作。"
+            ],
+            "fr": [
+              "Reconnaître leurs idées créatives dans les cinq premières minutes.",
+              "Traduire leur grande vision en un jalon de projet pilote rapide de 30 jours.",
+              "Identifier qui gérera l'exécution opérationnelle."
+            ],
+            "es": [
+              "Reconocer sus ideas creativas en los primeros cinco minutos.",
+              "Traducir su gran visión en un hito de piloto rápido de 30 días.",
+              "Identificar quién manejará la ejecución operativa."
+            ]
+          }
+        },
+        {
+          "heading": {
+            "en": "Frontline Scripts and Common Pitfalls When Engaging I Type Buyers",
+            "zh": "一线话术引导脚本与应对 I 型买家的常见误区对比",
+            "fr": "Scripts de première ligne et pièges courants avec les acheteurs de type I",
+            "es": "Guiones de primera línea y errores comunes al tratar con compradores de tipo I"
+          },
+          "paragraphs": {
+            "en": [
+              "A common pitfall for B2B sales is arguing with I type buyers about budget spreadsheets or long implementation timelines too early. This causes them to lose interest and label you as rigid. Instead, use visionary framing combined with peer success stories to maintain their engagement.",
+              "Recommended script: 'I love this strategic direction you are proposing. To ensure your executive team sees this as a bold innovation rather than just a shiny distraction, let us package this into a 2-week showcase where your team experiences the immediate win first.' This frames operational rigor as a tool for their personal glory."
+            ],
+            "zh": [
+              "B2B 销售常见的误区过早与 I 型买家争论预算表格或漫长的实施周期，这会导致他们失去兴趣并贴上“死板”的标签。正确的做法是将愿景框架与标杆客户成功案例结合，以维持其参与度。",
+              "推荐话术：“您提出的这个战略方向非常棒。为了确保高管团队能将此视为一项大胆创新而非仅仅是短暂的吸引眼球，让我们将其包装为一个为期两周的展示项目，让您的团队先体验到立竿见影的成果。”这巧妙地将落地严谨性转化为他们获取个人荣耀的工具。"
+            ],
+            "fr": [
+              "Un piège courant est de débattre trop tôt des feuilles de calcul budgétaires. Utilisez plutôt un encadrement visionnaire combiné à des réussites de pairs.",
+              "Script recommandé : J'adore cette direction stratégique. Pour que la direction voie cela comme une innovation audacieuse, emballons cela dans une vitrine de 2 semaines."
+            ],
+            "es": [
+              "Un error común es debatir demasiado pronto sobre hojas de cálculo presupuestarias. En su lugar, utilice un marco visionario combinado con historias de éxito.",
+              "Guión recomendado: Me encanta esta dirección estratégica. Para asegurar que la alta dirección lo vea como una innovación audaz, empaquetémoslo en una exhibición de 2 semanas."
+            ]
+          },
+          "checklist": {
+            "en": [
+              "Avoid drowning them in dense technical documentation during initial pitches.",
+              "Use upbeat, expressive tone and visual presentation decks.",
+              "Ensure action items are confirmed in writing immediately after the meeting."
+            ],
+            "zh": [
+              "在初次提案时避免用密密的技术文档淹没对方。",
+              "使用高能量、富有表现力的语调与高度视觉化的演示幻灯片。",
+              "会后必须立即以书面形式向其确认具体的下一步行动（Action Items）。"
+            ],
+            "fr": [
+              "Éviter de les noyer dans des documentations techniques denses.",
+              "Utiliser un ton enérgique et des présentations visuelles.",
+              "S'assurer que les actions sont confirmées par écrit immédiatement après."
+            ],
+            "es": [
+              "Evitar abrumarlos con documentación técnica densa.",
+              "Utilizar un tono enérgico y presentaciones muy visuales.",
+              "Asegurar que los próximos pasos se confirmen por escrito inmediatamente."
+            ]
+          }
+        }
+      ],
+      "publishedAt": "2026-12-10"
+    },
+    {
       "slug": "how-to-handle-c-style-procurement-price-pushback",
       "publishedAt": "2026-12-10",
       "category": {
@@ -9,7 +135,12 @@
         "fr": "FAQ · NÉGOCIATION PRIX",
         "es": "FAQ · NEGOCIACIÓN DE PRECIO"
       },
-      "readTime": { "en": "6 min FAQ guide", "zh": "6 分钟实战问答", "fr": "Guide FAQ 6 min", "es": "Guía FAQ 6 min" },
+      "readTime": {
+        "en": "6 min FAQ guide",
+        "zh": "6 分钟实战问答",
+        "fr": "Guide FAQ 6 min",
+        "es": "Guía FAQ 6 min"
+      },
       "title": {
         "en": "How Should B2B Sales Reps Handle Price Pushback from C-Style Analytical Procurement Directors?",
         "zh": "B2B 销售如何应对 C 型严谨型采购总监的压价？",
@@ -55,14 +186,144 @@
               "绝不在未削减交付范围或未缩短账期的前提下无条件降价。",
               "谈判后 24 小时内发出书面《同口径配置与 TCO 成本对比表》供其内部存档。"
             ],
-            "fr": ["Ne jamais baisser le prix sans ajuster le périmètre ou les délais de paiement."],
-            "es": ["Nunca reducir el precio sin ajustar el alcance o las condiciones de pago."]
+            "fr": [
+              "Ne jamais baisser le prix sans ajuster le périmètre ou les délais de paiement."
+            ],
+            "es": [
+              "Nunca reducir el precio sin ajustar el alcance o las condiciones de pago."
+            ]
           }
         }
       ]
     }
   ],
   "tm": [
+    {
+      "slug": "how-to-use-tna-when-sales-director-wants-motivation-class-2984",
+      "category": {
+        "en": "Training Needs Analysis",
+        "zh": "培训需求诊断",
+        "fr": "Analyse des Besoins de Formation",
+        "es": "Análisis de Necesidades de Formación"
+      },
+      "readTime": {
+        "en": "6 min read",
+        "zh": "阅读时间 6 分钟",
+        "fr": "6 min de lecture",
+        "es": "6 min de lectura"
+      },
+      "title": {
+        "en": "How should a Training Manager handle a Sales Director who only wants a motivational class instead of real TNA?",
+        "zh": "业务总监只想要一堂激励课时，培训经理如何通过 TNA 访谈挖掘真实绩效短板？",
+        "fr": "Comment un responsable de formation doit-il réagir lorsqu'un directeur commercial demande uniquement un cours de motivation ?",
+        "es": "¿Cómo debe gestionar un gestor de formación a un director comercial que solo quiere una clase motivacional?"
+      },
+      "summary": {
+        "en": "When a sales leader asks for a motivation class, use TNA interviews to shift the focus from symptoms to root causes. Translate emotional requests into measurable skill gaps using business metrics and the DISC framework.",
+        "zh": "当业务总监要求一堂激励课时，培训经理应通过 TNA 访谈将表层诉求转化为业务绩效短板。核心在于用数据与 DISC 行为风格拆解痛点，避免盲目开展无效培训。",
+        "fr": "Face à une demande de cours de motivation, utilisez le TNA pour identifier les lacunes de performance. Traduisez les émotions en indicateurs mesurables.",
+        "es": "Cuando un líder de ventas pide una clase de motivación, utilice el TNA para identificar brechas de rendimiento y traducir las emociones en métricas."
+      },
+      "sections": [
+        {
+          "heading": {
+            "en": "Core Diagnosis and Three-Step Practical Method",
+            "zh": "核心诊断与三步实战方法",
+            "fr": "Diagnostic central et méthode pratique en trois étapes",
+            "es": "Diagnóstico central y método práctico de tres pasos"
+          },
+          "paragraphs": {
+            "en": [
+              "Motivational speeches often treat the symptoms rather than the root cause of declining sales performance. As a training manager, you must conduct a targeted Training Needs Analysis (TNA) to uncover the real operational bottlenecks.",
+              "The first step is to validate the leader's emotional statement with hard business metrics, shifting the dialogue from feelings to facts. The second step involves analyzing individual behavioral patterns using the DISC model, identifying whether the gap stems from D-type drive, I-type communication, S-type process adherence, or C-type analytical accuracy. The third step is to co-create a targeted 90-day action plan that ties learning directly to pipeline conversion rather than a one-off inspirational lecture."
+            ],
+            "zh": [
+              "激励演讲往往只能治标而不能治愈业绩下滑的根源。作为培训经理，您必须进行有针对性的培训需求诊断（TNA），以揭示真实的业务瓶颈。",
+              "第一步是用客观的业务指标验证管理者的情绪化表述，将对话从主观感觉引导至客观事实。第二步是利用 DISC 模型分析个体行为模式，识别绩效差距究竟源于 D 型的驱动力、I 型的沟通、S 型的流程执行，还是 C 型的合规严谨性。第三步是共同制定一个针对性的 90 天行动计划，将学习直接与业务漏斗转化挂钩，而非举办一次性的励志讲座。"
+            ],
+            "fr": [
+              "Les discours de motivation traitent souvent les symptômes plutôt que la cause profonde de la baisse des performances. En tant que responsable de formation, vous devez mener une analyse des besoins.",
+              "La première étape consiste à valider l'affirmation émotionnelle avec des indicateurs commerciaux. La deuxième étape implique l'analyse des comportements via DISC. La troisième étape consiste à cocréer un plan d'action de 90 jours."
+            ],
+            "es": [
+              "Los discursos motivacionales a menudo tratan los síntomas en lugar de la causa raíz. Como gestor de formación, debe realizar un TNA enfocado.",
+              "El primer paso es validar la afirmación con métricas. El segundo paso implica el análisis de comportamiento usando DISC. El tercer paso es cocrear un plan de acción de 90 días."
+            ]
+          },
+          "checklist": {
+            "en": [
+              "Translate the request for motivation into specific lagging business metrics.",
+              "Map team performance gaps against DISC behavioral tendencies.",
+              "Design a 90-day follow-up mechanism linked to pipeline conversion."
+            ],
+            "zh": [
+              "将对激励的诉求转化为具体的滞后业务指标。",
+              "将团队的绩效差距与 D、I、S、C 行为倾向进行对齐分析。",
+              "设计一个与销售漏斗转化直接挂钩的 90 天追踪机制。"
+            ],
+            "fr": [
+              "Traduire la demande de motivation en indicateurs commerciaux mesurables.",
+              "Croiser les lacunes de performance avec les tendances comportementales DISC.",
+              "Concevoir un suivi de 90 jours lié à la conversion."
+            ],
+            "es": [
+              "Traducir la solicitud de motivación en métricas comerciales específicas.",
+              "Vincular las brechas de rendimiento con las tendencias de comportamiento DISC.",
+              "Diseñar un mecanismo de seguimiento de 90 días vinculado a la conversión."
+            ]
+          }
+        },
+        {
+          "heading": {
+            "en": "Frontline Scripts, Guidance Frameworks, and Common Pitfalls",
+            "zh": "一线话术、引导脚本与常见误区对比",
+            "fr": "Scripts de première ligne, cadres de guidage et pièges courants",
+            "es": "Guiones de primera línea, marcos de orientación y errores comunes"
+          },
+          "paragraphs": {
+            "en": [
+              "When facing a dominant or impatient leader, standard pushback fails. Use high-impact probing questions to redirect the conversation toward structural issues. For instance, ask: 'If everyone leaves this motivation class inspired, which specific client conversion step will improve tomorrow?'",
+              "A major pitfall is accepting vague objectives like 'boost team morale' without root-cause analysis. D-type leaders want fast results, I-type leaders want high energy, S-type leaders fear sudden disruption, and C-type leaders demand logical proof. Tailor your TNA interview script to address these distinct psychological needs while staying firm on ROI."
+            ],
+            "zh": [
+              "面对强势或急躁的业务总监，生硬的拒绝往往会引发对立。您应当使用高影响力的探询话术将对话引向结构性问题。例如：'如果全员听完这堂激励课热血沸腾，明天哪一个具体客户转化环节能因此变好？'",
+              "常见的误区是未经根源分析就全盘接受诸如提升士气的模糊目标。D 型领导追求极速结果，I 型领导渴望热烈氛围，S 型领导抗拒剧烈变革，C 型领导要求逻辑证据。在开展 TNA 访谈时，必须针对这些不同的心理需求调整引导脚本，同时在投资回报率（ROI）上坚守专业底线。"
+            ],
+            "fr": [
+              "Face à un dirigeant impatient, utilisez des questions percutantes pour réorienter la conversation vers les problèmes structurels.",
+              "Un piège majeur est d'accepter des objectifs vagues. Adaptez vos scripts d'entretien aux profils DISC pour maintenir une approche axée sur le ROI."
+            ],
+            "es": [
+              "Ante un líder impaciente, utilice preguntas incisivas para redirigir la conversación hacia los problemas estructurales.",
+              "Un error importante es aceptar objetivos vagos. Adapte sus guiones de entrevista a los perfiles DISC manteniendo el enfoque en el ROI."
+            ]
+          },
+          "checklist": {
+            "en": [
+              "Use powerful probing questions to challenge vague motivation requests.",
+              "Avoid accepting 'morale boost' as a legitimate primary training objective.",
+              "Adapt your stakeholder interview style to match D, I, S, and C preferences."
+            ],
+            "zh": [
+              "使用强有力的探询话术质疑模糊的激励诉求。",
+              "避免将‘提升士气’盲目接受为合法的首要培训目标。",
+              "根据 D、I、S、C 的偏好调整您的利益相关者访谈风格。"
+            ],
+            "fr": [
+              "Utiliser des questions percutantes pour remettre en question les demandes vagues.",
+              "Éviter d'accepter le simple regain de moral comme objectif principal.",
+              "Adapter votre style d'entretien aux préférences D, I, S et C."
+            ],
+            "es": [
+              "Utilizar preguntas poderosas para desafiar solicitudes de motivación vagas.",
+              "Evitar aceptar el refuerzo de moral como objetivo principal de formación.",
+              "Adaptar su estilo de entrevista para ajustarse a las preferencias D, I, S y C."
+            ]
+          }
+        }
+      ],
+      "publishedAt": "2026-12-10"
+    },
     {
       "slug": "how-to-measure-90-day-training-business-impact",
       "publishedAt": "2026-12-10",
@@ -72,7 +333,12 @@
         "fr": "FAQ · ROI FORMATION",
         "es": "FAQ · ROI CAPACITACIÓN"
       },
-      "readTime": { "en": "6 min FAQ guide", "zh": "6 分钟实战问答", "fr": "Guide FAQ 6 min", "es": "Guía FAQ 6 min" },
+      "readTime": {
+        "en": "6 min FAQ guide",
+        "zh": "6 分钟实战问答",
+        "fr": "Guide FAQ 6 min",
+        "es": "Guía FAQ 6 min"
+      },
       "title": {
         "en": "How Do L&D Managers Measure the 90-Day Business Impact of Corporate Training?",
         "zh": "如何评估企业培训的 90 天业务转化效果？",
@@ -115,6 +381,136 @@
   ],
   "chinahrd": [
     {
+      "slug": "hrd-nine-box-calibration-leniency-bias-3378",
+      "category": {
+        "en": "Talent Development",
+        "zh": "人才发展",
+        "fr": "Développement des talents",
+        "es": "Desarrollo de talento"
+      },
+      "readTime": {
+        "en": "6 min read",
+        "zh": "阅读时间 6 分钟",
+        "fr": "Temps de lecture : 6 min",
+        "es": "Tiempo de lectura: 6 min"
+      },
+      "title": {
+        "en": "How can an HRD prevent business leaders from giving inflated ratings during nine-box talent calibration meetings?",
+        "zh": "九宫格人才盘点校准会上，HRD 如何防止业务老大“老好人打分偏高”？",
+        "fr": "Comment un DRH peut-il empêcher les dirigeants opérationnels de surévaluer les notes lors des réunions de calibrage des talents à neuf boîtes ?",
+        "es": "¿Cómo puede un DRH evitar que los líderes empresariales otorguen calificaciones influidas durante las reuniones de calibración de talento de nueve cuadrantes?"
+      },
+      "summary": {
+        "en": "To prevent inflated ratings, HRDs must enforce hard behavioral metrics, utilize forced distribution curves, and anchor calibration sessions on objective KPIs and strict DISC behavior profiles rather than subjective impressions.",
+        "zh": "为防止老好人打分偏高，HRD 必须强制引入硬性行为指标、比例分布曲线，并将校准会锚定在客观业绩与严格的 DISC 行为画像上，而非主观印象。",
+        "fr": "Pour éviter les notes complaisantes, le DRH doit imposer des critères comportementaux stricts, des courbes de distribution forcée et ancrer le calibrage sur des KPI objectifs.",
+        "es": "Para evitar calificaciones infladas, el DRH debe imponer métricas de comportamiento estrictas, curvas de distribución forzada y anclar la calibración en KPI objetivos."
+      },
+      "sections": [
+        {
+          "heading": {
+            "en": "Core Diagnosis and Three-Step Practical Methodology",
+            "zh": "核心诊断与三步实战方法",
+            "fr": "Diagnostic central et méthodologie pratique en trois étapes",
+            "es": "Diagnóstico central y metodología práctica de tres pasos"
+          },
+          "paragraphs": {
+            "en": [
+              "During talent calibration meetings, business leaders often inflate ratings to avoid team conflict or retain headcount, turning the session into a superficial 'harmonious gathering.' This dilutes talent differentiation and frustrates high performers.",
+              "To combat this, HRDs must deploy a rigorous three-step methodology. First, establish pre-meeting data hygiene by cross-referencing performance KPIs with observable behaviors mapped to DISC profiles to eliminate emotional bias.",
+              "Second, enforce calibration guardrails such as strict distribution caps on the top tier. Third, use evidence-based challenge protocols where leaders must present concrete project failures and successes, backed by multi-rater feedback, before altering any score."
+            ],
+            "zh": [
+              "在人才盘点校准会上，业务老大往往为了避免团队冲突或保留名额而给出偏高评分，使会议变成流于形式的“你好我好大家好”。这会削弱人才分层并打击高绩效员工的积极性。",
+              "为破解此局，HRD 必须推行严谨的三步实战法。首先，在会前建立数据卫生，将业绩 KPI 与映射到 DISC 画像的可观察行为进行交叉验证，消除情感偏差。",
+              "其次，强制设定校准护栏，例如对顶尖梯队设定严格的比例上限。最后，采用基于证据的质询机制，要求业务老大在更改任何分数前，必须提供多方反馈支持的具体项目成败案例。"
+            ],
+            "fr": [
+              "Pendant les réunions de calibrage, les dirigeants surévaluent souvent les notes pour éviter les conflits.",
+              "Le DRH doit déployer une méthodologie en trois étapes : nettoyer les données en amont, imposer des quotas de distribution et exiger des preuves factuelles."
+            ],
+            "es": [
+              "Durante las reuniones de calibración, los líderes suelen inflar las calificaciones para evitar conflictos.",
+              "El DRH debe implementar una metodología de tres pasos: higiene de datos previa, cuotas estrictas de distribución y protocolos de desafío basados en evidencias."
+            ]
+          },
+          "checklist": {
+            "en": [
+              "Audit historical rating distribution curves of each business unit to identify chronic leniency.",
+              "Require concrete operational evidence before moving any employee into the high-potential box.",
+              "Map critical team roles against required DISC competency benchmarks prior to calibration."
+            ],
+            "zh": [
+              "审计各业务单元的历史打分分布曲线，识别长期的宽松偏高现象。",
+              "在将任何员工移入高潜箱体前，必须提供具体的运营证据。",
+              "在校准前将关键团队角色与所需的 DISC 能力基准进行对齐。"
+            ],
+            "fr": [
+              "Auditer les courbes de distribution historiques.",
+              "Exiger des preuves opérationnelles avant toute promotion.",
+              "Cartographier les rôles par rapport aux profils DISC requis."
+            ],
+            "es": [
+              "Auditar las curvas de distribución históricas.",
+              "Exigir evidencia operativa antes de cualquier promoción.",
+              "Mapear los roles críticos frente a los perfiles DISC."
+            ]
+          }
+        },
+        {
+          "heading": {
+            "en": "Frontline Scripts, Facilitation Guidance, and Common Pitfalls",
+            "zh": "一线话术、引导脚本与常见误区对比",
+            "fr": "Scripts de première ligne, conseils de facilitation et pièges courants",
+            "es": "Guiones de primera línea, orientación de facilitación y errores comunes"
+          },
+          "paragraphs": {
+            "en": [
+              "When business leaders push back with emotional appeals, HRDs must use precise facilitation scripts to redirect the conversation from personal feelings to measurable business impact. High-I leaders may try to charm the room, while high-S leaders may protect underperformers due to loyalty.",
+              "A recommended calibration script is: 'To ensure fairness across the entire organization, let us look at the explicit deliverables rather than potential intent. What specific milestones did this candidate achieve that justify a top rating compared to peers?'",
+              "A major pitfall is debating individual scores endlessly. Instead, HRDs should focus the calibration committee on validating the behavioral standards and grading criteria collectively before evaluating specific candidates."
+            ],
+            "zh": [
+              "当业务老大用情感诉求进行回击时，HRD 必须使用精准的引导脚本，将对话从个人感受引导至可衡量的商业影响。高 I 风格的领导者可能会试图用个人魅力打动全场，而高 S 风格的领导者则可能出于忠诚度而保护表现不佳的下属。",
+              "推荐的校准话术为：“为了确保整个组织公平性，让我们关注明确的交付成果而非潜在意图。与同侪相比，这位候选人达成了哪些具体里程碑来证明顶级评分？”",
+              "一个重大误区是无休止地争论个别分数。相反，HRD 应引导校准委员会在评估具体候选人之前，先集体验证行为标准和打分准则。"
+            ],
+            "fr": [
+              "Face aux résistances émotionnelles, le DRH utilise des scripts précis pour recentrer les débats sur les faits.",
+              "Un piège majeur consiste à débattre des scores individuels sans critères partagés."
+            ],
+            "es": [
+              "Ante la resistencia emocional, el DRH debe usar guiones precisos para centrar el debate en los hechos.",
+              "Un error importante es debatir puntuaciones individuales sin criterios compartidos."
+            ]
+          },
+          "checklist": {
+            "en": [
+              "Interrupt subjective statements immediately by asking for observable workplace evidence.",
+              "Balance dominant high-D voices by explicitly inviting input from quieter managers.",
+              "Document every calibration exception with mandatory action plans for the next cycle."
+            ],
+            "zh": [
+              "通过索取可观察的工作场所证据，立即打断主观陈述。",
+              "通过主动邀请较安静管理者的发言，平衡高 D 风格主导的声音。",
+              "为下个周期记录每个校准特例并附带强制的行动计划。"
+            ],
+            "fr": [
+              "Interrompre les déclarations subjectives en demandant des preuves.",
+              "Équilibrer les voix dominantes à profil haut D.",
+              "Documenter chaque exception."
+            ],
+            "es": [
+              "Interrumpir las declaraciones subjetivas solicitando pruebas.",
+              "Equilibrar las voces dominantes de tipo alto D.",
+              "Documentar cada excepción de calibración."
+            ]
+          }
+        }
+      ],
+      "publishedAt": "2026-12-10"
+    },
+    {
       "slug": "how-to-prevent-silo-friction-in-executive-teams",
       "publishedAt": "2026-12-10",
       "category": {
@@ -123,7 +519,12 @@
         "fr": "FAQ · ALIGNEMENT DIRIGEANTS",
         "es": "FAQ · ALINEACIÓN EJECUTIVA"
       },
-      "readTime": { "en": "6 min FAQ guide", "zh": "6 分钟实战问答", "fr": "Guide FAQ 6 min", "es": "Guía FAQ 6 min" },
+      "readTime": {
+        "en": "6 min FAQ guide",
+        "zh": "6 分钟实战问答",
+        "fr": "Guide FAQ 6 min",
+        "es": "Guía FAQ 6 min"
+      },
       "title": {
         "en": "How Can HRDs Eliminate Cross-Department Silos When Senior Leaders Agree in Meetings but Stall in Execution?",
         "zh": "高管团队“会上全票通过、会后各自为政”，HRD 该如何破解部门墙？",
