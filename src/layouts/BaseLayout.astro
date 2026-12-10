@@ -31,6 +31,28 @@ const cleanSubPath = rawPath.replace(/^\/(en|zh|fr|es)(?=\/|$)/, '') || '/';
     <title>{title} | {currentSite.name}</title>
     <meta name="description" content={description} />
     <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="canonical" href={`${currentSite.url}${Astro.url.pathname}`} />
+    {!isHuhui && (
+      <>
+        <link rel="alternate" hreflang="en" href={`${currentSite.url}${buildLocalizedHref("en", cleanSubPath)}`} />
+        <link rel="alternate" hreflang="zh" href={`${currentSite.url}${buildLocalizedHref("zh", cleanSubPath)}`} />
+        <link rel="alternate" hreflang="fr" href={`${currentSite.url}${buildLocalizedHref("fr", cleanSubPath)}`} />
+        <link rel="alternate" hreflang="es" href={`${currentSite.url}${buildLocalizedHref("es", cleanSubPath)}`} />
+        <link rel="alternate" hreflang="x-default" href={`${currentSite.url}${cleanSubPath}`} />
+      </>
+    )}
+    <script type="application/ld+json" set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": currentSite.name,
+      "url": currentSite.url,
+      "description": description,
+      "publisher": {
+        "@type": "Organization",
+        "name": "毕铂谛为 Arizon",
+        "url": "https://www.arizonworld.com"
+      }
+    })} />
     {gaId && (
       <>
         <script async src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}></script>
