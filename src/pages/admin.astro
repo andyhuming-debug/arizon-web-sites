@@ -87,6 +87,17 @@ const apiEndpoint = "/api/sales-admin";
       .btn-secondary:hover { background: #f1f5f9; }
       .btn-emerald { background: var(--emerald); color: #fff; }
       .btn-emerald:hover { background: var(--emerald-hover); }
+      .btn-del {
+        background: #fff1f2;
+        color: #be123c;
+        border: 1px solid #fecdd3;
+        padding: 4px 10px;
+        border-radius: 6px;
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .btn-del:hover { background: #ffe4e6; }
 
       .container { max-width: 1160px; margin: 0 auto; padding: 32px 24px; }
       .login-card {
@@ -267,10 +278,11 @@ const apiEndpoint = "/api/sales-admin";
                   <th>所属行业</th>
                   <th>当前职位</th>
                   <th>来源渠道 / 测评结论</th>
+                  <th>操作</th>
                 </tr>
               </thead>
               <tbody id="leadsTableBody">
-                <tr><td colspan="6" style="text-align:center; padding: 32px; color: #64748b;">暂无数据</td></tr>
+                <tr><td colspan="7" style="text-align:center; padding: 32px; color: #64748b;">暂无数据</td></tr>
               </tbody>
             </table>
           </div>
@@ -320,7 +332,7 @@ const apiEndpoint = "/api/sales-admin";
 
         const tbody = document.getElementById("leadsTableBody");
         if (filteredLeads.length === 0) {
-          tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; padding: 36px; color: #64748b;">当前筛选条件下暂无潜客记录</td></tr>';
+          tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; padding: 36px; color: #64748b;">当前筛选条件下暂无潜客记录</td></tr>';
           return;
         }
 
@@ -330,6 +342,9 @@ const apiEndpoint = "/api/sales-admin";
           const badge = isAssessment
             ? '<span class="pill pill-blue">测评</span>' + (item.discStyle || "")
             : '<span class="pill pill-green">工具包</span>' + (item.articleTitle || item.articleSlug || "解锁");
+          const delBtn = item.id
+            ? '<button type="button" class="btn-del" data-del-id="' + item.id + '">删除</button>'
+            : '-';
           return '<tr>' +
             '<td style="color:#64748b; white-space:nowrap;">' + time + '</td>' +
             '<td style="font-weight:700; white-space:nowrap;">' + (item.name || "-") + '</td>' +
@@ -337,6 +352,7 @@ const apiEndpoint = "/api/sales-admin";
             '<td>' + (item.industry || "-") + '</td>' +
             '<td>' + (item.role || "-") + '</td>' +
             '<td>' + badge + '</td>' +
+            '<td>' + delBtn + '</td>' +
           '</tr>';
         }).join("");
       }
@@ -355,52 +371,44 @@ const apiEndpoint = "/api/sales-admin";
         renderTable();
       }
 
-      async function fetchLeads(password) {
+      async function callAdminApi(password, extraPayload) {
         const cleanPwd = (password || "").trim();
         if (!cleanPwd) { showLogin(); return false; }
         try {
-          const url = apiEndpoint + "?siteId=" + encodeURIComponent(siteId) + "&password=" + encodeURIComponent(cleanPwd);
-          const res = await fetch(url, {
-            headers: {
-              "x-admin-password": cleanPwd,
-              "Authorization": "Bearer " + cleanPwd
-            }
+          const payload = Object.assign({ password: cleanPwd, siteId: siteId }, extraPayload || {});
+          const res = await fetch(apiEndpoint, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
           });
-          if (res.status === 401 || res.status === 403) {
+          const data = await res.json().catch(() => null);
+          if (res.status === 401 || (data && data.ok === false && res.status === 401)) {
             localStorage.removeItem(TOKEN_KEY);
-            showLogin("管理密码验证失败（401），请核对 Cloudflare Pages 的 ADMIN_PASSWORD 环境变量。");
+            showLogin((data && data.error) || "管理密码错误，请核对后重新输入。");
             return false;
           }
-          if (!res.ok) {
-            const errTxt = await res.text().catch(() => "");
-            showLogin("接口响应异常（HTTP " + res.status + "）" + (errTxt ? "：" + errTxt.slice(0, 80) : "") + "。请检查 Cloudflare KV 绑定。");
+          if (!res.ok || !data || data.ok === false) {
+            showLogin((data && data.error) || ("接口异常（HTTP " + res.status + "），请检查 Cloudflare KV 绑定。"));
             return false;
           }
-          const contentType = res.headers.get("content-type") || "";
-          if (!contentType.includes("application/json")) {
-            showLogin("接口（" + apiEndpoint + "）未返回 JSON 数据，请确认 functions/api/sales-admin.ts 已部署生效。");
-            return false;
-          }
-          const data = await res.json();
-          const leads = Array.isArray(data) ? data : (data.leads || data.data || []);
           localStorage.setItem(TOKEN_KEY, cleanPwd);
-          showDashboard(leads);
+          showDashboard(data.leads || []);
           return true;
         } catch (err) {
-          showLogin("请求异常（" + (err && err.message ? err.message : "网络或接口错误") + "），请确认接口路径：" + apiEndpoint);
+          showLogin("网络请求失败，请检查网络连接后重试。");
           return false;
         }
       }
 
       const savedPwd = localStorage.getItem(TOKEN_KEY);
-      if (savedPwd) { fetchLeads(savedPwd); } else { showLogin(); }
+      if (savedPwd) { callAdminApi(savedPwd); } else { showLogin(); }
 
       document.getElementById("adminLoginForm").addEventListener("submit", async (e) => {
         e.preventDefault();
         const btn = document.getElementById("loginSubmitBtn");
         btn.disabled = true;
         btn.textContent = "验证中...";
-        await fetchLeads(document.getElementById("adminPwdInput").value);
+        await callAdminApi(document.getElementById("adminPwdInput").value);
         btn.disabled = false;
         btn.textContent = "进入管理后台";
       });
@@ -413,7 +421,20 @@ const apiEndpoint = "/api/sales-admin";
 
       document.getElementById("refreshBtn").addEventListener("click", () => {
         const pwd = localStorage.getItem(TOKEN_KEY);
-        if (pwd) fetchLeads(pwd);
+        if (pwd) callAdminApi(pwd);
+      });
+
+      document.getElementById("leadsTableBody").addEventListener("click", async (e) => {
+        const btn = e.target.closest("[data-del-id]");
+        if (!btn) return;
+        const id = btn.getAttribute("data-del-id");
+        if (!confirm("确定要删除这条潜客记录吗？")) return;
+        const pwd = localStorage.getItem(TOKEN_KEY);
+        if (pwd && id) {
+          btn.disabled = true;
+          btn.textContent = "删除中...";
+          await callAdminApi(pwd, { action: "delete", id: id });
+        }
       });
 
       document.getElementById("searchInput").addEventListener("input", renderTable);
