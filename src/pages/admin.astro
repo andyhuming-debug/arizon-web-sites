@@ -1,240 +1,243 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import { DEFAULT_HUHUI_DATA } from '../data/huhuiDefault';
+import { currentSite } from "../config/sites";
+const apiEndpoint = "/api/sales-admin";
 ---
-
-<BaseLayout title="网站内容管理后台" lang="zh">
-  <div class="max-w-3xl mx-auto">
-    <div id="loginBox" class="bg-white rounded-2xl p-8 shadow-sm border border-slate-100 max-w-md mx-auto">
-      <h1 class="text-2xl font-bold text-slate-900 mb-2">胡晖科技 · 网站管理后台</h1>
-      <p class="text-sm text-slate-500 mb-6">请输入管理密码，即可在手机或电脑上直接更新公告、电话与最新维修案例。</p>
-      <input
-        id="passwordInput"
-        type="password"
-        placeholder="请输入后台密码"
-        class="w-full px-4 py-3 rounded-xl border border-slate-200 mb-4 focus:outline-none focus:border-sky-600"
-      />
-      <button
-        id="loginBtn"
-        type="button"
-        class="w-full py-3 rounded-xl bg-sky-700 text-white font-semibold hover:bg-sky-800 transition"
-      >
-        进入后台管理
-      </button>
-      <p id="loginMsg" class="text-xs text-red-600 mt-3 hidden"></p>
-    </div>
-
-    <div id="editorBox" class="hidden space-y-6">
-      <div class="bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-slate-100">
-        <div class="flex items-center justify-between mb-6">
-          <h2 class="text-xl font-bold text-slate-900">1. 店铺基础信息与首页公告</h2>
-          <a href="/qrcode" target="_blank" class="text-xs bg-sky-50 text-sky-700 px-3 py-1.5 rounded-lg font-medium hover:bg-sky-100">
-            查看/下载官网二维码 →
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>{currentSite.name} · 潜客与测评管理后台 (/admin)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="bg-slate-950 text-slate-100 min-h-screen font-sans">
+    <div class="max-w-6xl mx-auto px-4 py-8">
+      <!-- 顶部栏 -->
+      <header class="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-slate-800">
+        <div>
+          <span class="inline-block px-2.5 py-0.5 rounded text-xs font-bold bg-blue-500/20 text-blue-300 mb-1">
+            毕铂谛为 Arizon · 统一管理后台
+          </span>
+          <h1 class="text-xl md:text-2xl font-bold text-white">
+            {currentSite.name} ({currentSite.domain}) — 潜客线索中心
+          </h1>
+        </div>
+        <div class="flex items-center gap-3">
+          <a href="/" class="px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-slate-300 transition">
+            ← 返回网站首页
           </a>
-        </div>
-        <div class="space-y-4">
-          <div>
-            <label class="block text-sm font-medium text-slate-700 mb-1">首页顶部服务公告（留空则不显示）</label>
-            <input id="noticeInput" type="text" value={DEFAULT_HUHUI_DATA.notice} class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm" />
-          </div>
-          <div class="grid md:grid-cols-2 gap-4">
-            <div>
-              <label class="block text-sm font-medium text-slate-700 mb-1">联系电话（胡晖）</label>
-              <input id="phoneInput" type="text" value={DEFAULT_HUHUI_DATA.phone} class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm" />
-            </div>
-            <div>
-              <label class="block text-sm font-medium text-slate-700 mb-1">门店与工程部地址</label>
-              <input id="addressInput" type="text" value={DEFAULT_HUHUI_DATA.address} class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm" />
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-slate-100">
-        <div class="flex items-center justify-between mb-4">
-          <h2 class="text-xl font-bold text-slate-900">2. 最新维修与液晶屏工程案例</h2>
-          <button id="addCaseBtn" type="button" class="px-4 py-2 rounded-lg bg-slate-900 text-white text-xs font-semibold hover:bg-slate-800">
-            + 新增一条案例
+          <button id="logoutBtn" type="button" class="hidden px-3.5 py-2 rounded-lg bg-rose-900/60 hover:bg-rose-800 text-xs text-rose-200 transition cursor-pointer">
+            退出登录
           </button>
         </div>
-        <p class="text-xs text-slate-500 mb-6">支持直接在手机相册选择施工现场照片上传（系统会自动压缩以保证网页秒开）。</p>
-        <div id="casesContainer" class="space-y-6"></div>
-      </div>
+      </header>
 
-      <div class="sticky bottom-4 bg-white/95 backdrop-blur p-4 rounded-2xl shadow-lg border border-slate-200 flex items-center justify-between gap-4">
-        <span id="saveStatus" class="text-sm text-slate-600">修改完成后点击右侧保存即可全网实时生效</span>
-        <button id="saveBtn" type="button" class="px-8 py-3 rounded-xl bg-sky-700 text-white font-bold shadow hover:bg-sky-800 transition shrink-0">
-          保存并立即发布
-        </button>
-      </div>
+      <!-- 登录面板（未认证时始终稳固显示在此，绝不自动跳转走） -->
+      <section id="loginPanel" class="max-w-md mx-auto mt-16 bg-slate-900 border border-slate-800 rounded-2xl p-7 shadow-xl">
+        <h2 class="text-lg font-bold text-white mb-1">管理员身份验证</h2>
+        <p class="text-xs text-slate-400 mb-5">请输入 Cloudflare Pages 环境变量中配置的 ADMIN_PASSWORD</p>
+        <form id="adminLoginForm" class="space-y-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1.5">管理密码</label>
+            <input
+              id="adminPwdInput"
+              type="password"
+              required
+              autocomplete="current-password"
+              placeholder="输入后台访问密码..."
+              class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white focus:outline-none focus:border-blue-500"
+            />
+          </div>
+          <p id="loginErrorMsg" class="hidden text-xs text-rose-400 bg-rose-950/50 border border-rose-800/60 rounded-lg px-3 py-2"></p>
+          <button
+            id="loginSubmitBtn"
+            type="submit"
+            class="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-sm transition cursor-pointer"
+          >
+            进入管理后台
+          </button>
+        </form>
+      </section>
+
+      <!-- 数据面板 -->
+      <section id="dashboardPanel" class="hidden mt-8 space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-4 bg-slate-900 border border-slate-800 rounded-2xl p-5">
+          <div class="flex items-center gap-6">
+            <div>
+              <div class="text-xs text-slate-400">累计收集潜客数</div>
+              <div id="totalLeadsCount" class="text-2xl font-extrabold text-white mt-0.5">0</div>
+            </div>
+            <div>
+              <div class="text-xs text-slate-400">当前站点</div>
+              <div class="text-sm font-bold text-emerald-400 mt-1">{currentSite.domain}</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-3">
+            <button id="refreshBtn" type="button" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-white transition cursor-pointer">
+              🔄 刷新数据
+            </button>
+            <button id="exportCsvBtn" type="button" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-xs font-bold text-white transition cursor-pointer">
+              📥 导出 CSV 表格
+            </button>
+          </div>
+        </div>
+
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="bg-slate-950 text-slate-400 border-b border-slate-800">
+                  <th class="p-3.5 font-semibold">提交时间</th>
+                  <th class="p-3.5 font-semibold">姓名</th>
+                  <th class="p-3.5 font-semibold">工作邮箱</th>
+                  <th class="p-3.5 font-semibold">所属行业</th>
+                  <th class="p-3.5 font-semibold">当前职位</th>
+                  <th class="p-3.5 font-semibold">来源 / 测评结果</th>
+                </tr>
+              </thead>
+              <tbody id="leadsTableBody" class="divide-y divide-slate-800/80 text-slate-200">
+                <tr>
+                  <td colspan="6" class="p-6 text-center text-slate-500">暂无数据</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
     </div>
-  </div>
 
-  <script define:vars={{ defaultData: DEFAULT_HUHUI_DATA }}>
-    let currentData = defaultData;
-    let savedPassword = '';
+    <script define:vars={{ siteId: currentSite.id, apiEndpoint }}>
+      const TOKEN_KEY = `arizon_admin_token_${siteId}`;
+      const loginPanel = document.getElementById("loginPanel");
+      const dashboardPanel = document.getElementById("dashboardPanel");
+      const logoutBtn = document.getElementById("logoutBtn");
+      const loginErrorMsg = document.getElementById("loginErrorMsg");
+      let currentLeads = [];
 
-    const loginBox = document.getElementById('loginBox');
-    const editorBox = document.getElementById('editorBox');
-    const passwordInput = document.getElementById('passwordInput');
-    const loginBtn = document.getElementById('loginBtn');
-    const loginMsg = document.getElementById('loginMsg');
-    const casesContainer = document.getElementById('casesContainer');
-
-    function compressImage(file) {
-      return new Promise((resolve) => {
-        const reader = new FileReader();
-        reader.onload = (e) => {
-          const img = new Image();
-          img.onload = () => {
-            const canvas = document.createElement('canvas');
-            const maxW = 800;
-            const scale = img.width > maxW ? maxW / img.width : 1;
-            canvas.width = img.width * scale;
-            canvas.height = img.height * scale;
-            const ctx = canvas.getContext('2d');
-            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-            resolve(canvas.toDataURL('image/jpeg', 0.78));
-          };
-          img.src = e.target.result;
-        };
-        reader.readAsDataURL(file);
-      });
-    }
-
-    function renderCases() {
-      casesContainer.innerHTML = '';
-      currentData.cases.forEach((item, idx) => {
-        const card = document.createElement('div');
-        card.className = 'p-5 rounded-xl border border-slate-200 bg-slate-50/70 space-y-3';
-        card.innerHTML = `
-          <div class="flex justify-between items-center">
-            <span class="text-xs font-bold text-sky-700">案例 #${idx + 1}</span>
-            <button type="button" data-del="${idx}" class="text-xs text-red-600 hover:underline">删除此条</button>
-          </div>
-          <div class="grid md:grid-cols-2 gap-3">
-            <input type="text" data-field="tag" data-idx="${idx}" value="${item.tag || ''}" placeholder="分类标签" class="px-3 py-2 rounded-lg border border-slate-200 bg-white text-sm" />
-            <input type="text" data-field="date" data-idx="${idx}" value="${item.date || ''}" placeholder="日期（如：2026-12）" class="px-3 py-2 rounded-lg border border-slate-200 bg-white text-sm" />
-          </div>
-          <input type="text" data-field="title" data-idx="${idx}" value="${item.title || ''}" placeholder="案例标题" class="w-full px-3 py-2 rounded-lg border border-slate-200 bg-white text-sm font-medium" />
-          <textarea data-field="desc" data-idx="${idx}" rows="3" placeholder="详细说明故障原因、施工方案或维修结果..." class="w-full px-3 py-2 rounded-lg border border-slate-200 bg-white text-sm">${item.desc || ''}</textarea>
-          <div class="flex items-center gap-4">
-            <label class="cursor-pointer inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-medium text-slate-700 hover:bg-slate-100">
-              📷 选择现场照片
-              <input type="file" accept="image/*" data-img="${idx}" class="hidden" />
-            </label>
-            ${item.image ? `<img src="${item.image}" class="h-14 w-20 object-cover rounded border" />` : '<span class="text-xs text-slate-400">暂无配图</span>'}
-          </div>
-        `;
-        casesContainer.appendChild(card);
-      });
-
-      casesContainer.querySelectorAll('[data-field]').forEach((el) => {
-        el.addEventListener('input', (e) => {
-          const i = Number(e.target.dataset.idx);
-          const f = e.target.dataset.field;
-          currentData.cases[i][f] = e.target.value;
-        });
-      });
-
-      casesContainer.querySelectorAll('[data-del]').forEach((btn) => {
-        btn.addEventListener('click', (e) => {
-          const i = Number(e.target.dataset.del);
-          currentData.cases.splice(i, 1);
-          renderCases();
-        });
-      });
-
-      casesContainer.querySelectorAll('[data-img]').forEach((inp) => {
-        inp.addEventListener('change', async (e) => {
-          const file = e.target.files?.[0];
-          if (!file) return;
-          const i = Number(e.target.dataset.img);
-          const base64 = await compressImage(file);
-          currentData.cases[i].image = base64;
-          renderCases();
-        });
-      });
-    }
-
-    async function doLogin() {
-      const pwd = passwordInput.value.trim();
-      if (!pwd) return;
-      loginBtn.textContent = '验证中...';
-      loginMsg.classList.add('hidden');
-      try {
-        const res = await fetch('/api/huhui', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ action: 'login', password: pwd }),
-        });
-        const json = await res.json();
-        if (json.ok) {
-          savedPassword = pwd;
-          if (json.data) {
-            currentData = json.data;
-            document.getElementById('noticeInput').value = currentData.notice || '';
-            document.getElementById('phoneInput').value = currentData.phone || '';
-            document.getElementById('addressInput').value = currentData.address || '';
-          }
-          loginBox.classList.add('hidden');
-          editorBox.classList.remove('hidden');
-          renderCases();
+      function showLogin(errorText = "") {
+        dashboardPanel.classList.add("hidden");
+        logoutBtn.classList.add("hidden");
+        loginPanel.classList.remove("hidden");
+        if (errorText) {
+          loginErrorMsg.textContent = errorText;
+          loginErrorMsg.classList.remove("hidden");
         } else {
-          loginBtn.textContent = '进入后台管理';
-          loginMsg.textContent = json.error || '密码错误';
-          loginMsg.classList.remove('hidden');
+          loginErrorMsg.classList.add("hidden");
         }
-      } catch (err) {
-        loginBtn.textContent = '进入后台管理';
-        loginMsg.textContent = err.message || '网络请求失败';
-        loginMsg.classList.remove('hidden');
       }
-    }
 
-    loginBtn.addEventListener('click', doLogin);
-    passwordInput.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') doLogin();
-    });
+      function showDashboard(leads) {
+        currentLeads = Array.isArray(leads) ? leads : [];
+        loginPanel.classList.add("hidden");
+        dashboardPanel.classList.remove("hidden");
+        logoutBtn.classList.remove("hidden");
+        document.getElementById("totalLeadsCount").textContent = String(currentLeads.length);
 
-    document.getElementById('addCaseBtn').addEventListener('click', () => {
-      currentData.cases.unshift({
-        id: String(Date.now()),
-        tag: '弱电工程 · 现场案例',
-        title: '',
-        desc: '',
-        date: new Date().toISOString().slice(0, 7),
-      });
-      renderCases();
-    });
+        const tbody = document.getElementById("leadsTableBody");
+        if (currentLeads.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="6" class="p-6 text-center text-slate-500">当前站点暂无潜客提交记录</td></tr>`;
+          return;
+        }
 
-    document.getElementById('saveBtn').addEventListener('click', async () => {
-      const statusEl = document.getElementById('saveStatus');
-      const saveBtn = document.getElementById('saveBtn');
-      saveBtn.textContent = '正在发布...';
-      statusEl.textContent = '正在保存数据到云端...';
+        tbody.innerHTML = currentLeads.map((item) => {
+          const time = item.createdAt || item.timestamp || "-";
+          const sourceInfo = item.discStyle ? `DISC: ${item.discStyle}` : (item.articleTitle || item.source || "-");
+          return `
+            <tr class="hover:bg-slate-800/40">
+              <td class="p-3.5 text-slate-400 whitespace-nowrap">${time}</td>
+              <td class="p-3.5 font-bold text-white">${item.name || "-"}</td>
+              <td class="p-3.5 text-blue-300">${item.email || "-"}</td>
+              <td class="p-3.5">${item.industry || "-"}</td>
+              <td class="p-3.5">${item.role || "-"}</td>
+              <td class="p-3.5 text-slate-300">${sourceInfo}</td>
+            </tr>
+          `;
+        }).join("");
+      }
 
-      const payload = {
-        notice: document.getElementById('noticeInput').value,
-        phone: document.getElementById('phoneInput').value,
-        address: document.getElementById('addressInput').value,
-        cases: currentData.cases,
-      };
+      async function fetchLeads(password) {
+        const cleanPwd = (password || "").trim();
+        if (!cleanPwd) {
+          showLogin();
+          return false;
+        }
+        try {
+          const url = `${apiEndpoint}?siteId=${encodeURIComponent(siteId)}&password=${encodeURIComponent(cleanPwd)}`;
+          const res = await fetch(url, {
+            headers: {
+              "x-admin-password": cleanPwd,
+              "Authorization": `Bearer ${cleanPwd}`
+            }
+          });
+          if (res.status === 401 || res.status === 403) {
+            localStorage.removeItem(TOKEN_KEY);
+            showLogin("密码验证失败（401），请核对 Cloudflare Pages 的 ADMIN_PASSWORD 环境变量。");
+            return false;
+          }
+          if (!res.ok) {
+            showLogin(`接口请求异常（HTTP ${res.status}），请检查 Cloudflare KV 绑定。`);
+            return false;
+          }
+          const data = await res.json();
+          const leads = Array.isArray(data) ? data : (data.leads || data.data || []);
+          localStorage.setItem(TOKEN_KEY, cleanPwd);
+          showDashboard(leads);
+          return true;
+        } catch (err) {
+          showLogin("网络请求失败，请检查网络连接后重试。");
+          return false;
+        }
+      }
 
-      const res = await fetch('/api/huhui', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ password: savedPassword, data: payload }),
-      });
-      const json = await res.json();
-      saveBtn.textContent = '保存并立即发布';
-      if (json.ok) {
-        statusEl.textContent = '✅ 已成功发布！刷新首页即可看到最新内容。';
-        statusEl.className = 'text-sm text-emerald-700 font-semibold';
+      // 页面初始化：若本地有缓存密码则静默验证；验证失败仅停留在登录框，绝不跳转首页
+      const savedPwd = localStorage.getItem(TOKEN_KEY);
+      if (savedPwd) {
+        fetchLeads(savedPwd);
       } else {
-        statusEl.textContent = '❌ ' + (json.error || '保存失败');
-        statusEl.className = 'text-sm text-red-600 font-semibold';
+        showLogin();
       }
-    });
-  </script>
-</BaseLayout>
+
+      document.getElementById("adminLoginForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const btn = document.getElementById("loginSubmitBtn");
+        btn.disabled = true;
+        btn.textContent = "验证中...";
+        const pwd = document.getElementById("adminPwdInput").value;
+        await fetchLeads(pwd);
+        btn.disabled = false;
+        btn.textContent = "进入管理后台";
+      });
+
+      logoutBtn.addEventListener("click", () => {
+        localStorage.removeItem(TOKEN_KEY);
+        document.getElementById("adminPwdInput").value = "";
+        showLogin();
+      });
+
+      document.getElementById("refreshBtn").addEventListener("click", () => {
+        const pwd = localStorage.getItem(TOKEN_KEY);
+        if (pwd) fetchLeads(pwd);
+      });
+
+      document.getElementById("exportCsvBtn").addEventListener("click", () => {
+        if (!currentLeads.length) return;
+        const headers = ["时间", "姓名", "邮箱", "行业", "职位", "来源或结果"];
+        const rows = currentLeads.map((l) => [
+          l.createdAt || l.timestamp || "",
+          l.name || "",
+          l.email || "",
+          l.industry || "",
+          l.role || "",
+          l.discStyle || l.articleTitle || l.source || ""
+        ].map((v) => `"${String(v).replace(/"/g, """")}"`).join(","));
+        const csvContent = "\uFEFF" + [headers.join(","), ...rows].join("\n");
+        const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(blob);
+        link.download = `${siteId}_leads_${new Date().toISOString().slice(0, 10)}.csv`;
+        link.click();
+      });
+    </script>
+  </body>
+</html>
