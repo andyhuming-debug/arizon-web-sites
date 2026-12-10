@@ -130,6 +130,7 @@ const pageTitle = isSales ? ui.pageTitleSales : ui.pageTitleLead;
     <!-- 步骤 3：个性化行为风格报告 -->
     <section id="resultStep" class="hidden space-y-6">
       <div class="bg-white rounded-2xl p-8 shadow-sm border border-slate-100">
+        <div id="emailDeliveryBanner" class="mb-4 px-4 py-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-medium hidden"></div>
         <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
           <span class="px-3 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-800" id="resBadge"></span>
           <span class="text-xs text-slate-400" id="resMeta"></span>
@@ -258,11 +259,44 @@ const pageTitle = isSales ? ui.pageTitleSales : ui.pageTitleLead;
       const profileCode = hasSecond ? `${primary}${second}` : primary;
       const meta = META[primary];
 
+      const resolvedTitle = hasSecond
+        ? ui.hybridTpl.replace('{primary}', meta.name).replace('{second}', second)
+        : meta.name;
+      const reportPayload = {
+        title: resolvedTitle,
+        badge: meta.badge,
+        summary: meta.summary,
+        priorities: meta.priorities,
+        blindSpots: meta.blindSpots,
+        advTitle: isSales ? ui.advTitleSales : ui.advTitleLead,
+        blindTitle: ui.blindTitle,
+        playbookTitle: isSales ? ui.playbookTitleSales : ui.playbookTitleLead,
+        cuePrefix: ui.cuePrefix,
+        stratPrefix: isSales ? ui.stratPrefixSales : ui.stratPrefixLead,
+        ctaExploreBtn: ui.ctaExploreBtn,
+        playbook: PLAYBOOK,
+      };
+
       fetch('/api/sales-lead', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ siteId, lang, name: userName, email: userEmail, profileCode, scores }),
-      }).catch(() => {});
+        body: JSON.stringify({ siteId, lang, name: userName, email: userEmail, profileCode, scores, report: reportPayload }),
+      })
+        .then((r) => r.json())
+        .then((resData) => {
+          const banner = document.getElementById('emailDeliveryBanner');
+          if (banner && resData.emailSent) {
+            const msgMap = {
+              zh: `📧 完整版测评报告已同步发送至您的邮箱：${userEmail}（如未收到请检查垃圾邮件箱）`,
+              en: `📧 Your full DISC report has been emailed to ${userEmail}`,
+              fr: `📧 Votre rapport DISC complet a été envoyé à ${userEmail}`,
+              es: `📧 Tu informe DISC completo ha sido enviado a ${userEmail}`,
+            };
+            banner.textContent = msgMap[lang] || msgMap.en;
+            banner.classList.remove('hidden');
+          }
+        })
+        .catch(() => {});
 
       document.getElementById('resBadge').textContent = meta.badge;
       document.getElementById('resMeta').textContent = ui.metaTpl
