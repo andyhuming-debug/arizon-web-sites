@@ -54,7 +54,7 @@ const cleanSubPath = rawPath.replace(/^\/(en|zh|fr|es)(?=\/|$)/, '') || '/';
             ) : isSalesMap ? (
               <a href="/assessment" class="hover:text-slate-900 transition-colors">{t.nav.assessment}</a>
             ) : (
-              <a href="https://app.discthinking.com" target="_blank" class="hover:text-slate-900 transition-colors">{t.nav.assessment}</a>
+              <a href="/assessment"  class="hover:text-slate-900 transition-colors">{t.nav.assessment}</a>
             )}
             <a href={`${prefix}/contact`} class="hover:text-slate-900 transition-colors">{t.footer.contact}</a>
           </nav>
