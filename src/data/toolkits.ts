@@ -1,4 +1,5 @@
 import type { LangCode } from '../i18n/ui';
+import generatedFaqData from './generatedFaqArticles.json';
 
 export interface ToolkitSection {
   heading: Record<LangCode, string>;
@@ -12,6 +13,7 @@ export interface ToolkitSection {
 
 export interface ToolkitArticle {
   slug: string;
+  publishedAt?: string;
   category: Record<LangCode, string>;
   readTime: Record<LangCode, string>;
   title: Record<LangCode, string>;
@@ -19,7 +21,7 @@ export interface ToolkitArticle {
   sections: ToolkitSection[];
 }
 
-export const SITE_TOOLKITS: Record<string, ToolkitArticle[]> = {
+const CORE_TOOLKITS: Record<string, ToolkitArticle[]> = {
   salesmap: [
     {
       slug: 'account-power-mapping',
@@ -45,46 +47,20 @@ export const SITE_TOOLKITS: Record<string, ToolkitArticle[]> = {
       sections: [
         {
           heading: {
-            en: '1. Why Single-Threaded B2B Deals Fail (And How Power Mapping Fixes It)',
-            zh: '一、为什么 70% 的大客户丢单源于“单线联系”？',
-            fr: '1. Pourquoi les Ventes Mono-Interlocuteur Échouent',
-            es: '1. Por Qué Fracasan las Ventas con un Solo Contacto',
+            en: '1. Four-Role Buying Committee Evaluation Matrix',
+            zh: '一、B2B 采购决策链四类核心角色评估矩阵',
+            fr: '1. Matrice d’Évaluation des Quatre Rôles du Comité d’Achat',
+            es: '1. Matriz de Evaluación de los Cuatro Roles del Comité',
           },
           paragraphs: {
             en: [
-              'In modern B2B enterprise deals, an average of 6 to 10 stakeholders influence the final purchase decision across Business, IT/Technical, Finance, Legal, and Procurement. When a sales rep relies solely on one mid-level contact, they lose visibility into hidden political vetoes and budget reallocations.',
-              'Power Mapping transforms intuition into a visual battleboard by plotting every stakeholder along three axes: Formal Decision Authority, Attitude Toward Change (Champion vs. Blocker), and DISC Behavioral Style.',
+              'In modern B2B enterprise deals, 6 to 10 stakeholders influence the final decision. Plot every key person by formal authority, stance toward change, and DISC behavioral style.',
             ],
             zh: [
-              '在当代复杂 B2B 采购中，平均有 6 至 10 名来自业务、技术、财务、法务与采购部门的关键人参与决策。当销售顾问仅依赖一位中层接口人传话时，往往直到竞标落败才发现真正的预算拍板人（EB）从未认可过方案价值，或某个平级部门投了反对票。',
-              '大客户权力地图（Power Map）的核心价值，是将模糊的“感觉关系不错”转化为可量化的作战沙盘：从【组织权力等级】、【对本方案的态度立场】以及【个人 DISC 行为风格】三个维度锁定每一位关键人物的突破策略。',
+              '在复杂 B2B 采购中，平均有 6 至 10 名关键人参与决策。对照下表在每周项目复盘中核验你在客户内部的渗透深度：',
             ],
-            fr: [
-              'Dans les ventes B2B complexes, 6 à 10 décideurs influencent la décision finale. Dépendre d’un seul contact expose l’affaire à des vetos invisibles.',
-              'La cartographie du pouvoir croise l’autorité formelle, l’attitude envers le changement et le style comportemental DISC de chaque acteur.',
-            ],
-            es: [
-              'En ventas B2B complejas, entre 6 y 10 personas influyen en la compra. Depender de un solo contacto expone el trato a vetos ocultos.',
-              'El Mapa de Poder cruza autoridad formal, postura ante el cambio y estilo conductual DISC de cada decisor.',
-            ],
-          },
-        },
-        {
-          heading: {
-            en: '2. Four-Role Buying Committee Evaluation Matrix',
-            zh: '二、B2B 采购决策链四类核心角色评估矩阵',
-            fr: '2. Matrice d’Évaluation des Quatre Rôles du Comité d’Achat',
-            es: '2. Matriz de Evaluación de los Cuatro Roles del Comité',
-          },
-          paragraphs: {
-            en: [
-              'Use the matrix below during weekly pipeline reviews to audit whether your deal has real executive sponsorship or merely polite technical interest:',
-            ],
-            zh: [
-              '在每周重点项目复盘（Pipeline Review）中，对照下表逐一核验你在目标客户内部的渗透深度：',
-            ],
-            fr: ['Utilisez cette matrice lors de vos revues de pipeline hebdomadaires :'],
-            es: ['Usa esta matriz en tus revisiones semanales de oportunidades:'],
+            fr: ['Cartographiez chaque acteur clé selon son autorité formelle et son style DISC :'],
+            es: ['Mapea cada actor clave según su autoridad formal y estilo DISC:'],
           },
           table: {
             headers: {
@@ -121,52 +97,6 @@ export const SITE_TOOLKITS: Record<string, ToolkitArticle[]> = {
             },
           },
         },
-        {
-          heading: {
-            en: '3. Field Scripts: Testing a Champion & Requesting EB Access',
-            zh: '三、一线实战话术：如何测试真假教练并借力触达高层？',
-            fr: '3. Scripts Terrain : Tester un Champion et Accéder au Décideur',
-            es: '3. Guiones de Campo: Validar al Campeón y Llegar al Decisor',
-          },
-          paragraphs: {
-            en: [
-              'Weak Script: "Could you introduce me to your VP so I can pitch our product?" (Triggers defensiveness and makes your contact feel bypassed.)',
-              'High-Converting Script: "Based on our technical review, we can cut your onboarding cycle by 35%. When you present this to VP Chen next Tuesday, what financial questions will she challenge first? Let’s co-build a 3-slide executive summary together, and I’d be glad to join for 10 minutes to back up the ROI numbers."',
-            ],
-            zh: [
-              '❌ 低效话术（容易引发防备）：“王经理，能不能帮我约一下你们分管副总，我想亲自给他汇报一下我们的产品？”（中层会觉得你想绕开他，直接拒绝。）',
-              '✅ 高转化话术（赋能并借力）：“王经理，根据咱们刚才的技术测算，这套方案能帮您部门把交付周期缩短 35%。下周二您向陈总做季度汇报时，陈总最可能会追问哪几个财务或风险问题？我帮您把这 3 页高管汇报摘要先整理好，如果您需要，我也可以陪您一起参加 10 分钟，专门帮您回答 ROI 测算细节。”',
-            ],
-            fr: [
-              'Script efficace : « Préparons ensemble 3 diapositives exécutives pour votre réunion avec la direction afin de sécuriser la validation du ROI. »',
-            ],
-            es: [
-              'Guion efectivo: «Preparemos juntos 3 láminas ejecutivas para tu reunión con dirección y respaldemos los números de ROI.»',
-            ],
-          },
-          checklist: {
-            en: [
-              'Mapped at least 4 distinct stakeholders across Business, Technical, and Executive levels.',
-              'Verified Champion status through at least one concrete internal action taken on your behalf.',
-              'Prepared tailored DISC messaging for both the Economic Buyer and Technical Gatekeeper.',
-            ],
-            zh: [
-              '已在权力地图上标出业务、技术、财务/采购与高层至少 4 位关键决策链成员。',
-              '已通过“共同打磨汇报材料”或“获取内部评审标准”验证了内部教练（Champion）的真实意愿。',
-              '已针对关键决策人（EB）与技术把关人的不同 DISC 风格准备了差异化沟通摘要。',
-            ],
-            fr: [
-              'Au moins 4 décideurs clés cartographiés sur le compte.',
-              'Engagement concret obtenu de la part du Champion interne.',
-              'Messages adaptés selon les styles DISC des décideurs.',
-            ],
-            es: [
-              'Al menos 4 actores clave mapeados en la cuenta.',
-              'Acción concreta verificada por parte del Campeón interno.',
-              'Mensajes adaptados según el estilo DISC de cada decisor.',
-            ],
-          },
-        },
       ],
     },
     {
@@ -193,36 +123,10 @@ export const SITE_TOOLKITS: Record<string, ToolkitArticle[]> = {
       sections: [
         {
           heading: {
-            en: '1. The Platinum Rule of Consultative Selling',
-            zh: '一、顾问式销售的“白金法则”：按客户喜欢的方式卖',
-            fr: '1. La Règle de Platine de la Vente Consultative',
-            es: '1. La Regla de Platino de la Venta Consultiva',
-          },
-          paragraphs: {
-            en: [
-              'Most sales reps pitch using their own natural communication style: analytical C-type reps overwhelm fast-paced D-type executives with 40-page slide decks, while enthusiastic I-type reps frustrate detail-oriented procurement directors with big-picture promises lacking hard proof.',
-              'By observing two behavioral axes—Pace (Fast & Outspoken vs. Measured & Reflective) and Focus (Questioning & Skeptical vs. Accepting & Warm)—you can diagnose a buyer’s style within 3 minutes.',
-            ],
-            zh: [
-              '绝大多数销售顾问习惯用“自己最舒服的方式”去推销：严谨型（C 型）销售面对急于看结果的掌控型（D 型）老板时，非要从头讲 40 页技术架构图，结果 5 分钟就被打断送客；而热情型（I 型）销售面对多疑的采购总监（C 型）时大谈愿景情怀，反而被认为“不专业、没干货”。',
-              '只需观察两个核心维度——【行动节奏：快节奏直言不讳 vs 稳节奏谨慎思考】与【关注焦点：好问持怀疑态度 vs 容易认同重关系】，即可在首访前 3 分钟锁定买家的 DISC 象限。',
-            ],
-            fr: [
-              'La plupart des commerciaux vendent selon leur propre style naturel au lieu de s’adapter à celui de l’acheteur.',
-              'Observez deux axes : le rythme (rapide vs posé) et l’orientation (sceptique/analytique vs relationnelle).',
-            ],
-            es: [
-              'La mayoría de los vendedores presentan según su propio estilo en lugar de adaptarse al comprador.',
-              'Observa dos ejes: ritmo (rápido vs pausado) y enfoque (escéptico/analítico vs relacional).',
-            ],
-          },
-        },
-        {
-          heading: {
-            en: '2. Complete D / I / S / C Buyer Adaptation Matrix',
-            zh: '二、D / I / S / C 四类买家识别信号与应对策略对照表',
-            fr: '2. Matrice Complète d’Adaptation aux Acheteurs D, I, S et C',
-            es: '2. Matriz Completa de Adaptación a Compradores D, I, S y C',
+            en: '1. Complete D / I / S / C Buyer Adaptation Matrix',
+            zh: '一、D / I / S / C 四类买家识别信号与应对策略对照表',
+            fr: '1. Matrice Complète d’Adaptation aux Acheteurs D, I, S et C',
+            es: '1. Matriz Completa de Adaptación a Compradores D, I, S y C',
           },
           paragraphs: {
             en: ['Apply the exact adjustments below across discovery, proposal presentation, and closing:'],
@@ -291,26 +195,16 @@ export const SITE_TOOLKITS: Record<string, ToolkitArticle[]> = {
       sections: [
         {
           heading: {
-            en: '1. Turning Technical Symptoms into Quantified Business Pain',
-            zh: '一、把“技术表象”挖深为“高管愿意买单的财务痛点”',
-            fr: '1. Transformer un Symptôme Technique en Enjeu Financier',
-            es: '1. Convertir Síntomas Técnicos en Dolor Financiero Cuantificado',
+            en: '1. Six-Dimension MEDDIC Question Bank',
+            zh: '一、MEDDIC 六大核心维度实战提问表',
+            fr: '1. Grille de Questions MEDDIC en 6 Dimensions',
+            es: '1. Matriz de Preguntas MEDDIC en 6 Dimensiones',
           },
           paragraphs: {
-            en: [
-              'Junior reps stop at surface-level pain ("Our reporting is slow"). Top enterprise advisors quantify the financial consequence ("Slow reporting delays monthly inventory adjustments by 9 days, tying up $1.4M in working capital").',
-              'Use the 6-dimension MEDDIC question bank below to uncover both the hard financial metrics and the internal approval mechanics.',
-            ],
-            zh: [
-              '普通销售听到客户说“我们现在的报表统计太慢了”就开始急着介绍产品功能；而顶尖 B2B 顾问会继续追问三层，把技术表象转化为财务损失：“报表延迟 9 天出炉，导致月度库存调拨滞后，每个季度多占用了 800 万流动资金”。',
-              '只有当痛点被量化为金钱、时间或风险损失时，关键决策人（EB）才会批出预算。请直接收藏并使用以下六大维度的提问清单：',
-            ],
-            fr: [
-              'Les meilleurs conseillers B2B transforment un irritant opérationnel en impact financier chiffré pour déclencher la décision budgétaire.',
-            ],
-            es: [
-              'Los mejores asesores B2B convierten un problema operativo en impacto financiero cuantificado para activar el presupuesto.',
-            ],
+            en: ['Use these diagnostic questions to quantify financial pain and verify executive sponsorship:'],
+            zh: ['在拜访中逐层追问，将技术表象转化为高管愿意批预算的财务损失：'],
+            fr: ['Utilisez ces questions pour chiffrer l’enjeu financier :'],
+            es: ['Usa estas preguntas para cuantificar el dolor financiero:'],
           },
           table: {
             headers: {
@@ -337,17 +231,17 @@ export const SITE_TOOLKITS: Record<string, ToolkitArticle[]> = {
                 ['C · 内部教练', '“如果您在内部主推这个方案，兄弟部门中最可能会提出反对意见的是谁？理由是什么？”', '测试对方是否愿意交底，并提前制定防阻击预案'],
               ],
               fr: [
-                ['M · Métriques', '« Quels 2 KPI prouveront le retour sur investissement d’ici 6 mois ? »', 'Chiffres de référence pour le business case'],
+                ['M · Métriques', '« Quels 2 KPI prouveront le retour sur investissement d’ici 6 mois ? »', 'Chiffres de référence'],
                 ['E · Décideur (EB)', '« Qui détient la validation budgétaire finale pour ce montant ? »', 'Propriétaire réel du budget'],
                 ['D · Critères', '« Quels sont vos 3 critères pondérés de sélection ? »', 'Grille d’évaluation interne'],
                 ['D · Processus', '« Quelles étapes juridiques et achats précèdent la signature ? »', 'Calendrier réel de décision'],
                 ['I · Douleur', '« Quel est l’impact sur vos objectifs annuels si rien ne change ? »', 'Urgence d’agir'],
-                ['C · Champion', '« Quelles objections internes anticipez-vous lors de la présentation ? »', 'Engagement du sponsor interne'],
+                ['C · Champion', '« Quelles objections internes anticipez-vous lors de la présentation ? »', 'Engagement du sponsor'],
               ],
               es: [
-                ['M · Métricas', '«¿Qué 2 KPI demostrarán que el proyecto se pagó solo en 6 meses?»', 'Línea base numérica para el ROI'],
+                ['M · Métricas', '«¿Qué 2 KPI demostrarán que el proyecto se pagó solo en 6 meses?»', 'Línea base numérica'],
                 ['E · Comprador (EB)', '«¿Quién tiene la firma final de presupuesto para este nivel de inversión?»', 'Dueño real del presupuesto'],
-                ['D · Criterios', '«¿Cuáles son los 3 criterios con mayor peso en su evaluación?»', 'Matriz de puntuación interna'],
+                ['D · Criterios', '«¿Cuáles son los 3 criterios con mayor peso en su evaluación?»', 'Matriz de puntuación'],
                 ['D · Proceso', '«¿Qué pasos legales, de seguridad y compras ocurren antes de firmar?»', 'Ruta crítica de aprobación'],
                 ['I · Dolor', '«¿Qué ocurre con sus metas anuales si esto no se resuelve este trimestre?»', 'Urgencia real de cambio'],
                 ['C · Campeón', '«¿Qué resistencia esperas de otras áreas al presentar esta iniciativa?»', 'Mapa político interno'],
@@ -383,26 +277,16 @@ export const SITE_TOOLKITS: Record<string, ToolkitArticle[]> = {
       sections: [
         {
           heading: {
-            en: '1. Separating Skill Gaps from System & Incentive Blockers',
-            zh: '一、核心诊断原则：先区分“不会做”还是“不想做/流程卡住”',
-            fr: '1. Distinguer Manque de Compétences et Blocages Organisationnels',
-            es: '1. Separar Brechas de Habilidad de Bloqueos de Proceso',
+            en: '1. Three-Step Diagnostic Interview Matrix',
+            zh: '一、与业务部门负责人的三步诊断提问法',
+            fr: '1. Trame d’Entretien avec les Directeurs Opérationnels',
+            es: '1. Estructura de Entrevista con Líderes de Área',
           },
           paragraphs: {
-            en: [
-              'Over 60% of corporate training budgets fail to move business KPIs because L&D teams treat every operational bottleneck as a classroom training problem. Before designing any curriculum, L&D leaders must separate Knowledge/Skill gaps from Workflow, Tool, and Incentive barriers.',
-              'Conducting a 45-minute structured diagnostic interview with each Business Unit (BU) head positions L&D as a strategic performance partner rather than an administrative order-taker.',
-            ],
-            zh: [
-              '超过 60% 的企业培训投入之所以难以看到业务产出，是因为培训部门习惯把所有业务难题都当成“开一门课就能解决”。在设计任何课程表之前，专业 L&D 必须先剥离出【能力/技能短板】与【流程/工具/考核机制障碍】。',
-              '通过与各业务部门总监开展 45 分钟的结构化绩效访谈，培训管理者将从“接单办班的行政支持”跃升为“驱动业务增长的绩效伙伴”。',
-            ],
-            fr: [
-              'Plus de 60 % des budgets formation échouent faute de distinguer les lacunes de compétences des freins opérationnels.',
-            ],
-            es: [
-              'Más del 60 % de los programas fallan por no separar brechas de habilidad de problemas de proceso o incentivos.',
-            ],
+            en: ['Conduct a 45-minute structured interview with each BU head to separate skill gaps from workflow blockers:'],
+            zh: ['通过与业务总监开展 45 分钟结构化访谈，精准剥离能力短板与机制障碍：'],
+            fr: ['Menez cet entretien de 45 minutes avec chaque directeur métier :'],
+            es: ['Realiza esta entrevista de 45 minutos con cada líder de área:'],
           },
           table: {
             headers: {
@@ -423,28 +307,16 @@ export const SITE_TOOLKITS: Record<string, ToolkitArticle[]> = {
                 ['三、排查非培训环境障碍', '“如果我们下个月教会了员工这些方法，回到岗位后，还有哪些审批流程或绩效考核会阻碍他们落地？”', '联动 HRBP 与业务老大同步调整机制，扫除落地障碍'],
               ],
               fr: [
-                ['1. Écart KPI Business', '« Quel indicateur clé est le plus en retard et quel en est l’impact ? »', 'Ancrer le programme sur 1 à 2 KPI mesurables'],
-                ['2. Comportements Clés', '« Que font concrètement vos 20 % meilleurs éléments ? »', 'Référentiel de compétences observables'],
-                ['3. Freins Terrain', '« Quels processus bloqueraient l’application après le stage ? »', 'Plan d’alignement managérial'],
+                ['1. Écart KPI Business', '« Quel indicateur clé est le plus en retard ? »', 'Ancrer le programme sur 1 à 2 KPI'],
+                ['2. Comportements Clés', '« Que font concrètement vos 20 % meilleurs éléments ? »', 'Référentiel observable'],
+                ['3. Freins Terrain', '« Quels processus bloqueraient l’application ? »', 'Plan d’alignement managérial'],
               ],
               es: [
-                ['1. Brecha de KPI', '«¿Qué indicador clave está más rezagado y cuál es su impacto financiero?»', 'Anclar el programa a 1–2 KPI medibles'],
-                ['2. Conductas Top', '«¿Qué 3 acciones concretas hace diferente tu 20 % superior?»', 'Estándar de competencias observables'],
-                ['3. Barreras Entorno', '«¿Qué procesos o incentivos impedirían aplicar lo aprendido?»', 'Alineación con líderes y HRBP'],
+                ['1. Brecha de KPI', '«¿Qué indicador clave está más rezagado?»', 'Anclar el programa a 1–2 KPI'],
+                ['2. Conductas Top', '«¿Qué 3 acciones hace diferente tu 20 % superior?»', 'Estándar de competencias'],
+                ['3. Barreras Entorno', '«¿Qué procesos impedirían aplicar lo aprendido?»', 'Alineación con líderes'],
               ],
             },
-          },
-          checklist: {
-            en: [
-              'Interviewed at least 3 key department heads prior to finalizing the annual training calendar.',
-              'Documented baseline business metrics before launching any flagship leadership or sales program.',
-            ],
-            zh: [
-              '在敲定年度培训计划前，已完成至少 3 个核心业务部门负责人的 1 对 1 结构化访谈。',
-              '已记录项目启动前的业务基线数据，作为训后 90 天复盘对比依据。',
-            ],
-            fr: ['Au moins 3 directeurs opérationnels interviewés avant validation du plan.'],
-            es: ['Al menos 3 líderes de área entrevistados antes de cerrar el plan anual.'],
           },
         },
       ],
@@ -479,16 +351,10 @@ export const SITE_TOOLKITS: Record<string, ToolkitArticle[]> = {
             es: '1. Cronograma Estándar del Taller (3.5 Horas)',
           },
           paragraphs: {
-            en: [
-              'Cross-functional friction rarely stems from bad intentions; it stems from behavioral style clashes—such as fast-paced D/I sales leaders clashing with methodical C/S engineering and finance teams.',
-              'Run this structured half-day session with intact cross-functional project teams to turn mutual frustration into clear operating agreements:',
-            ],
-            zh: [
-              '跨部门推诿与内耗极少源于恶意，90% 源于行为风格错位——例如快节奏、拍脑袋定方向的 D/I 型业务前端，与重逻辑、求零差错的 C/S 型产研与财务中后台之间的天然节奏冲突。',
-              '按以下 4 个阶段引导跨部门项目组共创，可在半天内建立清晰可执行的协作机制：',
-            ],
-            fr: ['Animez cette session avec les équipes projet transverses pour transformer les frictions en règles claires :'],
-            es: ['Facilita esta sesión con equipos multifuncionales para convertir fricciones en acuerdos operativos:'],
+            en: ['Run this structured half-day session with intact cross-functional project teams:'],
+            zh: ['按以下 4 个阶段引导跨部门项目组共创，半天内建立清晰可执行的协作机制：'],
+            fr: ['Animez cette session avec les équipes projet transverses :'],
+            es: ['Facilita esta sesión con equipos multifuncionales:'],
           },
           table: {
             headers: {
@@ -511,16 +377,16 @@ export const SITE_TOOLKITS: Record<string, ToolkitArticle[]> = {
                 ['02:45–03:30', '共创签署《跨部门协作三项公约》', '白纸黑字约定需求响应时效（SLA）、对齐频次与升级决策人'],
               ],
               fr: [
-                ['00:00–00:45', 'Cartographie d’Équipe en 4 Quadrants', 'Dépasser les jugements de valeur entre styles'],
+                ['00:00–00:45', 'Cartographie d’Équipe en 4 Quadrants', 'Dépasser les jugements de valeur'],
                 ['00:45–01:45', 'Atelier Croisé « Stop / Start / Continue »', 'Rester sur des faits observables'],
                 ['01:45–02:45', 'Jeu de Rôle sur un Cas Projet Réel', 'S’entraîner à adapter son discours'],
                 ['02:45–03:30', 'Signature de la Charte en 3 Engagements', 'Fixer des délais de réponse concrets'],
               ],
               es: [
-                ['00:00–00:45', 'Mapa Grupal en Cuatro Cuadrantes DISC', 'Normalizar diferencias de ritmo y enfoque'],
-                ['00:45–01:45', 'Galería Cruzada «Dejar / Empezar / Mantener»', 'Enfocar en conductas observables, no etiquetas'],
-                ['01:45–02:45', 'Juego de Roles sobre un Proyecto Real', 'Practicar adaptación de mensaje entre áreas'],
-                ['02:45–03:30', 'Firma del Acuerdo de Colaboración (3 Reglas)', 'Definir tiempos de respuesta y escalamiento'],
+                ['00:00–00:45', 'Mapa Grupal en Cuatro Cuadrantes DISC', 'Normalizar diferencias de ritmo'],
+                ['00:45–01:45', 'Galería Cruzada «Dejar / Empezar / Mantener»', 'Enfocar en conductas observables'],
+                ['01:45–02:45', 'Juego de Roles sobre un Proyecto Real', 'Practicar adaptación de mensaje'],
+                ['02:45–03:30', 'Firma del Acuerdo de Colaboración (3 Reglas)', 'Definir tiempos de respuesta'],
               ],
             },
           },
@@ -551,20 +417,16 @@ export const SITE_TOOLKITS: Record<string, ToolkitArticle[]> = {
       sections: [
         {
           heading: {
-            en: '1. Four-Level Measurement Matrix & 90-Day Reinforcement Cadence',
+            en: '1. Four-Level Measurement Matrix',
             zh: '一、柯氏四级评估落地指标与 90 天转化追踪节奏',
             fr: '1. Matrice des 4 Niveaux et Cadence à 90 Jours',
             es: '1. Matriz de 4 Niveles y Seguimiento a 90 Días',
           },
           paragraphs: {
-            en: [
-              'Without structured post-training reinforcement, learners forget up to 75% of workshop concepts within 30 days. Embedding line managers into a simple 30-60-90 day follow-up loop triples behavior transfer:',
-            ],
-            zh: [
-              '如果没有训后强化机制，学员在 30 天内会遗忘高达 75% 的课堂内容。将直线经理纳入 30–60–90 天追踪闭环，可将行为转化率提升 3 倍以上：',
-            ],
-            fr: ['Sans suivi post-formation, 75 % des acquis s’estompent en 30 jours. Voici la boucle de transfert :'],
-            es: ['Sin refuerzo posterior, se pierde el 75 % en 30 días. Aplica este ciclo de transferencia:'],
+            en: ['Embedding line managers into a simple 30-60-90 day follow-up loop triples behavior transfer:'],
+            zh: ['将直线经理纳入 30–60–90 天追踪闭环，可将行为转化率提升 3 倍以上：'],
+            fr: ['Impliquez les managers directs dans une boucle à 30, 60 et 90 jours :'],
+            es: ['Involucra a los jefes directos en este ciclo de 30, 60 y 90 días:'],
           },
           table: {
             headers: {
@@ -587,16 +449,16 @@ export const SITE_TOOLKITS: Record<string, ToolkitArticle[]> = {
                 ['四级结果（训后第 90 天）', '业务硬指标对比改善', '训前 vs 训后赢单率、项目交付周期或核心骨干留存率对比'],
               ],
               fr: [
-                ['Niveaux 1 & 2 (Jour J)', 'Pertinence et maîtrise pratique', 'Grille de mise en situation et plan d’action'],
-                ['Niveau 3 · Jour 30', 'Application terrain', '1 cas réel débriefé avec le manager direct'],
-                ['Niveau 3 · Jour 60', 'Ancrage des habitudes', 'Atelier collectif de résolution de blocages'],
-                ['Niveau 4 · Jour 90', 'Impact KPI business', 'Comparatif chiffré avant/après à 90 jours'],
+                ['Niveaux 1 & 2 (Jour J)', 'Pertinence et maîtrise pratique', 'Grille de mise en situation'],
+                ['Niveau 3 · Jour 30', 'Application terrain', '1 cas réel débriefé avec le manager'],
+                ['Niveau 3 · Jour 60', 'Ancrage des habitudes', 'Atelier collectif de résolution'],
+                ['Niveau 4 · Jour 90', 'Impact KPI business', 'Comparatif chiffré avant/après'],
               ],
               es: [
-                ['Niveles 1 y 2 (Día 0)', 'Relevancia y dominio práctico', 'Rúbrica de simulación y compromiso de acción'],
-                ['Nivel 3 · Día 30', 'Aplicación en el puesto', '1 caso real revisado en 1 a 1 con el jefe'],
-                ['Nivel 3 · Día 60', 'Consolidación de hábitos', 'Clínica grupal de resolución de obstáculos'],
-                ['Nivel 4 · Día 90', 'Impacto en KPI de negocio', 'Comparativa de métricas antes y después'],
+                ['Niveles 1 y 2 (Día 0)', 'Relevancia y dominio práctico', 'Rúbrica de simulación'],
+                ['Nivel 3 · Día 30', 'Aplicación en el puesto', '1 caso real revisado en 1 a 1'],
+                ['Nivel 3 · Día 60', 'Consolidación de hábitos', 'Clínica grupal de obstáculos'],
+                ['Nivel 4 · Día 90', 'Impacto en KPI de negocio', 'Comparativa de métricas'],
               ],
             },
           },
@@ -629,22 +491,16 @@ export const SITE_TOOLKITS: Record<string, ToolkitArticle[]> = {
       sections: [
         {
           heading: {
-            en: '1. Calibrating Performance vs. Leadership Potential',
-            zh: '一、人才盘点校准会的核心规则：打破“唯业绩论”与“老好人打分”',
-            fr: '1. Calibrer la Performance et le Potentiel Managérial',
-            es: '1. Calibrar Desempeño Frente a Potencial de Liderazgo',
+            en: '1. 9-Box Calibration Action Matrix',
+            zh: '一、人才盘点校准会评估标尺与差异化培养动作',
+            fr: '1. Grille de Calibration 9 Cases',
+            es: '1. Matriz de Calibración de 9 Cajas',
           },
           paragraphs: {
-            en: [
-              'The most common trap in talent reviews is promoting high-performing individual contributors into senior leadership without assessing learning agility, cross-functional influence, and emotional resilience.',
-              'Use this 9-Box calibration action matrix during executive talent review sessions to align on objective evidence and concrete Individual Development Plans (IDPs):',
-            ],
-            zh: [
-              '企业人才盘点中最常见的误区，是把“业绩优秀的业务尖兵”直接等同于“高潜管理者”，忽略了学习敏锐度、跨部门影响力和抗压韧性，结果提拔后既损失了一名销冠又多了一名平庸总监。',
-              '在人才盘点校准会上，使用下表统一高管团队的评估标尺与盘点后的人才动作：',
-            ],
-            fr: ['Évitez de confondre performance individuelle et potentiel managérial grâce à cette grille :'],
-            es: ['Evita confundir desempeño individual con potencial directivo usando esta matriz:'],
+            en: ['Use this 9-Box calibration action matrix during executive talent review sessions:'],
+            zh: ['在人才盘点校准会上，使用下表统一高管团队的评估标尺与盘点后的人才动作：'],
+            fr: ['Utilisez cette grille lors de vos comités de revue des talents :'],
+            es: ['Usa esta matriz en tus comités de revisión de talento:'],
           },
           table: {
             headers: {
@@ -667,16 +523,16 @@ export const SITE_TOOLKITS: Record<string, ToolkitArticle[]> = {
                 ['待调整人员（低绩效 + 低潜能）', '经过明确辅导后仍连续两个周期未达标，且缺乏改进意愿', '启动 60 天绩效改进计划（PIP）或进行岗位优化调整'],
               ],
               fr: [
-                ['Star (Perf + Potentiel Élevés)', 'Dépasse les KPI et réussit sur des missions transverses', 'Projet stratégique, mentorat dirigeant et plan de succession'],
-                ['Pilier Expert (Perf Élevée)', 'Expertise fiable et stabilité opérationnelle', 'Filière expertise, fidélisation et tutorat'],
-                ['Haut Potentiel en Croissance', 'Forte agilité d’apprentissage dans un nouveau périmètre', 'Coaching ciblé à 6 mois et feedback comportemental'],
-                ['Sous-Performance Persistante', 'Objectifs non atteints sur 2 cycles malgré accompagnement', 'Plan d’amélioration (PIP) ou repositionnement'],
+                ['Star (Perf + Potentiel Élevés)', 'Dépasse les KPI et réussit sur des missions transverses', 'Projet stratégique et plan de succession'],
+                ['Pilier Expert (Perf Élevée)', 'Expertise fiable et stabilité opérationnelle', 'Filière expertise et fidélisation'],
+                ['Haut Potentiel en Croissance', 'Forte agilité d’apprentissage dans un nouveau périmètre', 'Coaching ciblé à 6 mois'],
+                ['Sous-Performance Persistante', 'Objectifs non atteints sur 2 cycles', 'Plan d’amélioration (PIP) ou repositionnement'],
               ],
               es: [
-                ['Estrella (Alto Desempeño + Potencial)', 'Supera KPI y lidera retos multifuncionales complejos', 'Proyecto estratégico, mentor ejecutivo y plan de sucesión'],
-                ['Pilar Experto (Alto Desempeño)', 'Dominio técnico sólido y estabilidad del equipo', 'Carrera de especialista, retención y mentoría'],
-                ['Potencial Emergente', 'Alta agilidad de aprendizaje en rol reciente', 'Coaching a 6 meses y retroalimentación DISC'],
-                ['Bajo Desempeño Persistente', 'No alcanza metas en 2 ciclos tras acompañamiento', 'Plan de mejora (PIP) o reubicación'],
+                ['Estrella (Alto Desempeño + Potencial)', 'Supera KPI y lidera retos multifuncionales', 'Proyecto estratégico y sucesión'],
+                ['Pilar Experto (Alto Desempeño)', 'Dominio técnico sólido y estabilidad', 'Carrera de especialista y retención'],
+                ['Potencial Emergente', 'Alta agilidad de aprendizaje en rol reciente', 'Coaching a 6 meses y feedback DISC'],
+                ['Bajo Desempeño Persistente', 'No alcanza metas en 2 ciclos', 'Plan de mejora (PIP) o reubicación'],
               ],
             },
           },
@@ -713,14 +569,10 @@ export const SITE_TOOLKITS: Record<string, ToolkitArticle[]> = {
             es: '1. Cinco Dimensiones de Salud del Equipo Directivo',
           },
           paragraphs: {
-            en: [
-              'When strategy execution slows down, the root cause is rarely a lack of intelligence—it is a lack of executive alignment. High-performing leadership teams treat their peer executives as their "First Team" rather than merely defending their own functional silos.',
-            ],
-            zh: [
-              '当企业战略执行走样、跨部门协作阻力重重时，根因往往不在战略本身，而在于高管团队缺乏真正的“第一团队（First Team）”意识——每位高管都只站在自己部门利益角度防守，而非共同对公司整体结果负责。',
-            ],
-            fr: ['Lorsque l’exécution stratégique ralentit, la cause réside souvent dans le manque d’alignement du CODIR :'],
-            es: ['Cuando la estrategia se frena, la raíz suele estar en la falta de alineación del equipo directivo:'],
+            en: ['High-performing leadership teams treat their peer executives as their "First Team":'],
+            zh: ['高绩效高管团队必须建立“第一团队（First Team）”意识，对公司整体商业结果负责：'],
+            fr: ['Les équipes dirigeantes performantes privilégient l’intérêt collectif :'],
+            es: ['Los equipos directivos efectivos priorizan el resultado global:'],
           },
           table: {
             headers: {
@@ -745,18 +597,18 @@ export const SITE_TOOLKITS: Record<string, ToolkitArticle[]> = {
                 ['五、关注整体结果', '公司整体商业成功高于单一部门的短期指标或地盘利益', '部门本位主义严重，局部指标达标但整体客户流失'],
               ],
               fr: [
-                ['1. Confiance Authentique', 'Partage ouvert des défis sans jeu politique', 'Posture défensive et rétention d’information'],
-                ['2. Débat Constructif', 'Discussions franches en séance sur les priorités', 'Consensus de façade suivi de résistance passive'],
-                ['3. Clarté et Adhésion', 'Alignement total sur les 3 priorités clés', 'Interprétations divergentes selon les directions'],
-                ['4. Responsabilité Mutuelle', 'Interpellation directe entre pairs', 'Attente systématique d’un arbitrage du PDG'],
-                ['5. Résultats Collectifs', 'La performance globale prime sur les silos', 'Optimisation locale au détriment du client'],
+                ['1. Confiance Authentique', 'Partage ouvert des défis sans jeu politique', 'Posture défensive'],
+                ['2. Débat Constructif', 'Discussions franches en séance', 'Consensus de façade'],
+                ['3. Clarté et Adhésion', 'Alignement total sur les 3 priorités', 'Interprétations divergentes'],
+                ['4. Responsabilité Mutuelle', 'Interpellation directe entre pairs', 'Attente systématique du PDG'],
+                ['5. Résultats Collectifs', 'La performance globale prime', 'Optimisation locale'],
               ],
               es: [
-                ['1. Confianza Auténtica', 'Reconocimiento abierto de retos sin política interna', 'Actitud defensiva y ocultamiento de riesgos'],
-                ['2. Debate Constructivo', 'Discusión abierta y sin filtros en la sala', 'Silencio cortés en junta y resistencia en pasillos'],
-                ['3. Claridad y Compromiso', 'Todos salen comunicando exactamente la misma prioridad', 'Decisiones ambiguas interpretadas distinto por área'],
-                ['4. Responsabilidad Pares', 'Los directivos se exigen compromisos directamente', 'Esperar siempre que el CEO intervenga'],
-                ['5. Resultados Colectivos', 'El éxito global supera el ego departamental', 'Optimización local a costa del valor al cliente'],
+                ['1. Confianza Auténtica', 'Reconocimiento abierto de retos', 'Actitud defensiva'],
+                ['2. Debate Constructivo', 'Discusión abierta en la sala', 'Silencio cortés y resistencia'],
+                ['3. Claridad y Compromiso', 'Todos comunican la misma prioridad', 'Decisiones ambiguas'],
+                ['4. Responsabilidad Pares', 'Exigencia directa entre pares', 'Esperar siempre al CEO'],
+                ['5. Resultados Colectivos', 'El éxito global supera el ego', 'Optimización local'],
               ],
             },
           },
@@ -793,14 +645,10 @@ export const SITE_TOOLKITS: Record<string, ToolkitArticle[]> = {
             es: '1. Carta de Proyecto y Rúbrica de Defensa Ejecutiva',
           },
           paragraphs: {
-            en: [
-              'Every high-impact Action Learning program pairs cross-functional leader cohorts with a real, unsolved business challenge sponsored by an executive VP—such as entering a new regional market, cutting delivery cycle time by 25%, or improving enterprise renewal rates.',
-            ],
-            zh: [
-              '真正有商业价值的行动学习，必须把跨部门中高层学员编入真实业务攻坚小组，由业务 VP 担任课题赞助人（Sponsor），围绕“新市场破局、交付周期缩短 25%、大客户续约率提升”等真实课题展开 90 天实战闭环：',
-            ],
-            fr: ['Chaque équipe transverse travaille pendant 90 jours sur un enjeu réel sponsorisé par un dirigeant :'],
-            es: ['Cada equipo multifuncional resuelve durante 90 días un reto real patrocinado por un vicepresidente:'],
+            en: ['Pair cross-functional leader cohorts with real P&L business challenges sponsored by an executive VP:'],
+            zh: ['由业务 VP 担任课题赞助人（Sponsor），围绕真实业务课题展开 90 天实战闭环：'],
+            fr: ['Chaque équipe transverse travaille pendant 90 jours sur un enjeu réel :'],
+            es: ['Cada equipo multifuncional resuelve durante 90 días un reto real:'],
           },
           table: {
             headers: {
@@ -821,14 +669,14 @@ export const SITE_TOOLKITS: Record<string, ToolkitArticle[]> = {
                 ['第 9–12 周 · 高管答辩验收', '15 分钟高管汇报、财务产出测算与标准化复制方案（SOP）', '按财务产出（40%）、可复制性（30%）与团队领导力提升（30%）打分'],
               ],
               fr: [
-                ['Semaines 1–2 · Cadrage', 'Charte projet, KPI de départ et sponsor', 'Validation signée par le sponsor exécutif'],
-                ['Semaines 3–8 · Sprints', 'Données terrain, pilotes et rétrospectives d’équipe', '3 expérimentations terrain mesurées'],
-                ['Semaines 9–12 · Soutenance', 'Présentation comité, ROI et plan de déploiement', 'Noté sur ROI (40 %), Scalabilité (30 %) et Leadership (30 %)'],
+                ['Semaines 1–2 · Cadrage', 'Charte projet, KPI de départ et sponsor', 'Validation signée par le sponsor'],
+                ['Semaines 3–8 · Sprints', 'Données terrain et pilotes', '3 expérimentations mesurées'],
+                ['Semaines 9–12 · Soutenance', 'Présentation comité et ROI', 'Noté sur ROI (40 %) et Scalabilité (30 %)'],
               ],
               es: [
-                ['Semanas 1–2 · Carta', 'Definición de problema, KPI base y mapa de actores', 'Aprobación firmada por el Sponsor Ejecutivo'],
-                ['Semanas 3–8 · Sprints', 'Datos de campo, pilotos y retrospectiva de equipo', '3 experimentos reales con tracción medible'],
-                ['Semanas 9–12 · Defensa', 'Pitch ejecutivo de 15 min, impacto financiero y SOP', 'Evaluado en ROI (40 %), Escalabilidad (30 %) y Liderazgo (30 %)'],
+                ['Semanas 1–2 · Carta', 'Definición de problema y KPI base', 'Aprobación firmada por Sponsor'],
+                ['Semanas 3–8 · Sprints', 'Datos de campo y pilotos', '3 experimentos con tracción'],
+                ['Semanas 9–12 · Defensa', 'Pitch ejecutivo e impacto financiero', 'Evaluado en ROI (40 %) y Escalabilidad (30 %)'],
               ],
             },
           },
@@ -836,4 +684,12 @@ export const SITE_TOOLKITS: Record<string, ToolkitArticle[]> = {
       ],
     },
   ],
+};
+
+const faqMap = generatedFaqData as Record<string, ToolkitArticle[]>;
+
+export const SITE_TOOLKITS: Record<string, ToolkitArticle[]> = {
+  salesmap: [...(CORE_TOOLKITS.salesmap || []), ...(faqMap.salesmap || [])],
+  tm: [...(CORE_TOOLKITS.tm || []), ...(faqMap.tm || [])],
+  chinahrd: [...(CORE_TOOLKITS.chinahrd || []), ...(faqMap.chinahrd || [])],
 };

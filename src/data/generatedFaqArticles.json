@@ -1,0 +1,167 @@
+{
+  "salesmap": [
+    {
+      "slug": "how-to-handle-c-style-procurement-price-pushback",
+      "publishedAt": "2026-12-10",
+      "category": {
+        "en": "FAQ · PRICE NEGOTIATION",
+        "zh": "实战问答 · 报价谈判",
+        "fr": "FAQ · NÉGOCIATION PRIX",
+        "es": "FAQ · NEGOCIACIÓN DE PRECIO"
+      },
+      "readTime": { "en": "6 min FAQ guide", "zh": "6 分钟实战问答", "fr": "Guide FAQ 6 min", "es": "Guía FAQ 6 min" },
+      "title": {
+        "en": "How Should B2B Sales Reps Handle Price Pushback from C-Style Analytical Procurement Directors?",
+        "zh": "B2B 销售如何应对 C 型严谨型采购总监的压价？",
+        "fr": "Comment répondre à la pression tarifaire d'un directeur des achats analytique de style C ?",
+        "es": "¿Cómo deben responder los vendedores B2B ante el regateo de un director de compras analítico estilo C?"
+      },
+      "summary": {
+        "en": "Never offer emotional discounts or vague promises to C-style buyers. Isolate the exact scope gap, present a Total Cost of Ownership (TCO) breakdown table, and trade price adjustments only for concrete scope reductions or faster payment terms.",
+        "zh": "面对 C 型严谨型采购总监压价，切忌感性降价或拍胸脯口头承诺。应立刻拆解总拥有成本（TCO）明细表，用量化数据对比低价竞品的隐性实施风险，并坚持“减配置才减价”的对等交换原则。",
+        "fr": "Ne cédez jamais par émotion face à un acheteur C. Présentez une analyse détaillée du coût total (TCO) et liez toute remise à une réduction précise du périmètre.",
+        "es": "Nunca des descuentos emocionales a un comprador estilo C. Presenta un desglose del Costo Total de Propiedad (TCO) y condiciona cualquier rebaja a cambios de alcance."
+      },
+      "sections": [
+        {
+          "heading": {
+            "en": "1. Direct Answer: Why C-Style Buyers Squeeze Price",
+            "zh": "一、核心结论：为什么 C 型采购总监总说“你们比竞品贵 20%”？",
+            "fr": "1. Réponse Directe : Pourquoi l'Acheteur C Négocie le Prix",
+            "es": "1. Respuesta Directa: Por Qué el Comprador C Presiona el Precio"
+          },
+          "paragraphs": {
+            "en": [
+              "C-style (Conscientiousness) buyers are evaluated on risk elimination, compliance, and verifiable data—not personal rapport. When they say 'Your competitor is 20% cheaper,' they are testing whether your pricing is arbitrary or backed by rigorous engineering and service standards.",
+              "Step 1: Acknowledge the gap calmly and ask for an apples-to-apples scope comparison. Step 2: Walk through a 3-year Total Cost of Ownership (TCO) table showing hidden migration, downtime, and SLA penalty costs in low-bid proposals. Step 3: If budget is truly capped, offer a modular Tier-B package with clearly reduced deliverables rather than cutting your unit price."
+            ],
+            "zh": [
+              "C 型（质量严谨型）采购总监的核心考核指标是“零合规风险、数据可追溯与长期稳定性”。当他们说“竞争对手比你们便宜 20%”时，往往是在测试你的报价究竟是拍脑袋虚报，还是有严谨的交付标准支撑。",
+              "实战三步应对法：第一步，冷静认同并要求做“同口径配置清单对齐”；第二步，出示《3 年总拥有成本（TCO）对比表》，量化低价方案在二次开发、停机故障与售后响应上的隐性成本；第三步，若对方预算确实封顶，提供删减非核心模块的“标准版选项”，绝不无条件直接打折。"
+            ],
+            "fr": [
+              "Les acheteurs de style C cherchent avant tout à éliminer les risques. Comparez le coût total sur 3 ans (TCO) et ajustez le périmètre plutôt que la marge."
+            ],
+            "es": [
+              "Los compradores estilo C buscan eliminar riesgos técnicos. Compara el costo total a 3 años (TCO) y ajusta el alcance en lugar de regalar margen."
+            ]
+          },
+          "checklist": {
+            "en": [
+              "Never drop price without removing a corresponding deliverable or shortening payment terms.",
+              "Provide written SLA metrics and TCO spreadsheet proof within 24 hours of the negotiation call."
+            ],
+            "zh": [
+              "绝不在未削减交付范围或未缩短账期的前提下无条件降价。",
+              "谈判后 24 小时内发出书面《同口径配置与 TCO 成本对比表》供其内部存档。"
+            ],
+            "fr": ["Ne jamais baisser le prix sans ajuster le périmètre ou les délais de paiement."],
+            "es": ["Nunca reducir el precio sin ajustar el alcance o las condiciones de pago."]
+          }
+        }
+      ]
+    }
+  ],
+  "tm": [
+    {
+      "slug": "how-to-measure-90-day-training-business-impact",
+      "publishedAt": "2026-12-10",
+      "category": {
+        "en": "FAQ · TRAINING ROI",
+        "zh": "实战问答 · 培训转化",
+        "fr": "FAQ · ROI FORMATION",
+        "es": "FAQ · ROI CAPACITACIÓN"
+      },
+      "readTime": { "en": "6 min FAQ guide", "zh": "6 分钟实战问答", "fr": "Guide FAQ 6 min", "es": "Guía FAQ 6 min" },
+      "title": {
+        "en": "How Do L&D Managers Measure the 90-Day Business Impact of Corporate Training?",
+        "zh": "如何评估企业培训的 90 天业务转化效果？",
+        "fr": "Comment mesurer l'impact business à 90 jours d'une formation en entreprise ?",
+        "es": "¿Cómo medir el impacto de negocio a 90 días de una capacitación corporativa?"
+      },
+      "summary": {
+        "en": "Move beyond post-class satisfaction scores by locking in 1–2 baseline business KPIs before training, requiring a Day-30 real workplace application case reviewed by line managers, and comparing pre/post performance metrics at Day 90.",
+        "zh": "告别课后“满意度打分”自嗨，评估 90 天业务转化需抓牢三个硬抓手：训前锁定 1–2 个业务基线 KPI、训后第 30 天要求学员提交直线经理签字的真实实战案例、第 90 天直接对比部门成单周期或人效指标变化。",
+        "fr": "Fixez 1 à 2 KPI métier avant la session, validez un cas réel à 30 jours avec le manager, et mesurez l'écart de performance à 90 jours.",
+        "es": "Define 1 o 2 KPI de negocio antes del curso, revisa un caso real al día 30 con el jefe directo y compara métricas al día 90."
+      },
+      "sections": [
+        {
+          "heading": {
+            "en": "1. Three Concrete Checkpoints from Classroom to P&L",
+            "zh": "一、从课堂满意度到业务产出的三个落地动作",
+            "fr": "1. Trois Étapes Concrètes du Cours aux Résultats",
+            "es": "1. Tres Puntos de Control del Aula a los Resultados"
+          },
+          "paragraphs": {
+            "en": [
+              "High smile-sheet scores (4.9/5.0) do not convince CFOs or Business Unit heads. To prove training ROI, L&D managers must link learning objectives directly to operational bottlenecks diagnosed prior to kickoff.",
+              "Execute the 0-30-90 Loop: At Day 0, collect each learner's 30-day behavioral commitment. At Day 30, line managers score one real client call or coaching session using a standardized rubric. At Day 90, compare the trained cohort's business KPIs against an untrained control group."
+            ],
+            "zh": [
+              "高达 4.9 分的课后满意度调查无法说服老板和业务总监继续批预算。L&D 管理者必须在开课前就把学习目标与业务部门的真实痛点指标绑定。",
+              "标准 0-30-90 追踪闭环：结业当天（第 0 天）收齐学员《30 天行动承诺卡》；第 30 天由直线经理用统一评分表验收 1 份真实工作应用案例（如一次大客户拜访复盘或绩效面谈记录）；第 90 天直接拉取参训组与未参训组的业务转化率或交付时效对比数据向高管汇报。"
+            ],
+            "fr": [
+              "Reliez chaque programme à un indicateur opérationnel précis et impliquez les managers directs à 30 et 90 jours."
+            ],
+            "es": [
+              "Vincula cada programa con un indicador operativo claro e involucra a los gerentes directos a los 30 y 90 días."
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "chinahrd": [
+    {
+      "slug": "how-to-prevent-silo-friction-in-executive-teams",
+      "publishedAt": "2026-12-10",
+      "category": {
+        "en": "FAQ · EXECUTIVE ALIGNMENT",
+        "zh": "实战问答 · 高管对齐",
+        "fr": "FAQ · ALIGNEMENT DIRIGEANTS",
+        "es": "FAQ · ALINEACIÓN EJECUTIVA"
+      },
+      "readTime": { "en": "6 min FAQ guide", "zh": "6 分钟实战问答", "fr": "Guide FAQ 6 min", "es": "Guía FAQ 6 min" },
+      "title": {
+        "en": "How Can HRDs Eliminate Cross-Department Silos When Senior Leaders Agree in Meetings but Stall in Execution?",
+        "zh": "高管团队“会上全票通过、会后各自为政”，HRD 该如何破解部门墙？",
+        "fr": "Comment éliminer les silos quand les dirigeants valident en réunion mais bloquent l'exécution ?",
+        "es": "¿Cómo eliminar los silos cuando los directivos aprueban en junta pero frenan la ejecución?"
+      },
+      "summary": {
+        "en": "Artificial harmony in leadership meetings stems from low vulnerability-based trust and unaligned KPIs. HRDs should run a diagnostic team profile (DISC), institute a 'First Team' charter prioritizing company P&L over functional silos, and replace vague consensus with explicit peer-to-peer commitments.",
+        "zh": "高管“会上和气通过、会后各自为政”的根源在于缺乏坦诚冲突与同级担责机制。HRD 应引入团队行为风格（DISC）盘点打破沟通盲区，建立“公司整体利益高于部门指标”的第一团队公约，并在每次高管会结束前明确跨部门责任人与对齐节拍。",
+        "fr": "Brisez l'harmonie artificielle grâce au profilage DISC d'équipe, une charte de responsabilité mutuelle et des engagements clairs en fin de comité.",
+        "es": "Rompe la armonía artificial mediante perfilamiento DISC grupal, acuerdos de responsabilidad entre pares y compromisos claros al cierre de cada junta."
+      },
+      "sections": [
+        {
+          "heading": {
+            "en": "1. Diagnosing & Fixing 'Artificial Harmony' at the Top",
+            "zh": "一、破解高管“表面和谐”的三步组织干预法",
+            "fr": "1. Diagnostiquer et Corriger l'Harmonie Artificielle",
+            "es": "1. Diagnosticar y Corregir la Armonía Artificial"
+          },
+          "paragraphs": {
+            "en": [
+              "When department heads avoid challenging each other during executive reviews to preserve politeness, unresolved trade-offs turn into passive resistance across middle management.",
+              "HRDs can facilitate a half-day executive alignment session: first map each leader's DISC behavioral style so fast-paced D/I executives and cautious C/S leaders understand each other's decision triggers; second, establish explicit peer accountability rules so department heads resolve bottlenecks directly without escalating everything to the CEO."
+            ],
+            "zh": [
+              "当高管成员在战略评审会上为了维持表面礼貌而回避尖锐分歧时，未解决的资源冲突就会演变为中层团队之间的推诿与内耗。",
+              "HRD 可主导半天高管对齐工作坊：第一步，绘制高管团队 DISC 行为风格分布图，让快节奏的 D/I 型业务高管与求稳严谨的 C/S 型职能高管理解彼此的决策触发点；第二步，确立“同级直接对齐、不事事上交 CEO”的彼此担责规则；第三步，每次战略会结束前用 10 分钟统一对外口径，确保各部门接收一致的行动指令。"
+            ],
+            "fr": [
+              "Cartographiez les styles DISC du comité de direction et instaurez des règles claires de responsabilisation entre pairs."
+            ],
+            "es": [
+              "Mapea los estilos DISC del comité directivo e instala reglas claras de rendición de cuentas entre pares."
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
