@@ -1,6 +1,7 @@
 ---
 import { currentSite } from "../config/sites";
-const apiEndpoint = "/api/sales-lead";
+import "../styles/global.css";
+const apiEndpoint = "/api/sales-admin";
 ---
 <!doctype html>
 <html lang="zh-CN">
@@ -8,120 +9,274 @@ const apiEndpoint = "/api/sales-lead";
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="robots" content="noindex, nofollow" />
-    <title>{currentSite.name} · 潜客与测评管理后台 (/admin)</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-  </head>
-  <body class="bg-slate-950 text-slate-100 min-h-screen font-sans antialiased">
-    <div class="max-w-6xl mx-auto px-4 py-8">
-      <header class="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-slate-800">
-        <div>
-          <div class="flex items-center gap-2 mb-1">
-            <span class="px-2.5 py-0.5 rounded text-xs font-bold bg-blue-500/20 text-blue-300">
-              毕铂谛为 Arizon · 潜客数据中心
-            </span>
-            <span class="text-xs text-slate-500 font-mono">{currentSite.domain}</span>
-          </div>
-          <h1 class="text-xl md:text-2xl font-bold text-white">
-            {currentSite.name} — 统一管理后台
-          </h1>
-        </div>
-        <div class="flex items-center gap-3">
-          <a href="/" class="px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-slate-300 transition">
-            ← 返回网站首页
-          </a>
-          <button id="logoutBtn" type="button" class="hidden px-3.5 py-2 rounded-lg bg-rose-900/60 hover:bg-rose-800 text-xs text-rose-200 transition cursor-pointer">
-            退出登录
-          </button>
-        </div>
-      </header>
+    <title>{currentSite.name} · 潜客与测评管理后台</title>
+    <style>
+      :root {
+        --bg-page: #f8fafc;
+        --bg-card: #ffffff;
+        --text-main: #0f172a;
+        --text-muted: #64748b;
+        --border: #e2e8f0;
+        --primary: #1e40af;
+        --primary-hover: #1d4ed8;
+        --emerald: #059669;
+        --emerald-hover: #047857;
+      }
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+        background: var(--bg-page);
+        color: var(--text-main);
+        line-height: 1.5;
+        -webkit-font-smoothing: antialiased;
+      }
+      .hidden { display: none !important; }
+      .topbar {
+        background: #0f172a;
+        color: #fff;
+        padding: 16px 24px;
+        border-bottom: 1px solid #1e293b;
+      }
+      .topbar-inner {
+        max-width: 1160px;
+        margin: 0 auto;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .badge {
+        display: inline-block;
+        background: rgba(59, 130, 246, 0.2);
+        color: #93c5fd;
+        font-size: 11px;
+        font-weight: 700;
+        padding: 3px 10px;
+        border-radius: 999px;
+      }
+      .domain-tag {
+        color: #94a3b8;
+        font-size: 12px;
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        margin-left: 8px;
+      }
+      .site-title { font-size: 20px; font-weight: 700; margin-top: 4px; color: #ffffff; }
+      .btn-group { display: flex; gap: 10px; align-items: center; }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        padding: 8px 14px;
+        border-radius: 8px;
+        font-size: 13px;
+        font-weight: 600;
+        border: 1px solid transparent;
+        cursor: pointer;
+        text-decoration: none;
+        transition: all 0.15s ease;
+      }
+      .btn-ghost { background: rgba(255,255,255,0.08); color: #e2e8f0; border-color: rgba(255,255,255,0.12); }
+      .btn-ghost:hover { background: rgba(255,255,255,0.15); }
+      .btn-danger { background: rgba(225, 29, 72, 0.2); color: #fda4af; border-color: rgba(225, 29, 72, 0.35); }
+      .btn-danger:hover { background: rgba(225, 29, 72, 0.35); }
+      .btn-primary { background: var(--primary); color: #fff; width: 100%; padding: 11px 16px; font-size: 14px; }
+      .btn-primary:hover { background: var(--primary-hover); }
+      .btn-secondary { background: #fff; color: var(--text-main); border-color: var(--border); }
+      .btn-secondary:hover { background: #f1f5f9; }
+      .btn-emerald { background: var(--emerald); color: #fff; }
+      .btn-emerald:hover { background: var(--emerald-hover); }
 
-      <section id="loginPanel" class="max-w-md mx-auto mt-16 bg-slate-900 border border-slate-800 rounded-2xl p-7 shadow-xl">
-        <h2 class="text-lg font-bold text-white mb-1">管理员身份验证</h2>
-        <p class="text-xs text-slate-400 mb-5">请输入当前站点在 Cloudflare Pages 中配置的 <code class="text-slate-300">ADMIN_PASSWORD</code></p>
-        <form id="adminLoginForm" class="space-y-4">
+      .container { max-width: 1160px; margin: 0 auto; padding: 32px 24px; }
+      .login-card {
+        max-width: 420px;
+        margin: 48px auto;
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 32px;
+        box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.06);
+      }
+      .login-card h2 { font-size: 18px; font-weight: 700; margin-bottom: 6px; }
+      .login-card p { font-size: 13px; color: var(--text-muted); margin-bottom: 22px; }
+      .form-label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; color: #334155; }
+      .input {
+        width: 100%;
+        padding: 10px 14px;
+        border: 1px solid #cbd5e1;
+        border-radius: 10px;
+        font-size: 14px;
+        color: var(--text-main);
+        background: #fff;
+        outline: none;
+      }
+      .input:focus { border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12); }
+      .error-box {
+        margin-top: 12px;
+        padding: 10px 12px;
+        border-radius: 8px;
+        background: #fef2f2;
+        border: 1px solid #fecaca;
+        color: #b91c1c;
+        font-size: 12.5px;
+      }
+      .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 16px;
+        margin-bottom: 20px;
+      }
+      .stat-card {
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 20px;
+        box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
+      }
+      .stat-label { font-size: 12.5px; color: var(--text-muted); font-weight: 500; }
+      .stat-val { font-size: 28px; font-weight: 800; margin-top: 4px; color: var(--text-main); }
+      .stat-val.blue { color: #1d4ed8; }
+      .stat-val.green { color: #059669; }
+      .toolbar {
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 14px 16px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 20px;
+      }
+      .filter-group { display: flex; flex-wrap: wrap; gap: 10px; flex: 1; min-width: 260px; }
+      .filter-group .input { max-width: 300px; }
+      .select {
+        padding: 10px 14px;
+        border: 1px solid #cbd5e1;
+        border-radius: 10px;
+        font-size: 13px;
+        background: #fff;
+        color: var(--text-main);
+        outline: none;
+      }
+      .table-card {
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        overflow: hidden;
+        box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+      }
+      .table-wrap { overflow-x: auto; }
+      table { width: 100%; border-collapse: collapse; font-size: 13px; text-align: left; }
+      th {
+        background: #f1f5f9;
+        color: #475569;
+        font-weight: 600;
+        padding: 12px 16px;
+        border-bottom: 1px solid var(--border);
+        white-space: nowrap;
+      }
+      td { padding: 13px 16px; border-bottom: 1px solid #f1f5f9; color: #1e293b; }
+      tr:hover td { background: #f8fafc; }
+      .pill { display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: 11px; font-weight: 700; margin-right: 6px; }
+      .pill-blue { background: #dbeafe; color: #1e40af; }
+      .pill-green { background: #d1fae5; color: #065f46; }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div>
           <div>
-            <label class="block text-xs font-semibold text-slate-300 mb-1.5">管理密码</label>
+            <span class="badge">毕铂谛为 Arizon · 潜客数据中心</span>
+            <span class="domain-tag">{currentSite.domain}</span>
+          </div>
+          <h1 class="site-title">{currentSite.name} — 统一管理后台</h1>
+        </div>
+        <div class="btn-group">
+          <a href="/" class="btn btn-ghost">← 返回网站首页</a>
+          <button id="logoutBtn" type="button" class="btn btn-danger hidden">退出登录</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <section id="loginPanel" class="login-card">
+        <h2>管理员身份验证</h2>
+        <p>请输入当前站点在 Cloudflare Pages 中配置的 <strong>ADMIN_PASSWORD</strong></p>
+        <form id="adminLoginForm">
+          <div style="margin-bottom: 16px;">
+            <label class="form-label" for="adminPwdInput">管理密码</label>
             <input
               id="adminPwdInput"
               type="password"
               required
               autocomplete="current-password"
               placeholder="输入后台管理密码..."
-              class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white focus:outline-none focus:border-blue-500"
+              class="input"
             />
           </div>
-          <p id="loginErrorMsg" class="hidden text-xs text-rose-400 bg-rose-950/50 border border-rose-800/60 rounded-lg px-3 py-2 leading-relaxed"></p>
-          <button
-            id="loginSubmitBtn"
-            type="submit"
-            class="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-sm transition cursor-pointer"
-          >
-            进入管理后台
-          </button>
+          <div id="loginErrorMsg" class="error-box hidden"></div>
+          <div style="margin-top: 18px;">
+            <button id="loginSubmitBtn" type="submit" class="btn btn-primary">进入管理后台</button>
+          </div>
         </form>
       </section>
 
-      <section id="dashboardPanel" class="hidden mt-8 space-y-6">
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
-          <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4">
-            <div class="text-xs text-slate-400">累计收集潜客</div>
-            <div id="statTotal" class="text-2xl font-extrabold text-white mt-1">0</div>
+      <section id="dashboardPanel" class="hidden">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-label">累计收集潜客</div>
+            <div id="statTotal" class="stat-val">0</div>
           </div>
-          <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4">
-            <div class="text-xs text-slate-400">3分钟情景测评</div>
-            <div id="statAssessment" class="text-2xl font-extrabold text-blue-400 mt-1">0</div>
+          <div class="stat-card">
+            <div class="stat-label">3 分钟情景测评</div>
+            <div id="statAssessment" class="stat-val blue">0</div>
           </div>
-          <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4">
-            <div class="text-xs text-slate-400">实战工具包解锁</div>
-            <div id="statToolkit" class="text-2xl font-extrabold text-emerald-400 mt-1">0</div>
-          </div>
-          <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 flex flex-col justify-center gap-2">
-            <button id="refreshBtn" type="button" class="w-full py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold text-white transition cursor-pointer">
-              🔄 刷新最新数据
-            </button>
-            <button id="exportCsvBtn" type="button" class="w-full py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-xs font-bold text-white transition cursor-pointer">
-              📥 导出 Excel / CSV
-            </button>
+          <div class="stat-card">
+            <div class="stat-label">实战工具包解锁</div>
+            <div id="statToolkit" class="stat-val green">0</div>
           </div>
         </div>
 
-        <div class="flex flex-wrap items-center gap-3 bg-slate-900 border border-slate-800 rounded-2xl p-4">
-          <input
-            id="searchInput"
-            type="text"
-            placeholder="搜索姓名、企业邮箱、行业或职位..."
-            class="flex-1 min-w-[220px] px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white focus:outline-none focus:border-blue-500"
-          />
-          <select id="sourceFilter" class="px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs text-slate-200 focus:outline-none">
-            <option value="all">全部来源渠道</option>
-            <option value="assessment">仅看 3 分钟情景测评</option>
-            <option value="toolkit_unlock">仅看实战工具包解锁</option>
-          </select>
+        <div class="toolbar">
+          <div class="filter-group">
+            <input id="searchInput" type="text" placeholder="搜索姓名、企业邮箱、行业或职位..." class="input" />
+            <select id="sourceFilter" class="select">
+              <option value="all">全部来源渠道</option>
+              <option value="assessment">仅看 3 分钟情景测评</option>
+              <option value="toolkit_unlock">仅看实战工具包解锁</option>
+            </select>
+          </div>
+          <div class="btn-group">
+            <button id="refreshBtn" type="button" class="btn btn-secondary">🔄 刷新数据</button>
+            <button id="exportCsvBtn" type="button" class="btn btn-emerald">📥 导出 Excel / CSV</button>
+          </div>
         </div>
 
-        <div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden">
-          <div class="overflow-x-auto">
-            <table class="w-full text-left border-collapse text-xs">
+        <div class="table-card">
+          <div class="table-wrap">
+            <table>
               <thead>
-                <tr class="bg-slate-950 text-slate-400 border-b border-slate-800">
-                  <th class="p-3.5 font-semibold">提交时间</th>
-                  <th class="p-3.5 font-semibold">姓名</th>
-                  <th class="p-3.5 font-semibold">工作邮箱</th>
-                  <th class="p-3.5 font-semibold">所属行业</th>
-                  <th class="p-3.5 font-semibold">当前职位</th>
-                  <th class="p-3.5 font-semibold">来源渠道 / 测评结论</th>
+                <tr>
+                  <th>提交时间</th>
+                  <th>姓名</th>
+                  <th>工作邮箱</th>
+                  <th>所属行业</th>
+                  <th>当前职位</th>
+                  <th>来源渠道 / 测评结论</th>
                 </tr>
               </thead>
-              <tbody id="leadsTableBody" class="divide-y divide-slate-800/80 text-slate-200">
-                <tr>
-                  <td colspan="6" class="p-6 text-center text-slate-500">加载中...</td>
-                </tr>
+              <tbody id="leadsTableBody">
+                <tr><td colspan="6" style="text-align:center; padding: 32px; color: #64748b;">暂无数据</td></tr>
               </tbody>
             </table>
           </div>
         </div>
       </section>
-    </div>
+    </main>
 
     <script is:inline define:vars={{ siteId: currentSite.id, apiEndpoint }}>
       const TOKEN_KEY = "arizon_admin_token_" + siteId;
@@ -132,7 +287,7 @@ const apiEndpoint = "/api/sales-lead";
       let allLeads = [];
       let filteredLeads = [];
 
-      function showLogin(errorText = "") {
+      function showLogin(errorText) {
         dashboardPanel.classList.add("hidden");
         logoutBtn.classList.add("hidden");
         loginPanel.classList.remove("hidden");
@@ -145,7 +300,7 @@ const apiEndpoint = "/api/sales-lead";
       }
 
       function escapeCsvCell(val) {
-        const str = String(val == null ? "" : val).replace(/"/g, '""');
+        const str = String(val == null ? "" : val).split('"').join('""');
         return '"' + str + '"';
       }
 
@@ -165,7 +320,7 @@ const apiEndpoint = "/api/sales-lead";
 
         const tbody = document.getElementById("leadsTableBody");
         if (filteredLeads.length === 0) {
-          tbody.innerHTML = '<tr><td colspan="6" class="p-8 text-center text-slate-500">当前筛选条件下暂无潜客记录</td></tr>';
+          tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; padding: 36px; color: #64748b;">当前筛选条件下暂无潜客记录</td></tr>';
           return;
         }
 
@@ -173,15 +328,15 @@ const apiEndpoint = "/api/sales-lead";
           const time = item.createdAt || item.timestamp || "-";
           const isAssessment = Boolean(item.discStyle || item.source === "assessment");
           const badge = isAssessment
-            ? '<span class="px-2 py-0.5 rounded bg-blue-500/20 text-blue-300 font-semibold mr-1.5">测评</span>' + (item.discStyle || "")
-            : '<span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-semibold mr-1.5">工具包</span>' + (item.articleTitle || item.articleSlug || "解锁");
-          return '<tr class="hover:bg-slate-800/40 transition">' +
-            '<td class="p-3.5 text-slate-400 whitespace-nowrap">' + time + '</td>' +
-            '<td class="p-3.5 font-bold text-white whitespace-nowrap">' + (item.name || "-") + '</td>' +
-            '<td class="p-3.5 text-blue-300">' + (item.email || "-") + '</td>' +
-            '<td class="p-3.5">' + (item.industry || "-") + '</td>' +
-            '<td class="p-3.5">' + (item.role || "-") + '</td>' +
-            '<td class="p-3.5 text-slate-300">' + badge + '</td>' +
+            ? '<span class="pill pill-blue">测评</span>' + (item.discStyle || "")
+            : '<span class="pill pill-green">工具包</span>' + (item.articleTitle || item.articleSlug || "解锁");
+          return '<tr>' +
+            '<td style="color:#64748b; white-space:nowrap;">' + time + '</td>' +
+            '<td style="font-weight:700; white-space:nowrap;">' + (item.name || "-") + '</td>' +
+            '<td style="color:#1d4ed8;">' + (item.email || "-") + '</td>' +
+            '<td>' + (item.industry || "-") + '</td>' +
+            '<td>' + (item.role || "-") + '</td>' +
+            '<td>' + badge + '</td>' +
           '</tr>';
         }).join("");
       }
@@ -221,13 +376,18 @@ const apiEndpoint = "/api/sales-lead";
             showLogin("接口响应异常（HTTP " + res.status + "）" + (errTxt ? "：" + errTxt.slice(0, 80) : "") + "。请检查 Cloudflare KV 绑定。");
             return false;
           }
+          const contentType = res.headers.get("content-type") || "";
+          if (!contentType.includes("application/json")) {
+            showLogin("接口（" + apiEndpoint + "）未返回 JSON 数据，请确认 functions/api/sales-admin.ts 已部署生效。");
+            return false;
+          }
           const data = await res.json();
           const leads = Array.isArray(data) ? data : (data.leads || data.data || []);
           localStorage.setItem(TOKEN_KEY, cleanPwd);
           showDashboard(leads);
           return true;
         } catch (err) {
-          showLogin("网络请求失败，请检查网络连接后重试。");
+          showLogin("请求异常（" + (err && err.message ? err.message : "网络或接口错误") + "），请确认接口路径：" + apiEndpoint);
           return false;
         }
       }
