@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-const API_KEY = (process.env.GEMINI_API_KEY || "").trim();
+const API_KEY = (process.env.GEMINI_API_KEY || '').trim();
 if (!API_KEY) {
   console.error('❌ Missing GEMINI_API_KEY environment variable.');
   process.exit(1);
@@ -46,6 +46,52 @@ const SITE_BRIEFS = [
   },
 ];
 
+const LANG_STRING_SCHEMA = {
+  type: 'OBJECT',
+  properties: {
+    en: { type: 'STRING' },
+    zh: { type: 'STRING' },
+    fr: { type: 'STRING' },
+    es: { type: 'STRING' },
+  },
+  required: ['en', 'zh', 'fr', 'es'],
+};
+
+const LANG_ARRAY_SCHEMA = {
+  type: 'OBJECT',
+  properties: {
+    en: { type: 'ARRAY', items: { type: 'STRING' } },
+    zh: { type: 'ARRAY', items: { type: 'STRING' } },
+    fr: { type: 'ARRAY', items: { type: 'STRING' } },
+    es: { type: 'ARRAY', items: { type: 'STRING' } },
+  },
+  required: ['en', 'zh', 'fr', 'es'],
+};
+
+const ARTICLE_RESPONSE_SCHEMA = {
+  type: 'OBJECT',
+  properties: {
+    slug: { type: 'STRING' },
+    category: LANG_STRING_SCHEMA,
+    readTime: LANG_STRING_SCHEMA,
+    title: LANG_STRING_SCHEMA,
+    summary: LANG_STRING_SCHEMA,
+    sections: {
+      type: 'ARRAY',
+      items: {
+        type: 'OBJECT',
+        properties: {
+          heading: LANG_STRING_SCHEMA,
+          paragraphs: LANG_ARRAY_SCHEMA,
+          checklist: LANG_ARRAY_SCHEMA,
+        },
+        required: ['heading', 'paragraphs', 'checklist'],
+      },
+    },
+  },
+  required: ['slug', 'category', 'readTime', 'title', 'summary', 'sections'],
+};
+
 async function generateArticleForSite(site) {
   const existingTitles = (existing[site.id] || []).map((a) => a.title.zh).join('；');
   const today = new Date().toISOString().slice(0, 10);
@@ -57,49 +103,26 @@ async function generateArticleForSite(site) {
 【已有标题（严禁重复）】：${existingTitles || '无'}
 【风格参考提问】：${site.sampleQuestions.join(' / ')}
 
-【强制内容与格式规范】：
-1. 标题（title.zh 与 title.en）必须是真实职场人会向 AI 提问的【完整问句】（例如：“B2B 销售如何应对……”）。
-2. 摘要（summary.zh 与 summary.en）必须是【100 字以内的直接核心结论摘要】，首句直接回答问题，方便 AI 搜索引擎整段引用。
-3. 正文（sections）包含 2 个深度实战章节：第一章讲【核心诊断与三步实战方法】，第二章讲【一线话术/引导脚本与常见误区对比】，并附带 3 条可落地的自检清单（checklist）。
-4. 严格遵守：所有涉及行为风格的字母必须全大写（D、I、S、C、DISC），绝对不要出现任何小写的 disc 或 Disc。
-5. 必须输出纯 JSON（不要包含 \`\`\`json 代码块标记），结构严格如下：
-{
-  "slug": "english-url-slug-with-hyphens",
-  "publishedAt": "${today}",
-  "category": { "en": "FAQ · TOPIC", "zh": "实战问答 · 专题", "fr": "FAQ · SUJET", "es": "FAQ · TEMA" },
-  "readTime": { "en": "6 min FAQ guide", "zh": "6 分钟实战问答", "fr": "Guide FAQ 6 min", "es": "Guía FAQ 6 min" },
-  "title": { "en": "...", "zh": "...", "fr": "...", "es": "..." },
-  "summary": { "en": "...", "zh": "...", "fr": "...", "es": "..." },
-  "sections": [
-    {
-      "heading": { "en": "...", "zh": "...", "fr": "...", "es": "..." },
-      "paragraphs": {
-        "en": ["...", "..."],
-        "zh": ["...", "..."],
-        "fr": ["..."],
-        "es": ["..."]
-      },
-      "checklist": {
-        "en": ["...", "..."],
-        "zh": ["...", "..."],
-        "fr": ["..."],
-        "es": ["..."]
-      }
-    }
-  ]
-}`;
+【强制内容规范】：
+1. title.zh 与 title.en 必须是真实职场人会向 AI 提问的【完整问句】（例如：“B2B 销售如何应对……”）。
+2. summary.zh 与 summary.en 必须是【100 字以内的直接核心结论摘要】，首句直接回答问题，方便 AI 搜索引擎整段引用。
+3. sections 包含 2 个深度实战章节：第一章讲【核心诊断与三步实战方法】，第二章讲【一线话术/引导脚本与常见误区对比】，每章附带 2–3 条可落地的自检清单（checklist）。
+4. 严格遵守：所有涉及行为风格的字母必须全大写（D、I、S、C、DISC），绝对不要出现任何小写的 disc 或 Disc。`;
 
   const res = await fetch(
-    `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent`,
+    'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent',
     {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "x-goog-api-key": API_KEY },
-
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'x-goog-api-key': API_KEY,
+      },
       body: JSON.stringify({
         contents: [{ parts: [{ text: prompt }] }],
         generationConfig: {
-          temperature: 0.7,
+          temperature: 0.65,
           responseMimeType: 'application/json',
+          responseSchema: ARTICLE_RESPONSE_SCHEMA,
         },
       }),
     }
@@ -112,10 +135,8 @@ async function generateArticleForSite(site) {
 
   const data = await res.json();
   const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
-  const cleaned = rawText.replace(/^```json\s*/i, '').replace(/```\s*$/i, '').trim();
-  const article = JSON.parse(cleaned);
+  const article = JSON.parse(rawText);
 
-  // 确保 slug 唯一
   const uniqueSuffix = Date.now().toString().slice(-4);
   article.slug = `${String(article.slug || 'faq-guide').toLowerCase().replace(/[^a-z0-9-]+/g, '-')}-${uniqueSuffix}`;
   article.publishedAt = today;
