@@ -1,15 +1,92 @@
 ---
+import { currentSite } from '../config/sites';
+import type { LangCode } from '../i18n/ui';
+
 interface Props {
-  slotType?: 'banner' | 'in-article';
+  slotType?: 'banner' | 'sidebar' | 'inline';
+  lang?: LangCode;
 }
-const { slotType = 'banner' } = Astro.props;
-const minHeight = slotType === 'banner' ? 'min-h-[90px]' : 'min-h-[250px]';
+
+const { lang = currentSite.defaultLang } = Astro.props;
+const isHuhui = currentSite.id === 'huhuitech';
+const isSalesMap = currentSite.id === 'salesmap';
+
+const bannerCopy: Record<LangCode, {
+  hrTag: string;
+  hrTitle: string;
+  hrDesc: string;
+  hrBtn: string;
+  salesTag: string;
+  salesTitle: string;
+  salesDesc: string;
+  salesBtn: string;
+}> = {
+  zh: {
+    hrTag: '官方授权认证 · 企业内训与高管工作坊',
+    hrTitle: 'Everything DiSC® / 打造有凝聚力团队的五项行为® 官方认证与企业内训',
+    hrDesc: '毕铂谛为 Arizon（中国授权合作伙伴）领衔交付：助力企业内部培训师获取国际权威认证，或为高管团队定制组织对齐与跨部门协作实战工作坊。',
+    hrBtn: '了解官方认证与内训方案 →',
+    salesTag: '企业销售团队赋能 · 毕铂谛为 Arizon',
+    salesTitle: '大客户复杂销售实战工作坊 & 销售团队行为风格（DISC）诊断',
+    salesDesc: '为 B2B 销售团队定制全员销售风格雷达画像、大客户权力地图工作坊与高管攻单辅导，全面提升复杂大单赢单率。',
+    salesBtn: '预约企业团队诊断咨询 →',
+  },
+  en: {
+    hrTag: 'AUTHORIZED PARTNER · CERTIFICATION & CORPORATE WORKSHOPS',
+    hrTitle: 'Everything DiSC® & The Five Behaviors® Official Certification & In-House Training',
+    hrDesc: 'Delivered by Arizon (Authorized Partner): Certify your internal L&D facilitators or book executive team alignment and organizational development workshops.',
+    hrBtn: 'Explore Official Certification & Workshops →',
+    salesTag: 'B2B SALES ENABLEMENT · ARIZON',
+    salesTitle: 'Enterprise Account Mapping Workshops & Sales Team Behavioral Profiling (DISC)',
+    salesDesc: 'Equip your B2B sales organization with full-team behavioral diagnostics, buying-committee power mapping, and executive closing coaching.',
+    salesBtn: 'Book Enterprise Consultation →',
+  },
+  fr: {
+    hrTag: 'PARTENAIRE OFFICIEL · CERTIFICATION & FORMATION INTRA',
+    hrTitle: 'Everything DiSC® & The Five Behaviors® : Certification Officielle et Ateliers Dirigeants',
+    hrDesc: 'Animé par Arizon (Partenaire Agréé) : Certifiez vos formateurs internes ou organisez des ateliers d’alignement et de cohésion pour vos équipes.',
+    hrBtn: 'Découvrir les Certifications & Ateliers →',
+    salesTag: 'PERFORMANCE COMMERCIALE B2B · ARIZON',
+    salesTitle: 'Ateliers Grands Comptes & Profilage Comportemental des Équipes de Vente (DISC)',
+    salesDesc: 'Déployez un diagnostic complet de vos forces de vente et accélérez vos signatures complexes grâce à la cartographie des décideurs.',
+    salesBtn: 'Demander un Diagnostic Équipe →',
+  },
+  es: {
+    hrTag: 'SOCIO AUTORIZADO · CERTIFICACIÓN Y CAPACITACIÓN IN-HOUSE',
+    hrTitle: 'Everything DiSC® y The Five Behaviors®: Certificación Oficial y Talleres Corporativos',
+    hrDesc: 'Impartido por Arizon (Socio Autorizado): Certifica a tus facilitadores internos o implementa talleres ejecutivos de alineación y cohesión de equipos.',
+    salesTag: 'HABILITACIÓN COMERCIAL B2B · ARIZON',
+    salesTitle: 'Talleres de Cuentas Clave y Perfilamiento Conductual de Equipos de Venta (DISC)',
+    salesDesc: 'Potencia a tu fuerza de ventas B2B con diagnósticos conductuales completos, mapas de poder y coaching ejecutivo de cierre.',
+    salesBtn: 'Solicitar Diagnóstico Corporativo →',
+  },
+};
+
+const c = bannerCopy[lang] || bannerCopy.zh;
 ---
 
-<aside
-  aria-label="Advertisement"
-  class={`w-full ${minHeight} my-6 rounded-xl border border-dashed border-slate-200 bg-slate-100/60 flex items-center justify-center text-xs text-slate-400 select-none overflow-hidden`}
->
-  <!-- 未来申请通过 Google AdSense 后，将广告单元代码粘贴于此容器中，固定最小高度可避免页面跳动 -->
-  <span>Sponsored / Ad Space</span>
-</aside>
+{!isHuhui && (
+  <section class="my-8 rounded-2xl bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 text-white p-6 md:p-7 shadow-md border border-slate-700/80 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+    <div class="space-y-2 max-w-2xl">
+      <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-500/20 text-amber-300 border border-amber-400/30">
+        <span>★</span>
+        <span>{isSalesMap ? c.salesTag : c.hrTag}</span>
+      </div>
+      <h2 class="text-lg md:text-xl font-bold text-white leading-snug">
+        {isSalesMap ? c.salesTitle : c.hrTitle}
+      </h2>
+      <p class="text-xs md:text-sm text-slate-300 leading-relaxed">
+        {isSalesMap ? c.salesDesc : c.hrDesc}
+      </p>
+    </div>
+
+    <a
+      href="https://www.arizonworld.com"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="shrink-0 inline-flex items-center justify-center px-5 py-3 rounded-xl font-bold text-xs md:text-sm text-slate-950 bg-amber-400 hover:bg-amber-300 transition shadow-sm"
+    >
+      {isSalesMap ? c.salesBtn : c.hrBtn}
+    </a>
+  </section>
+)}

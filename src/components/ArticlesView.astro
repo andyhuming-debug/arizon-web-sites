@@ -27,7 +27,7 @@ const toolkits = SITE_TOOLKITS[currentSite.id] || [];
     </p>
   </div>
 
-  {!isHuhui && <AdSlot slotType="banner" />}
+  {!isHuhui && <AdSlot slotType="banner" lang={lang} />}
 
   {isHuhui ? (
     <div id="huhuiAllCases" class="grid md:grid-cols-2 gap-6">

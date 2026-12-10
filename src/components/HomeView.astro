@@ -86,7 +86,7 @@ const card3Href = toolkits[2] ? buildLocalizedHref(lang, `/articles/${toolkits[2
     </div>
   </section>
 
-  {!isHuhui && <AdSlot slotType="banner" />}
+  {!isHuhui && <AdSlot slotType="banner" lang={lang} />}
 
   {isHuhui ? (
     <section class="grid md:grid-cols-3 gap-6">
