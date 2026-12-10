@@ -1,9 +1,8 @@
 ---
 import AdminPage from '../admin.astro';
-import { SUPPORTED_LANGS } from '../../i18n/ui';
 
 export function getStaticPaths() {
-  return SUPPORTED_LANGS.map((lang) => ({ params: { lang } }));
+  return ['zh', 'en', 'fr', 'es', 'de', 'ja'].map((lang) => ({ params: { lang } }));
 }
 ---
 <AdminPage />

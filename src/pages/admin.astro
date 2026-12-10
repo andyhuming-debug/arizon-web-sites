@@ -1,6 +1,6 @@
 ---
 import { currentSite } from "../config/sites";
-const apiEndpoint = "/api/huhui";
+const apiEndpoint = "/api/sales-lead";
 ---
 <!doctype html>
 <html lang="zh-CN">
@@ -13,7 +13,6 @@ const apiEndpoint = "/api/huhui";
   </head>
   <body class="bg-slate-950 text-slate-100 min-h-screen font-sans antialiased">
     <div class="max-w-6xl mx-auto px-4 py-8">
-      <!-- 顶部导航栏 -->
       <header class="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-slate-800">
         <div>
           <div class="flex items-center gap-2 mb-1">
@@ -36,7 +35,6 @@ const apiEndpoint = "/api/huhui";
         </div>
       </header>
 
-      <!-- 登录验证面板 -->
       <section id="loginPanel" class="max-w-md mx-auto mt-16 bg-slate-900 border border-slate-800 rounded-2xl p-7 shadow-xl">
         <h2 class="text-lg font-bold text-white mb-1">管理员身份验证</h2>
         <p class="text-xs text-slate-400 mb-5">请输入当前站点在 Cloudflare Pages 中配置的 <code class="text-slate-300">ADMIN_PASSWORD</code></p>
@@ -63,9 +61,7 @@ const apiEndpoint = "/api/huhui";
         </form>
       </section>
 
-      <!-- 核心潜客看板 -->
       <section id="dashboardPanel" class="hidden mt-8 space-y-6">
-        <!-- 统计卡片与操作栏 -->
         <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
           <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4">
             <div class="text-xs text-slate-400">累计收集潜客</div>
@@ -89,7 +85,6 @@ const apiEndpoint = "/api/huhui";
           </div>
         </div>
 
-        <!-- 搜索与来源过滤 -->
         <div class="flex flex-wrap items-center gap-3 bg-slate-900 border border-slate-800 rounded-2xl p-4">
           <input
             id="searchInput"
@@ -104,7 +99,6 @@ const apiEndpoint = "/api/huhui";
           </select>
         </div>
 
-        <!-- 数据明细表 -->
         <div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden">
           <div class="overflow-x-auto">
             <table class="w-full text-left border-collapse text-xs">
@@ -129,8 +123,8 @@ const apiEndpoint = "/api/huhui";
       </section>
     </div>
 
-    <script define:vars={{ siteId: currentSite.id, apiEndpoint }}>
-      const TOKEN_KEY = `arizon_admin_token_${siteId}`;
+    <script is:inline define:vars={{ siteId: currentSite.id, apiEndpoint }}>
+      const TOKEN_KEY = "arizon_admin_token_" + siteId;
       const loginPanel = document.getElementById("loginPanel");
       const dashboardPanel = document.getElementById("dashboardPanel");
       const logoutBtn = document.getElementById("logoutBtn");
@@ -150,6 +144,11 @@ const apiEndpoint = "/api/huhui";
         }
       }
 
+      function escapeCsvCell(val) {
+        const str = String(val == null ? "" : val).replace(/"/g, '""');
+        return '"' + str + '"';
+      }
+
       function renderTable() {
         const keyword = (document.getElementById("searchInput").value || "").trim().toLowerCase();
         const sourceVal = document.getElementById("sourceFilter").value;
@@ -166,7 +165,7 @@ const apiEndpoint = "/api/huhui";
 
         const tbody = document.getElementById("leadsTableBody");
         if (filteredLeads.length === 0) {
-          tbody.innerHTML = `<tr><td colspan="6" class="p-8 text-center text-slate-500">当前筛选条件下暂无潜客记录</td></tr>`;
+          tbody.innerHTML = '<tr><td colspan="6" class="p-8 text-center text-slate-500">当前筛选条件下暂无潜客记录</td></tr>';
           return;
         }
 
@@ -174,18 +173,16 @@ const apiEndpoint = "/api/huhui";
           const time = item.createdAt || item.timestamp || "-";
           const isAssessment = Boolean(item.discStyle || item.source === "assessment");
           const badge = isAssessment
-            ? `<span class="px-2 py-0.5 rounded bg-blue-500/20 text-blue-300 font-semibold mr-1.5">测评</span>${item.discStyle || ""}`
-            : `<span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-semibold mr-1.5">工具包</span>${item.articleTitle || item.articleSlug || "解锁"}`;
-          return `
-            <tr class="hover:bg-slate-800/40 transition">
-              <td class="p-3.5 text-slate-400 whitespace-nowrap">${time}</td>
-              <td class="p-3.5 font-bold text-white whitespace-nowrap">${item.name || "-"}</td>
-              <td class="p-3.5 text-blue-300">${item.email || "-"}</td>
-              <td class="p-3.5">${item.industry || "-"}</td>
-              <td class="p-3.5">${item.role || "-"}</td>
-              <td class="p-3.5 text-slate-300">${badge}</td>
-            </tr>
-          `;
+            ? '<span class="px-2 py-0.5 rounded bg-blue-500/20 text-blue-300 font-semibold mr-1.5">测评</span>' + (item.discStyle || "")
+            : '<span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-semibold mr-1.5">工具包</span>' + (item.articleTitle || item.articleSlug || "解锁");
+          return '<tr class="hover:bg-slate-800/40 transition">' +
+            '<td class="p-3.5 text-slate-400 whitespace-nowrap">' + time + '</td>' +
+            '<td class="p-3.5 font-bold text-white whitespace-nowrap">' + (item.name || "-") + '</td>' +
+            '<td class="p-3.5 text-blue-300">' + (item.email || "-") + '</td>' +
+            '<td class="p-3.5">' + (item.industry || "-") + '</td>' +
+            '<td class="p-3.5">' + (item.role || "-") + '</td>' +
+            '<td class="p-3.5 text-slate-300">' + badge + '</td>' +
+          '</tr>';
         }).join("");
       }
 
@@ -207,11 +204,11 @@ const apiEndpoint = "/api/huhui";
         const cleanPwd = (password || "").trim();
         if (!cleanPwd) { showLogin(); return false; }
         try {
-          const url = `${apiEndpoint}?siteId=${encodeURIComponent(siteId)}&password=${encodeURIComponent(cleanPwd)}`;
+          const url = apiEndpoint + "?siteId=" + encodeURIComponent(siteId) + "&password=" + encodeURIComponent(cleanPwd);
           const res = await fetch(url, {
             headers: {
               "x-admin-password": cleanPwd,
-              "Authorization": `Bearer ${cleanPwd}`
+              "Authorization": "Bearer " + cleanPwd
             }
           });
           if (res.status === 401 || res.status === 403) {
@@ -221,7 +218,7 @@ const apiEndpoint = "/api/huhui";
           }
           if (!res.ok) {
             const errTxt = await res.text().catch(() => "");
-            showLogin(`接口响应异常（HTTP ${res.status}）${errTxt ? "：" + errTxt.slice(0, 80) : ""}。请检查 Cloudflare KV 绑定。`);
+            showLogin("接口响应异常（HTTP " + res.status + "）" + (errTxt ? "：" + errTxt.slice(0, 80) : "") + "。请检查 Cloudflare KV 绑定。");
             return false;
           }
           const data = await res.json();
@@ -275,13 +272,13 @@ const apiEndpoint = "/api/huhui";
             l.role || "",
             isAssessment ? "3分钟情景测评" : "实战工具包解锁",
             l.discStyle || l.articleTitle || l.articleSlug || ""
-          ].map((v) => `"${String(v).replace(/"/g, """")}"`).join(",");
+          ].map(escapeCsvCell).join(",");
         });
         const csvContent = "\uFEFF" + [headers.join(","), ...rows].join("\n");
         const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
         const link = document.createElement("a");
         link.href = URL.createObjectURL(blob);
-        link.download = `${siteId}_leads_${new Date().toISOString().slice(0, 10)}.csv`;
+        link.download = siteId + "_leads_" + new Date().toISOString().slice(0, 10) + ".csv";
         link.click();
       });
     </script>
