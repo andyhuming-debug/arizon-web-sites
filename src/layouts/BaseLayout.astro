@@ -44,7 +44,7 @@ const cleanSubPath = rawPath.replace(/^\/(en|zh|fr|es)(?=\/|$)/, '') || '/';
         <div class="flex items-center gap-4 md:gap-6">
           <nav class="hidden sm:flex gap-5 text-sm font-medium text-slate-600">
             <a href={prefix || '/'} class="hover:text-slate-900 transition-colors">{t.nav.home}</a>
-            <a href={`${prefix}/articles`} class="hover:text-slate-900 transition-colors">
+            <a href={lang === currentSite.defaultLang ? "/articles" : `/${lang}/articles`} class="hover:text-slate-900 transition-colors">
               {isHuhui ? '维修项目与案例' : t.nav.articles}
             </a>
             {isHuhui ? (
@@ -52,9 +52,9 @@ const cleanSubPath = rawPath.replace(/^\/(en|zh|fr|es)(?=\/|$)/, '') || '/';
                 📞 139 7020 5868
               </a>
             ) : isSalesMap ? (
-              <a href="/assessment" class="hover:text-slate-900 transition-colors">{t.nav.assessment}</a>
+              <a href={lang === currentSite.defaultLang ? "/assessment" : `/${lang}/assessment`} class="hover:text-slate-900 transition-colors">{t.nav.assessment}</a>
             ) : (
-              <a href="/assessment"  class="hover:text-slate-900 transition-colors">{t.nav.assessment}</a>
+              <a href={lang === currentSite.defaultLang ? "/assessment" : `/${lang}/assessment`}  class="hover:text-slate-900 transition-colors">{t.nav.assessment}</a>
             )}
             <a href={`${prefix}/contact`} class="hover:text-slate-900 transition-colors">{t.footer.contact}</a>
           </nav>
@@ -103,5 +103,26 @@ const cleanSubPath = rawPath.replace(/^\/(en|zh|fr|es)(?=\/|$)/, '') || '/';
         </div>
       </div>
     </footer>
+  
+    <script define:vars={{ currentLang: lang, defaultLang: currentSite.defaultLang, isHuhui }}>
+      if (!isHuhui) {
+        // 记录当前页面语言
+        localStorage.setItem("arizon_preferred_lang", currentLang);
+        // 拦截站内导航与按钮点击，确保始终停留在用户所选的语言路径下
+        document.addEventListener("click", (e) => {
+          const link = e.target.closest("a");
+          if (!link) return;
+          const href = link.getAttribute("href");
+          if (!href || !href.startsWith("/") || href.startsWith("/qrcode") || href.startsWith("/admin") || href.startsWith("/sales-admin") || href.startsWith("/leads-admin")) return;
+          
+          const savedLang = localStorage.getItem("arizon_preferred_lang");
+          if (savedLang && savedLang !== defaultLang && !href.startsWith("/" + savedLang)) {
+            const cleanHref = href.replace(/^\/(en|zh|fr|es)(?=\/|$)/, "") || "/";
+            e.preventDefault();
+            window.location.href = cleanHref === "/" ? "/" + savedLang : "/" + savedLang + cleanHref;
+          }
+        });
+      }
+    </script>
   </body>
 </html>

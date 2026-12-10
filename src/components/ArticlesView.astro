@@ -70,7 +70,7 @@ const isHuhui = currentSite.id === 'huhuitech';
               : 'A practical checklist for leaders and sales teams to align D, I, S, and C styles during high-stakes deals.'}
           </p>
         </div>
-        <a href="/assessment" class="text-sm font-semibold text-blue-600 hover:underline">
+        <a href={lang === currentSite.defaultLang ? "/assessment" : `/${lang}/assessment`} class="text-sm font-semibold text-blue-600 hover:underline">
           {t.articles.readMore}
         </a>
       </article>
@@ -97,7 +97,7 @@ const isHuhui = currentSite.id === 'huhuitech';
               : 'Move beyond generic pitches with structured diagnostic questions for economic buyers.'}
           </p>
         </div>
-        <a href="/assessment" class="text-sm font-semibold text-blue-600 hover:underline">
+        <a href={lang === currentSite.defaultLang ? "/assessment" : `/${lang}/assessment`} class="text-sm font-semibold text-blue-600 hover:underline">
           {t.articles.readMore}
         </a>
       </article>
