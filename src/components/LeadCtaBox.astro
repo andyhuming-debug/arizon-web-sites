@@ -1,51 +1,30 @@
 ---
 import { currentSite } from '../config/sites';
 import { UI_TEXT, type LangCode } from '../i18n/ui';
+import { buildLocalizedHref } from '../utils/langUrl';
 
 interface Props {
   lang: LangCode;
 }
 const { lang } = Astro.props;
-const t = UI_TEXT[lang].ctaBox;
+const t = UI_TEXT[lang];
 const isHuhui = currentSite.id === 'huhuitech';
 ---
 
-{isHuhui ? (
-  <section class="my-10 rounded-2xl p-6 md:p-8 text-white shadow-md" style={`background-color: ${currentSite.primaryColor}`}>
-    <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-      <div>
-        <h3 class="text-xl md:text-2xl font-bold mb-2">
-          {lang === 'zh' ? '需要上门维修或液晶大屏工程报价？立即联系胡晖师傅' : 'Need On-Site Appliance Repair or LCD Display Installation?'}
-        </h3>
-        <p class="text-white/90 text-sm md:text-base max-w-2xl">
-          {lang === 'zh'
-            ? '服务地址：江西省九江市柴桑区庐山西路152号 · 响应迅速，先检测后报价，修不好不收费。'
-            : 'Address: No. 152 Lushan West Road, Chaisang District, Jiujiang, Jiangxi. Fast on-site diagnostics & transparent pricing.'}
-        </p>
-      </div>
-      <a
-        href="tel:13970205868"
-        class="shrink-0 bg-white text-slate-900 font-bold px-6 py-3.5 rounded-lg shadow hover:bg-slate-100 transition text-base"
-      >
-        📞 139 7020 5868
-      </a>
+{!isHuhui && (
+  <aside
+    class="mt-12 rounded-2xl p-6 md:p-8 text-white flex flex-col md:flex-row items-center justify-between gap-6 shadow-md"
+    style={`background-color: ${currentSite.primaryColor}`}
+  >
+    <div>
+      <h3 class="text-xl md:text-2xl font-bold mb-2">{t.ctaBox.title}</h3>
+      <p class="text-white/90 text-sm md:text-base">{t.ctaBox.desc}</p>
     </div>
-  </section>
-) : (
-  <section class="my-10 rounded-2xl p-6 md:p-8 text-white shadow-md" style={`background-color: ${currentSite.primaryColor}`}>
-    <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-      <div>
-        <h3 class="text-xl md:text-2xl font-bold mb-2">{t.title}</h3>
-        <p class="text-white/90 text-sm md:text-base max-w-2xl">{t.desc}</p>
-      </div>
-      <a
-        href={lang === currentSite.defaultLang ? "/assessment" : `/${lang}/assessment`}
-        
-        rel="noopener noreferrer"
-        class="shrink-0 bg-white text-slate-900 font-semibold px-6 py-3 rounded-lg shadow hover:bg-slate-100 transition"
-      >
-        {t.btn}
-      </a>
-    </div>
-  </section>
+    <a
+      href={buildLocalizedHref(lang, '/assessment')}
+      class="shrink-0 bg-white text-slate-900 font-semibold px-6 py-3 rounded-xl shadow hover:bg-slate-100 transition"
+    >
+      {t.ctaBox.btn}
+    </a>
+  </aside>
 )}

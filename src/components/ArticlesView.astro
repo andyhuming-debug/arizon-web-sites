@@ -5,6 +5,8 @@ import LeadCtaBox from './LeadCtaBox.astro';
 import { currentSite } from '../config/sites';
 import { UI_TEXT, type LangCode } from '../i18n/ui';
 import { DEFAULT_HUHUI_DATA } from '../data/huhuiDefault';
+import { SITE_TOOLKITS } from '../data/toolkits';
+import { buildLocalizedHref } from '../utils/langUrl';
 
 interface Props {
   lang: LangCode;
@@ -12,6 +14,7 @@ interface Props {
 const { lang } = Astro.props;
 const t = UI_TEXT[lang];
 const isHuhui = currentSite.id === 'huhuitech';
+const toolkits = SITE_TOOLKITS[currentSite.id] || [];
 ---
 
 <BaseLayout title={isHuhui ? '维修项目与工程案例' : t.articles.heading} lang={lang}>
@@ -47,60 +50,27 @@ const isHuhui = currentSite.id === 'huhuitech';
       ))}
     </div>
   ) : (
-    <div class="grid md:grid-cols-2 gap-6">
-      <article class="bg-white p-6 rounded-xl border border-slate-100 shadow-sm flex flex-col justify-between">
-        <div>
-          <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Framework · 2026</span>
-          <h2 class="text-xl font-bold text-slate-900 mt-1 mb-3">
-            {lang === 'zh'
-              ? '如何用行为风格模型（DISC）解决跨部门项目推不动的问题？'
-              : lang === 'fr'
-              ? 'Résoudre les blocages inter-équipes grâce aux styles comportementaux (DISC)'
-              : lang === 'es'
-              ? 'Cómo resolver bloqueos entre departamentos con estilos conductuales (DISC)'
-              : 'How to Resolve Cross-Department Friction Using Behavioral Style Frameworks (DISC)'}
-          </h2>
-          <p class="text-sm text-slate-600 mb-4">
-            {lang === 'zh'
-              ? '拆解高支配型（D）、高影响型（I）、高稳健型（S）与高严谨型（C）管理者在项目评审中的典型冲突与破局话术。'
-              : lang === 'fr'
-              ? 'Une grille pratique pour aligner les styles de communication D, I, S et C lors des projets stratégiques.'
-              : lang === 'es'
-              ? 'Una guía práctica para alinear los estilos de comunicación D, I, S y C en proyectos clave.'
-              : 'A practical checklist for leaders and sales teams to align D, I, S, and C styles during high-stakes deals.'}
-          </p>
-        </div>
-        <a href={lang === currentSite.defaultLang ? "/assessment" : `/${lang}/assessment`} class="text-sm font-semibold text-blue-600 hover:underline">
-          {t.articles.readMore}
-        </a>
-      </article>
-
-      <article class="bg-white p-6 rounded-xl border border-slate-100 shadow-sm flex flex-col justify-between">
-        <div>
-          <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Toolkit · Template</span>
-          <h2 class="text-xl font-bold text-slate-900 mt-1 mb-3">
-            {lang === 'zh'
-              ? '大客户权力地图与需求诊断（MEDDIC）三步访谈清单'
-              : lang === 'fr'
-              ? 'Cartographie des décideurs et guide d’entretien MEDDIC en 3 étapes'
-              : lang === 'es'
-              ? 'Mapa de poder y guía de entrevista de diagnóstico MEDDIC en 3 pasos'
-              : '3-Step Executive Power Mapping & MEDDIC Discovery Interview Guide'}
-          </h2>
-          <p class="text-sm text-slate-600 mb-4">
-            {lang === 'zh'
-              ? '告别盲目跟单，直接用于关键决策人（EB）1 对 1 访谈的结构化诊断问题清单。'
-              : lang === 'fr'
-              ? 'Des questions structurées pour qualifier les enjeux business auprès des décideurs clés.'
-              : lang === 'es'
-              ? 'Preguntas estructuradas para diagnosticar prioridades reales con los tomadores de decisiones.'
-              : 'Move beyond generic pitches with structured diagnostic questions for economic buyers.'}
-          </p>
-        </div>
-        <a href={lang === currentSite.defaultLang ? "/assessment" : `/${lang}/assessment`} class="text-sm font-semibold text-blue-600 hover:underline">
-          {t.articles.readMore}
-        </a>
-      </article>
+    <div class="grid md:grid-cols-3 gap-6">
+      {toolkits.map((item) => (
+        <article class="bg-white p-6 rounded-xl border border-slate-100 shadow-sm hover:border-slate-300 hover:shadow-md transition flex flex-col justify-between">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">{item.category[lang]}</span>
+            <h2 class="text-lg font-bold text-slate-900 mt-1.5 mb-3 leading-snug">
+              <a href={buildLocalizedHref(lang, `/articles/${item.slug}`)} class="hover:underline">
+                {item.title[lang]}
+              </a>
+            </h2>
+            <p class="text-sm text-slate-600 mb-5 leading-relaxed">{item.summary[lang]}</p>
+          </div>
+          <a
+            href={buildLocalizedHref(lang, `/articles/${item.slug}`)}
+            class="text-sm font-semibold hover:underline"
+            style={`color: ${currentSite.primaryColor}`}
+          >
+            {t.articles.readMore}
+          </a>
+        </article>
+      ))}
     </div>
   )}
 

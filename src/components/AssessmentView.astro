@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { currentSite, getLangPrefix } from '../config/sites';
+import { currentSite } from '../config/sites';
+import { buildLocalizedHref } from '../utils/langUrl';
 import type { LangCode } from '../i18n/ui';
 import { ASSESSMENT_BUNDLES } from '../data/discAssessment';
 
@@ -9,7 +10,7 @@ interface Props {
 }
 
 const { lang = currentSite.defaultLang } = Astro.props;
-const prefix = getLangPrefix(lang);
+
 const isSales = currentSite.id === 'salesmap';
 const bundle = ASSESSMENT_BUNDLES[lang] || ASSESSMENT_BUNDLES.en;
 const ui = bundle.ui;
@@ -183,7 +184,7 @@ const pageTitle = isSales ? ui.pageTitleSales : ui.pageTitleLead;
         </p>
         <div class="flex flex-wrap justify-center gap-4">
           <a
-            href={`${prefix}/articles`}
+            href={buildLocalizedHref(lang, '/articles')}
             class="px-6 py-3 rounded-xl text-white font-bold text-sm transition hover:opacity-90"
             style={`background-color: ${currentSite.primaryColor}`}
           >

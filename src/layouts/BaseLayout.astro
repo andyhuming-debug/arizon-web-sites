@@ -1,7 +1,8 @@
 ---
 import '../styles/global.css';
-import { currentSite, getLangPrefix } from '../config/sites';
+import { currentSite } from '../config/sites';
 import { LANGUAGES, UI_TEXT, type LangCode } from '../i18n/ui';
+import { buildLocalizedHref } from '../utils/langUrl';
 
 interface Props {
   title: string;
@@ -16,11 +17,7 @@ const {
 } = Astro.props;
 
 const t = UI_TEXT[lang];
-const prefix = getLangPrefix(lang);
 const isHuhui = currentSite.id === 'huhuitech';
-const isSalesMap = currentSite.id === 'salesmap';
-
-// 计算当前路径去掉语言前缀后的相对子路径，实现同页面跨语言平滑切换
 const rawPath = Astro.url.pathname;
 const cleanSubPath = rawPath.replace(/^\/(en|zh|fr|es)(?=\/|$)/, '') || '/';
 ---
@@ -37,40 +34,37 @@ const cleanSubPath = rawPath.replace(/^\/(en|zh|fr|es)(?=\/|$)/, '') || '/';
   <body class="bg-slate-50 text-slate-800 font-sans antialiased flex flex-col min-h-screen">
     <header class="bg-white border-b border-slate-200 sticky top-0 z-50">
       <div class="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between gap-4">
-        <a href={prefix || '/'} class="font-bold text-base md:text-xl tracking-tight shrink-0" style={`color: ${currentSite.primaryColor}`}>
+        <a href={buildLocalizedHref(lang, '/')} class="font-bold text-base md:text-xl tracking-tight shrink-0" style={`color: ${currentSite.primaryColor}`}>
           {currentSite.name}
         </a>
 
         <div class="flex items-center gap-4 md:gap-6">
           <nav class="hidden sm:flex gap-5 text-sm font-medium text-slate-600">
-            <a href={prefix || '/'} class="hover:text-slate-900 transition-colors">{t.nav.home}</a>
-            <a href={lang === currentSite.defaultLang ? "/articles" : `/${lang}/articles`} class="hover:text-slate-900 transition-colors">
+            <a href={buildLocalizedHref(lang, '/')} class="hover:text-slate-900 transition-colors">{t.nav.home}</a>
+            <a href={buildLocalizedHref(lang, '/articles')} class="hover:text-slate-900 transition-colors">
               {isHuhui ? '维修项目与案例' : t.nav.articles}
             </a>
             {isHuhui ? (
               <a href="tel:13970205868" class="font-semibold hover:opacity-80 transition-colors" style={`color: ${currentSite.primaryColor}`}>
                 📞 139 7020 5868
               </a>
-            ) : isSalesMap ? (
-              <a href={lang === currentSite.defaultLang ? "/assessment" : `/${lang}/assessment`} class="hover:text-slate-900 transition-colors">{t.nav.assessment}</a>
             ) : (
-              <a href={lang === currentSite.defaultLang ? "/assessment" : `/${lang}/assessment`}  class="hover:text-slate-900 transition-colors">{t.nav.assessment}</a>
+              <a href={buildLocalizedHref(lang, '/assessment')} class="hover:text-slate-900 transition-colors">{t.nav.assessment}</a>
             )}
-            <a href={`${prefix}/contact`} class="hover:text-slate-900 transition-colors">{t.footer.contact}</a>
+            <a href={buildLocalizedHref(lang, '/contact')} class="hover:text-slate-900 transition-colors">{t.footer.contact}</a>
           </nav>
 
           {!isHuhui && (
             <div class="relative">
               <select
+                id="globalLangSelect"
                 aria-label="Select Language"
-                onchange="if(this.value) window.location.href=this.value"
                 class="text-xs md:text-sm bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium rounded-lg px-2.5 py-1.5 border border-slate-200 cursor-pointer focus:outline-none"
               >
                 {(Object.entries(LANGUAGES) as [LangCode, string][]).map(([code, label]) => {
-                  const langBase = getLangPrefix(code);
-                  const targetUrl = cleanSubPath === '/' ? (langBase || '/') : `${langBase}${cleanSubPath}`;
+                  const targetUrl = buildLocalizedHref(code, cleanSubPath);
                   return (
-                    <option value={targetUrl} selected={code === lang}>
+                    <option value={targetUrl} data-lang-code={code} selected={code === lang}>
                       🌐 {label}
                     </option>
                   );
@@ -97,31 +91,43 @@ const cleanSubPath = rawPath.replace(/^\/(en|zh|fr|es)(?=\/|$)/, '') || '/';
           )}
         </div>
         <div class="flex flex-wrap gap-6">
-          <a href={`${prefix}/about`} class="hover:underline">{t.footer.about}</a>
-          <a href={`${prefix}/privacy`} class="hover:underline">{t.footer.privacy}</a>
-          <a href={`${prefix}/contact`} class="hover:underline">{t.footer.contact}</a>
+          <a href={buildLocalizedHref(lang, '/about')} class="hover:underline">{t.footer.about}</a>
+          <a href={buildLocalizedHref(lang, '/privacy')} class="hover:underline">{t.footer.privacy}</a>
+          <a href={buildLocalizedHref(lang, '/contact')} class="hover:underline">{t.footer.contact}</a>
         </div>
       </div>
     </footer>
-  
+
     <script define:vars={{ currentLang: lang, defaultLang: currentSite.defaultLang, isHuhui }}>
       if (!isHuhui) {
-        // 记录当前页面语言
-        localStorage.setItem("arizon_preferred_lang", currentLang);
-        // 拦截站内导航与按钮点击，确保始终停留在用户所选的语言路径下
-        document.addEventListener("click", (e) => {
-          const link = e.target.closest("a");
-          if (!link) return;
-          const href = link.getAttribute("href");
-          if (!href || !href.startsWith("/") || href.startsWith("/qrcode") || href.startsWith("/admin") || href.startsWith("/sales-admin") || href.startsWith("/leads-admin")) return;
-          
-          const savedLang = localStorage.getItem("arizon_preferred_lang");
-          if (savedLang && savedLang !== defaultLang && !href.startsWith("/" + savedLang)) {
-            const cleanHref = href.replace(/^\/(en|zh|fr|es)(?=\/|$)/, "") || "/";
-            e.preventDefault();
-            window.location.href = cleanHref === "/" ? "/" + savedLang : "/" + savedLang + cleanHref;
-          }
-        });
+        const STORAGE_KEY = 'arizon_preferred_lang';
+        const selectEl = document.getElementById('globalLangSelect');
+
+        // 1. 用户主动切换语言下拉框时，更新本地语言偏好并跳转
+        if (selectEl) {
+          selectEl.addEventListener('change', (e) => {
+            const opt = e.target.selectedOptions[0];
+            const chosenLang = opt ? opt.getAttribute('data-lang-code') : '';
+            if (chosenLang) {
+              localStorage.setItem(STORAGE_KEY, chosenLang);
+            }
+            if (e.target.value) {
+              window.location.href = e.target.value;
+            }
+          });
+        }
+
+        // 2. 页面加载时双向校验：如果用户之前已选定某种语言，且当前 URL 与该语言不一致，立即平滑重定向
+        const savedLang = localStorage.getItem(STORAGE_KEY);
+        const pathMatch = window.location.pathname.match(/^\/(en|zh|fr|es)(?=\/|$)/);
+        const urlExplicitLang = pathMatch ? pathMatch[1] : null;
+
+        if (urlExplicitLang) {
+          localStorage.setItem(STORAGE_KEY, urlExplicitLang);
+        } else if (savedLang && savedLang !== defaultLang) {
+          const sub = window.location.pathname === '/' ? '' : window.location.pathname;
+          window.location.replace(`/${savedLang}${sub}`);
+        }
       }
     </script>
   </body>

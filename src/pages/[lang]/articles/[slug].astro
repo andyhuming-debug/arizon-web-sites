@@ -1,0 +1,21 @@
+---
+import ArticleDetailView from '../../../components/ArticleDetailView.astro';
+import { currentSite } from '../../../config/sites';
+import { LANGUAGES, type LangCode } from '../../../i18n/ui';
+import { SITE_TOOLKITS } from '../../../data/toolkits';
+
+export function getStaticPaths() {
+  if (currentSite.id === 'huhuitech') return [];
+  const list = SITE_TOOLKITS[currentSite.id] || [];
+  const langs = Object.keys(LANGUAGES).filter((c) => c !== currentSite.defaultLang) as LangCode[];
+  return langs.flatMap((lang) =>
+    list.map((article) => ({
+      params: { lang, slug: article.slug },
+      props: { lang, article },
+    }))
+  );
+}
+
+const { lang, article } = Astro.props;
+---
+<ArticleDetailView lang={lang} article={article} />

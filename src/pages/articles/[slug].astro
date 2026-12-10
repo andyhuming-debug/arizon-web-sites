@@ -1,0 +1,16 @@
+---
+import ArticleDetailView from '../../components/ArticleDetailView.astro';
+import { currentSite } from '../../config/sites';
+import { SITE_TOOLKITS } from '../../data/toolkits';
+
+export function getStaticPaths() {
+  const list = SITE_TOOLKITS[currentSite.id] || [];
+  return list.map((article) => ({
+    params: { slug: article.slug },
+    props: { article },
+  }));
+}
+
+const { article } = Astro.props;
+---
+<ArticleDetailView lang={currentSite.defaultLang} article={article} />

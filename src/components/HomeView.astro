@@ -2,16 +2,17 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import AdSlot from './AdSlot.astro';
 import LeadCtaBox from './LeadCtaBox.astro';
-import { currentSite, getLangPrefix } from '../config/sites';
+import { currentSite } from '../config/sites';
 import { UI_TEXT, type LangCode } from '../i18n/ui';
 import { DEFAULT_HUHUI_DATA } from '../data/huhuiDefault';
+import { SITE_TOOLKITS } from '../data/toolkits';
+import { buildLocalizedHref } from '../utils/langUrl';
 
 interface Props {
   lang: LangCode;
 }
 const { lang } = Astro.props;
 const t = UI_TEXT[lang];
-const prefix = getLangPrefix(lang);
 const isHuhui = currentSite.id === 'huhuitech';
 
 const badgeText =
@@ -33,6 +34,10 @@ const heroTitle =
     : t.hero.titleHuhui;
 
 const siteCards = t.cards[currentSite.id];
+const toolkits = SITE_TOOLKITS[currentSite.id] || [];
+const card1Href = toolkits[0] ? buildLocalizedHref(lang, `/articles/${toolkits[0].slug}`) : buildLocalizedHref(lang, '/articles');
+const card2Href = toolkits[1] ? buildLocalizedHref(lang, `/articles/${toolkits[1].slug}`) : buildLocalizedHref(lang, '/articles');
+const card3Href = toolkits[2] ? buildLocalizedHref(lang, `/articles/${toolkits[2].slug}`) : buildLocalizedHref(lang, '/articles');
 ---
 
 <BaseLayout title={t.nav.home} lang={lang}>
@@ -65,8 +70,7 @@ const siteCards = t.cards[currentSite.id];
         </a>
       ) : (
         <a
-          href={lang === currentSite.defaultLang ? "/assessment" : `/${lang}/assessment`}
-          
+          href={buildLocalizedHref(lang, '/assessment')}
           class="px-6 py-3 rounded-lg text-white font-medium shadow-sm hover:opacity-90 transition"
           style={`background-color: ${currentSite.primaryColor}`}
         >
@@ -74,7 +78,7 @@ const siteCards = t.cards[currentSite.id];
         </a>
       )}
       <a
-        href={isHuhui ? '/articles' : `${prefix}/articles`}
+        href={buildLocalizedHref(lang, '/articles')}
         class="px-6 py-3 rounded-lg bg-slate-100 text-slate-700 font-medium hover:bg-slate-200 transition"
       >
         {isHuhui ? '查看最新维修与工程案例' : t.hero.secondaryBtn}
@@ -84,20 +88,46 @@ const siteCards = t.cards[currentSite.id];
 
   {!isHuhui && <AdSlot slotType="banner" />}
 
-  <section class="grid md:grid-cols-3 gap-6">
-    <div class="bg-white p-6 rounded-xl border border-slate-100 shadow-sm">
-      <h2 class="font-bold text-lg mb-2">{siteCards.c1Title}</h2>
-      <p class="text-sm text-slate-600">{siteCards.c1Desc}</p>
-    </div>
-    <div class="bg-white p-6 rounded-xl border border-slate-100 shadow-sm">
-      <h2 class="font-bold text-lg mb-2">{siteCards.c2Title}</h2>
-      <p class="text-sm text-slate-600">{siteCards.c2Desc}</p>
-    </div>
-    <div class="bg-white p-6 rounded-xl border border-slate-100 shadow-sm">
-      <h2 class="font-bold text-lg mb-2">{siteCards.c3Title}</h2>
-      <p class="text-sm text-slate-600">{siteCards.c3Desc}</p>
-    </div>
-  </section>
+  {isHuhui ? (
+    <section class="grid md:grid-cols-3 gap-6">
+      <div class="bg-white p-6 rounded-xl border border-slate-100 shadow-sm">
+        <h2 class="font-bold text-lg mb-2">{siteCards.c1Title}</h2>
+        <p class="text-sm text-slate-600">{siteCards.c1Desc}</p>
+      </div>
+      <div class="bg-white p-6 rounded-xl border border-slate-100 shadow-sm">
+        <h2 class="font-bold text-lg mb-2">{siteCards.c2Title}</h2>
+        <p class="text-sm text-slate-600">{siteCards.c2Desc}</p>
+      </div>
+      <div class="bg-white p-6 rounded-xl border border-slate-100 shadow-sm">
+        <h2 class="font-bold text-lg mb-2">{siteCards.c3Title}</h2>
+        <p class="text-sm text-slate-600">{siteCards.c3Desc}</p>
+      </div>
+    </section>
+  ) : (
+    <section class="grid md:grid-cols-3 gap-6">
+      <a href={card1Href} class="group bg-white p-6 rounded-xl border border-slate-100 shadow-sm hover:border-slate-300 hover:shadow-md transition flex flex-col justify-between">
+        <div>
+          <h2 class="font-bold text-lg mb-2 text-slate-900 group-hover:underline">{siteCards.c1Title}</h2>
+          <p class="text-sm text-slate-600 mb-4">{siteCards.c1Desc}</p>
+        </div>
+        <span class="text-xs font-semibold" style={`color: ${currentSite.primaryColor}`}>{t.articles.readMore}</span>
+      </a>
+      <a href={card2Href} class="group bg-white p-6 rounded-xl border border-slate-100 shadow-sm hover:border-slate-300 hover:shadow-md transition flex flex-col justify-between">
+        <div>
+          <h2 class="font-bold text-lg mb-2 text-slate-900 group-hover:underline">{siteCards.c2Title}</h2>
+          <p class="text-sm text-slate-600 mb-4">{siteCards.c2Desc}</p>
+        </div>
+        <span class="text-xs font-semibold" style={`color: ${currentSite.primaryColor}`}>{t.articles.readMore}</span>
+      </a>
+      <a href={card3Href} class="group bg-white p-6 rounded-xl border border-slate-100 shadow-sm hover:border-slate-300 hover:shadow-md transition flex flex-col justify-between">
+        <div>
+          <h2 class="font-bold text-lg mb-2 text-slate-900 group-hover:underline">{siteCards.c3Title}</h2>
+          <p class="text-sm text-slate-600 mb-4">{siteCards.c3Desc}</p>
+        </div>
+        <span class="text-xs font-semibold" style={`color: ${currentSite.primaryColor}`}>{t.articles.readMore}</span>
+      </a>
+    </section>
+  )}
 
   {isHuhui && (
     <section class="mt-10">
@@ -123,45 +153,4 @@ const siteCards = t.cards[currentSite.id];
   )}
 
   <LeadCtaBox lang={lang} />
-
-  {isHuhui && (
-    <script>
-      fetch('/api/huhui')
-        .then((r) => r.json())
-        .then((data) => {
-          if (!data) return;
-          const noticeBar = document.getElementById('huhuiNoticeBar');
-          const noticeText = document.getElementById('huhuiNoticeText');
-          if (noticeBar && noticeText) {
-            if (data.notice) {
-              noticeText.textContent = data.notice;
-            } else {
-              noticeBar.style.display = 'none';
-            }
-          }
-          const phoneBtn = document.getElementById('huhuiHeroPhoneBtn');
-          if (phoneBtn && data.phone) {
-            phoneBtn.href = 'tel:' + data.phone.replace(/\s+/g, '');
-            phoneBtn.textContent = '📞 立即致电胡晖：' + data.phone;
-          }
-          const grid = document.getElementById('huhuiHomeCases');
-          if (grid && Array.isArray(data.cases)) {
-            grid.innerHTML = data.cases.slice(0, 4).map((item) => `
-              <article class="bg-white rounded-xl border border-slate-100 shadow-sm overflow-hidden flex flex-col justify-between">
-                ${item.image ? `<img src="${item.image}" alt="${item.title}" class="w-full h-48 object-cover" />` : ''}
-                <div class="p-6">
-                  <div class="flex items-center justify-between text-xs text-sky-700 font-semibold mb-2">
-                    <span>${item.tag || ''}</span>
-                    <span class="text-slate-400 font-normal">${item.date || ''}</span>
-                  </div>
-                  <h3 class="font-bold text-lg text-slate-900 mb-2">${item.title || ''}</h3>
-                  <p class="text-sm text-slate-600">${item.desc || ''}</p>
-                </div>
-              </article>
-            `).join('');
-          }
-        })
-        .catch(() => {});
-    </script>
-  )}
 </BaseLayout>
