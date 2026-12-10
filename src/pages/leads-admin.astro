@@ -1,0 +1,291 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { currentSite } from '../config/sites';
+---
+
+<BaseLayout title="测评潜客线索管理与导出后台" lang="zh">
+  <div class="max-w-5xl mx-auto">
+    <div id="loginBox" class="bg-white rounded-2xl p-8 shadow-sm border border-slate-100 max-w-md mx-auto">
+      <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 mb-3">
+        {currentSite.name} · 潜客线索中心
+      </span>
+      <h1 class="text-2xl font-bold text-slate-900 mb-2">免费测评线索管理后台</h1>
+      <p class="text-sm text-slate-500 mb-6">请输入管理密码，查看当前站点完成 DISC 情景测评的客户名单并导出 CSV 表格。</p>
+      <input
+        id="passwordInput"
+        type="password"
+        placeholder="请输入后台管理密码"
+        class="w-full px-4 py-3 rounded-xl border border-slate-200 mb-4 focus:outline-none focus:border-slate-500"
+      />
+      <button
+        id="loginBtn"
+        type="button"
+        class="w-full py-3 rounded-xl text-white font-semibold hover:opacity-95 transition"
+        style={`background-color: ${currentSite.primaryColor}`}
+      >
+        登录查看线索
+      </button>
+      <p id="loginMsg" class="text-xs text-red-600 mt-3 hidden"></p>
+    </div>
+
+    <div id="dashboardBox" class="hidden space-y-6">
+      <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <h1 class="text-xl md:text-2xl font-bold text-slate-900">{currentSite.name} · 测评线索看板</h1>
+          <p class="text-xs text-slate-500 mt-1">来源入口：{currentSite.domain}/assessment（免邀请码站内直测）</p>
+        </div>
+        <div class="flex flex-wrap gap-3">
+          <button
+            id="refreshBtn"
+            type="button"
+            class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition"
+          >
+            🔄 刷新最新数据
+          </button>
+          <button
+            id="exportCsvBtn"
+            type="button"
+            class="px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold shadow-sm transition"
+          >
+            📥 导出 CSV 表格（Excel 打开）
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-5 gap-4">
+        <div class="bg-white p-5 rounded-2xl border border-slate-100 shadow-sm">
+          <div class="text-xs text-slate-500 font-medium">累计测评人数</div>
+          <div id="statTotal" class="text-2xl font-bold text-slate-900 mt-1">0</div>
+        </div>
+        <div class="bg-white p-5 rounded-2xl border border-slate-100 shadow-sm">
+          <div class="text-xs text-emerald-700 font-bold">D 掌控型占比</div>
+          <div id="statD" class="text-2xl font-bold text-slate-900 mt-1">0</div>
+        </div>
+        <div class="bg-white p-5 rounded-2xl border border-slate-100 shadow-sm">
+          <div class="text-xs text-rose-600 font-bold">I 影响型占比</div>
+          <div id="statI" class="text-2xl font-bold text-slate-900 mt-1">0</div>
+        </div>
+        <div class="bg-white p-5 rounded-2xl border border-slate-100 shadow-sm">
+          <div class="text-xs text-sky-700 font-bold">S 沉稳型占比</div>
+          <div id="statS" class="text-2xl font-bold text-slate-900 mt-1">0</div>
+        </div>
+        <div class="bg-white p-5 rounded-2xl border border-slate-100 shadow-sm">
+          <div class="text-xs text-amber-700 font-bold">C 严谨型占比</div>
+          <div id="statC" class="text-2xl font-bold text-slate-900 mt-1">0</div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100">
+        <div class="flex flex-col sm:flex-row gap-3 mb-5">
+          <input
+            id="searchInput"
+            type="text"
+            placeholder="按姓名或邮箱关键词搜索..."
+            class="flex-grow px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-slate-500"
+          />
+          <select
+            id="filterType"
+            class="px-4 py-2.5 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:border-slate-500"
+          >
+            <option value="ALL">全部 DISC 风格</option>
+            <option value="D">D 主导（掌控型）</option>
+            <option value="I">I 主导（影响型）</option>
+            <option value="S">S 主导（沉稳型）</option>
+            <option value="C">C 主导（严谨型）</option>
+          </select>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="border-b border-slate-200 text-xs text-slate-500 uppercase bg-slate-50">
+                <th class="py-3 px-4 rounded-tl-lg">姓名</th>
+                <th class="py-3 px-4">工作邮箱</th>
+                <th class="py-3 px-4">DISC 风格代码</th>
+                <th class="py-3 px-4">四维得分 (D / I / S / C)</th>
+                <th class="py-3 px-4">提交时间</th>
+                <th class="py-3 px-4 rounded-tr-lg text-right">操作</th>
+              </tr>
+            </thead>
+            <tbody id="leadsTableBody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+        <p id="emptyHint" class="text-center text-sm text-slate-400 py-8 hidden">暂无符合条件的测评线索记录</p>
+      </div>
+    </div>
+  </div>
+
+  <script define:vars={{ siteId: currentSite.id, domain: currentSite.domain }}>
+    let savedPassword = '';
+    let allLeads = [];
+
+    const loginBox = document.getElementById('loginBox');
+    const dashboardBox = document.getElementById('dashboardBox');
+    const passwordInput = document.getElementById('passwordInput');
+    const loginBtn = document.getElementById('loginBtn');
+    const loginMsg = document.getElementById('loginMsg');
+
+    function formatDate(isoStr) {
+      if (!isoStr) return '-';
+      return new Date(isoStr).toLocaleString('zh-CN', { hour12: false });
+    }
+
+    function updateStats(leads) {
+      const total = leads.length;
+      const counts = { D: 0, I: 0, S: 0, C: 0 };
+      leads.forEach((item) => {
+        const primary = String(item.profileCode || '').charAt(0).toUpperCase();
+        if (counts[primary] !== undefined) counts[primary] += 1;
+      });
+      document.getElementById('statTotal').textContent = String(total);
+      ['D', 'I', 'S', 'C'].forEach((k) => {
+        const pct = total > 0 ? Math.round((counts[k] / total) * 100) : 0;
+        document.getElementById(`stat${k}`).textContent = `${counts[k]} (${pct}%)`;
+      });
+    }
+
+    function renderTable() {
+      const keyword = document.getElementById('searchInput').value.trim().toLowerCase();
+      const typeFilter = document.getElementById('filterType').value;
+
+      const filtered = allLeads.filter((item) => {
+        const matchKw =
+          !keyword ||
+          String(item.name || '').toLowerCase().includes(keyword) ||
+          String(item.email || '').toLowerCase().includes(keyword);
+        const primary = String(item.profileCode || '').charAt(0).toUpperCase();
+        const matchType = typeFilter === 'ALL' || primary === typeFilter;
+        return matchKw && matchType;
+      });
+
+      const tbody = document.getElementById('leadsTableBody');
+      const emptyHint = document.getElementById('emptyHint');
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = '';
+        emptyHint.classList.remove('hidden');
+        return;
+      }
+      emptyHint.classList.add('hidden');
+
+      tbody.innerHTML = filtered.map((item) => {
+        const s = item.scores || {};
+        const code = String(item.profileCode || '-').toUpperCase();
+        return `
+          <tr class="hover:bg-slate-50/80 transition">
+            <td class="py-3.5 px-4 font-semibold text-slate-900">${item.name || '-'}</td>
+            <td class="py-3.5 px-4 text-slate-600 font-mono text-xs">${item.email || '-'}</td>
+            <td class="py-3.5 px-4">
+              <span class="inline-block px-2.5 py-0.5 rounded-md text-xs font-bold bg-slate-100 text-slate-900">
+                ${code}
+              </span>
+            </td>
+            <td class="py-3.5 px-4 text-xs font-mono text-slate-600">
+              D:${s.D ?? 0} / I:${s.I ?? 0} / S:${s.S ?? 0} / C:${s.C ?? 0}
+            </td>
+            <td class="py-3.5 px-4 text-xs text-slate-500">${formatDate(item.createdAt)}</td>
+            <td class="py-3.5 px-4 text-right">
+              <button type="button" data-del-id="${item.id}" class="text-xs text-red-600 hover:underline">
+                删除
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      tbody.querySelectorAll('[data-del-id]').forEach((btn) => {
+        btn.addEventListener('click', async (e) => {
+          const id = e.target.dataset.delId;
+          if (!confirm('确定要删除这条测试记录吗？删除后不可恢复。')) return;
+          const res = await fetch('/api/sales-admin', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ action: 'delete', siteId, password: savedPassword, id }),
+          });
+          const json = await res.json();
+          if (json.ok) {
+            allLeads = json.leads || [];
+            updateStats(allLeads);
+            renderTable();
+          }
+        });
+      });
+    }
+
+    async function fetchLeads(pwd) {
+      const res = await fetch('/api/sales-admin', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'list', siteId, password: pwd }),
+      });
+      const json = await res.json();
+      if (!json.ok) throw new Error(json.error || '密码错误或读取失败');
+      allLeads = json.leads || [];
+      updateStats(allLeads);
+      renderTable();
+    }
+
+    async function doLogin() {
+      const pwd = passwordInput.value.trim();
+      if (!pwd) return;
+      loginBtn.textContent = '验证中...';
+      loginMsg.classList.add('hidden');
+      try {
+        await fetchLeads(pwd);
+        savedPassword = pwd;
+        loginBox.classList.add('hidden');
+        dashboardBox.classList.remove('hidden');
+      } catch (err) {
+        loginBtn.textContent = '登录查看线索';
+        loginMsg.textContent = err.message;
+        loginMsg.classList.remove('hidden');
+      }
+    }
+
+    loginBtn.addEventListener('click', doLogin);
+    passwordInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') doLogin(); });
+
+    document.getElementById('refreshBtn').addEventListener('click', async () => {
+      const btn = document.getElementById('refreshBtn');
+      btn.textContent = '刷新中...';
+      await fetchLeads(savedPassword);
+      btn.textContent = '🔄 刷新最新数据';
+    });
+
+    document.getElementById('searchInput').addEventListener('input', renderTable);
+    document.getElementById('filterType').addEventListener('change', renderTable);
+
+    document.getElementById('exportCsvBtn').addEventListener('click', () => {
+      if (allLeads.length === 0) {
+        alert('当前暂无可导出的线索数据');
+        return;
+      }
+      const headers = ['来源站点', '姓名', '工作邮箱', 'DISC风格代码', 'D得分', 'I得分', 'S得分', 'C得分', '测评时间'];
+      const rows = allLeads.map((item) => {
+        const s = item.scores || {};
+        return [
+          `"${domain}"`,
+          `"${String(item.name || '').replace(/"/g, '""')}"`,
+          `"${String(item.email || '').replace(/"/g, '""')}"`,
+          `"${String(item.profileCode || '').toUpperCase()}"`,
+          s.D ?? 0,
+          s.I ?? 0,
+          s.S ?? 0,
+          s.C ?? 0,
+          `"${formatDate(item.createdAt)}"`,
+        ].join(',');
+      });
+
+      const csvContent = '\uFEFF' + [headers.join(','), ...rows].join('\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${domain}-disc-leads-${new Date().toISOString().slice(0, 10)}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    });
+  </script>
+</BaseLayout>
