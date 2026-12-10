@@ -1,0 +1,306 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { currentSite, getLangPrefix } from '../config/sites';
+import type { LangCode } from '../i18n/ui';
+import { ASSESSMENT_BUNDLES } from '../data/discAssessment';
+
+interface Props {
+  lang?: LangCode;
+}
+
+const { lang = currentSite.defaultLang } = Astro.props;
+const prefix = getLangPrefix(lang);
+const isSales = currentSite.id === 'salesmap';
+const bundle = ASSESSMENT_BUNDLES[lang] || ASSESSMENT_BUNDLES.en;
+const ui = bundle.ui;
+const questions = isSales ? bundle.salesQuestions : bundle.leadershipQuestions;
+const metaMap = isSales ? bundle.salesMeta : bundle.leadershipMeta;
+const playbookList = isSales ? bundle.salesPlaybook : bundle.leadershipPlaybook;
+
+const pageTitle = isSales ? ui.pageTitleSales : ui.pageTitleLead;
+---
+
+<BaseLayout title={pageTitle} lang={lang}>
+  <div class="max-w-3xl mx-auto">
+    <!-- 步骤 1：免邀请码，直接填写姓名与邮箱 -->
+    <section id="introStep" class="bg-white rounded-2xl p-8 md:p-10 shadow-sm border border-slate-100">
+      <div class="flex items-center justify-between gap-2 mb-4">
+        <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700">
+          {isSales ? ui.badgeSales : ui.badgeLead}
+        </span>
+        <a href="/qrcode" class="text-xs font-medium hover:underline" style={`color: ${currentSite.primaryColor}`}>
+          {ui.shareQr}
+        </a>
+      </div>
+
+      <h1 class="text-2xl md:text-3xl font-bold text-slate-900 mb-3">
+        {isSales ? ui.heroTitleSales : ui.heroTitleLead}
+      </h1>
+      <p class="text-slate-600 text-sm md:text-base mb-6 leading-relaxed">
+        {isSales ? ui.heroDescSales : ui.heroDescLead}
+      </p>
+
+      <div class="bg-slate-50 rounded-xl p-6 border border-slate-200/80 space-y-4">
+        <div class="grid md:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-sm font-semibold text-slate-700 mb-1">
+              {ui.nameLabel} <span class="text-red-500">*</span>
+            </label>
+            <input
+              id="userName"
+              type="text"
+              placeholder={ui.namePlaceholder}
+              class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-sm focus:outline-none focus:border-slate-500"
+            />
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-slate-700 mb-1">
+              {ui.emailLabel} <span class="text-red-500">*</span>
+            </label>
+            <input
+              id="userEmail"
+              type="email"
+              placeholder={ui.emailPlaceholder}
+              class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-sm focus:outline-none focus:border-slate-500"
+            />
+          </div>
+        </div>
+        <p id="introError" class="text-xs text-red-600 hidden"></p>
+        <button
+          id="startBtn"
+          type="button"
+          class="w-full py-3.5 rounded-xl text-white font-bold shadow-sm hover:opacity-95 transition"
+          style={`background-color: ${currentSite.primaryColor}`}
+        >
+          {ui.startBtn}
+        </button>
+      </div>
+    </section>
+
+    <!-- 步骤 2：16 题情景测评答题区 -->
+    <section id="quizStep" class="hidden space-y-6">
+      <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 sticky top-20 z-30">
+        <div class="flex justify-between text-xs font-semibold text-slate-600 mb-2">
+          <span>{ui.respondentLabel}<strong id="displayUserName"></strong></span>
+          <span id="progressLabel"></span>
+        </div>
+        <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+          <div id="progressBar" class="h-full transition-all duration-300" style={`width: 0%; background-color: ${currentSite.primaryColor}`}></div>
+        </div>
+      </div>
+
+      <div id="questionsList" class="space-y-5">
+        {questions.map((q, index) => (
+          <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100" data-q-card={q.id}>
+            <div class="text-xs font-bold mb-1" style={`color: ${currentSite.primaryColor}`}>
+              {ui.qIndexTpl.replace('{idx}', String(index + 1)).replace('{total}', String(questions.length))}
+            </div>
+            <h2 class="text-base md:text-lg font-bold text-slate-900 mb-4">{q.scenario}</h2>
+            <div class="space-y-2.5">
+              {q.options.map((opt) => (
+                <label class="flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 hover:border-slate-400 hover:bg-slate-50 cursor-pointer transition">
+                  <input
+                    type="radio"
+                    name={`q_${q.id}`}
+                    value={opt.type}
+                    data-qid={q.id}
+                    class="mt-1"
+                  />
+                  <span class="text-sm text-slate-700 leading-relaxed">{opt.text}</span>
+                </label>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 text-center">
+        <p id="quizError" class="text-xs text-red-600 mb-3 hidden"></p>
+        <button
+          id="submitQuizBtn"
+          type="button"
+          class="w-full md:w-auto px-10 py-3.5 rounded-xl text-white font-bold shadow hover:opacity-95 transition"
+          style={`background-color: ${currentSite.primaryColor}`}
+        >
+          {ui.submitBtn}
+        </button>
+      </div>
+    </section>
+
+    <!-- 步骤 3：个性化行为风格报告 -->
+    <section id="resultStep" class="hidden space-y-6">
+      <div class="bg-white rounded-2xl p-8 shadow-sm border border-slate-100">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <span class="px-3 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-800" id="resBadge"></span>
+          <span class="text-xs text-slate-400" id="resMeta"></span>
+        </div>
+
+        <h1 class="text-2xl md:text-3xl font-bold text-slate-900 mb-2">
+          {ui.dominantLabel}<span style={`color: ${currentSite.primaryColor}`} id="resTitle"></span>
+        </h1>
+        <p class="text-slate-600 text-sm md:text-base leading-relaxed mb-6" id="resSummary"></p>
+
+        <!-- 四维度得分条 (全大写 D / I / S / C) -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6" id="scoreBars"></div>
+
+        <div class="grid md:grid-cols-2 gap-6 pt-4 border-t border-slate-100">
+          <div class="bg-emerald-50/60 rounded-xl p-5 border border-emerald-100">
+            <h3 class="font-bold text-emerald-900 text-sm mb-3">
+              {isSales ? ui.advTitleSales : ui.advTitleLead}
+            </h3>
+            <ul id="resPriorities" class="space-y-2 text-sm text-emerald-900/90 list-disc pl-4"></ul>
+          </div>
+          <div class="bg-amber-50/60 rounded-xl p-5 border border-amber-100">
+            <h3 class="font-bold text-amber-900 text-sm mb-3">{ui.blindTitle}</h3>
+            <ul id="resBlindSpots" class="space-y-2 text-sm text-amber-900/90 list-disc pl-4"></ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- 四类对象应对作战地图 -->
+      <div class="bg-white rounded-2xl p-8 shadow-sm border border-slate-100">
+        <h2 class="text-xl font-bold text-slate-900 mb-2">
+          {isSales ? ui.playbookTitleSales : ui.playbookTitleLead}
+        </h2>
+        <p class="text-xs text-slate-500 mb-6">
+          {isSales ? ui.playbookSubSales : ui.playbookSubLead}
+        </p>
+        <div id="playbookGrid" class="grid md:grid-cols-2 gap-4"></div>
+      </div>
+
+      <div class="bg-slate-900 text-white rounded-2xl p-8 text-center">
+        <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-white/10 text-slate-200 mb-3">
+          {currentSite.name} · {ui.ctaBadge}
+        </span>
+        <h3 class="text-xl md:text-2xl font-bold mb-2">
+          {isSales ? ui.ctaTitleSales : ui.ctaTitleLead}
+        </h3>
+        <p class="text-sm text-slate-300 max-w-xl mx-auto mb-6">
+          {ui.ctaDesc}
+        </p>
+        <div class="flex flex-wrap justify-center gap-4">
+          <a
+            href={`${prefix}/articles`}
+            class="px-6 py-3 rounded-xl text-white font-bold text-sm transition hover:opacity-90"
+            style={`background-color: ${currentSite.primaryColor}`}
+          >
+            {ui.ctaExploreBtn}
+          </a>
+          <button
+            type="button"
+            onclick="window.location.reload()"
+            class="px-6 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-medium text-sm transition"
+          >
+            {ui.ctaRetakeBtn}
+          </button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script define:vars={{ siteId: currentSite.id, primaryColor: currentSite.primaryColor, isSales, lang, ui, META: metaMap, PLAYBOOK: playbookList }}>
+    const totalQuestions = 16;
+    const answers = {};
+    let userName = '';
+    let userEmail = '';
+
+    const introStep = document.getElementById('introStep');
+    const quizStep = document.getElementById('quizStep');
+    const resultStep = document.getElementById('resultStep');
+    const startBtn = document.getElementById('startBtn');
+    const introError = document.getElementById('introError');
+    const progressLabel = document.getElementById('progressLabel');
+
+    progressLabel.textContent = ui.progressTpl.replace('{done}', '0').replace('{total}', String(totalQuestions));
+
+    startBtn.addEventListener('click', () => {
+      userName = document.getElementById('userName').value.trim();
+      userEmail = document.getElementById('userEmail').value.trim();
+
+      if (!userName || !userEmail || !userEmail.includes('@')) {
+        introError.textContent = ui.introError;
+        introError.classList.remove('hidden');
+        return;
+      }
+      introError.classList.add('hidden');
+      document.getElementById('displayUserName').textContent = `${userName} (${userEmail})`;
+      introStep.classList.add('hidden');
+      quizStep.classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    document.querySelectorAll('input[type="radio"]').forEach((radio) => {
+      radio.addEventListener('change', (e) => {
+        const qid = Number(e.target.dataset.qid);
+        answers[qid] = e.target.value;
+        const count = Object.keys(answers).length;
+        progressLabel.textContent = ui.progressTpl.replace('{done}', String(count)).replace('{total}', String(totalQuestions));
+        document.getElementById('progressBar').style.width = `${Math.round((count / totalQuestions) * 100)}%`;
+      });
+    });
+
+    document.getElementById('submitQuizBtn').addEventListener('click', async () => {
+      const quizError = document.getElementById('quizError');
+      if (Object.keys(answers).length < totalQuestions) {
+        quizError.textContent = ui.quizErrorTpl.replace('{left}', String(totalQuestions - Object.keys(answers).length));
+        quizError.classList.remove('hidden');
+        return;
+      }
+      quizError.classList.add('hidden');
+
+      const scores = { D: 0, I: 0, S: 0, C: 0 };
+      Object.values(answers).forEach((t) => { scores[t] += 1; });
+
+      const sorted = ['D', 'I', 'S', 'C'].sort((a, b) => scores[b] - scores[a]);
+      const primary = sorted[0];
+      const second = sorted[1];
+      const hasSecond = (scores[primary] - scores[second] <= 2) && scores[second] >= 3;
+      const profileCode = hasSecond ? `${primary}${second}` : primary;
+      const meta = META[primary];
+
+      fetch('/api/sales-lead', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ siteId, lang, name: userName, email: userEmail, profileCode, scores }),
+      }).catch(() => {});
+
+      document.getElementById('resBadge').textContent = meta.badge;
+      document.getElementById('resMeta').textContent = ui.metaTpl
+        .replace('{name}', userName)
+        .replace('{email}', userEmail)
+        .replace('{code}', profileCode);
+      document.getElementById('resTitle').textContent = hasSecond
+        ? ui.hybridTpl.replace('{primary}', meta.name).replace('{second}', second)
+        : meta.name;
+      document.getElementById('resSummary').textContent = meta.summary;
+
+      document.getElementById('scoreBars').innerHTML = ['D', 'I', 'S', 'C'].map((k) => `
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+          <div class="flex justify-between text-xs font-bold text-slate-700 mb-1.5">
+            <span>${ui.typeLabels[k]}</span>
+            <span>${Math.round((scores[k] / totalQuestions) * 100)}%</span>
+          </div>
+          <div class="w-full bg-slate-200 h-2 rounded-full overflow-hidden">
+            <div class="h-full" style="width: ${Math.round((scores[k] / totalQuestions) * 100)}%; background-color: ${primaryColor}"></div>
+          </div>
+        </div>
+      `).join('');
+
+      document.getElementById('resPriorities').innerHTML = meta.priorities.map((p) => `<li>${p}</li>`).join('');
+      document.getElementById('resBlindSpots').innerHTML = meta.blindSpots.map((b) => `<li>${b}</li>`).join('');
+
+      const stratPrefix = isSales ? ui.stratPrefixSales : ui.stratPrefixLead;
+      document.getElementById('playbookGrid').innerHTML = PLAYBOOK.map((item) => `
+        <div class="p-5 rounded-xl border border-slate-200 bg-slate-50/60">
+          <div class="font-bold text-slate-900 text-sm mb-2">${item.label}</div>
+          <p class="text-xs text-slate-600 mb-2"><strong>${ui.cuePrefix}</strong>${item.cues}</p>
+          <p class="text-xs text-slate-800 bg-white p-2.5 rounded-lg border border-slate-200"><strong>${stratPrefix}</strong>${item.strategy}</p>
+        </div>
+      `).join('');
+
+      quizStep.classList.add('hidden');
+      resultStep.classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  </script>
+</BaseLayout>

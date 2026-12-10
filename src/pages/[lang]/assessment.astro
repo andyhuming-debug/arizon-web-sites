@@ -1,0 +1,15 @@
+---
+import AssessmentView from '../../components/AssessmentView.astro';
+import { currentSite } from '../../config/sites';
+import { LANGUAGES, type LangCode } from '../../i18n/ui';
+
+export function getStaticPaths() {
+  if (currentSite.id === 'huhuitech') return [];
+  return Object.keys(LANGUAGES)
+    .filter((code) => code !== currentSite.defaultLang)
+    .map((code) => ({ params: { lang: code } }));
+}
+
+const { lang } = Astro.params as { lang: LangCode };
+---
+<AssessmentView lang={lang} />
