@@ -13,11 +13,95 @@ interface Props {
 
 const { lang, article } = Astro.props;
 const t = UI_TEXT[lang];
+
+const gateCopy: Record<LangCode, {
+  freeBadge: string;
+  gateTitle: string;
+  gateDesc: string;
+  nameLabel: string;
+  namePh: string;
+  emailLabel: string;
+  emailPh: string;
+  industryLabel: string;
+  industryPh: string;
+  roleLabel: string;
+  rolePh: string;
+  unlockBtn: string;
+  errMsg: string;
+  unlockedBanner: string;
+}> = {
+  zh: {
+    freeBadge: '🎁 限时免费全量开放（您已免费解锁首篇实战工具）',
+    gateTitle: '填写基本信息，立即永久解锁本站全部顾问级实战工具库',
+    gateDesc: '您已免费阅读过一套完整实战工具。只需填写以下信息，即可立即解锁本文及本站全部工具手册、评估矩阵与话术模板（无需重复填写）。',
+    nameLabel: '您的姓名',
+    namePh: '例如：李明',
+    emailLabel: '工作邮箱',
+    emailPh: 'name@company.com',
+    industryLabel: '所属行业',
+    industryPh: '例如：智能制造 / 企业软件 / 医药医疗 / 金融',
+    roleLabel: '当前职位',
+    rolePh: '例如：销售总监 / HRD / 培训经理 / 总经理',
+    unlockBtn: '立即免费解锁完整内容 →',
+    errMsg: '请完整填写您的姓名、有效工作邮箱、所属行业与职位。',
+    unlockedBanner: '✅ 您已解锁本站全部实战工具库，欢迎随时查阅完整方法论与表单！',
+  },
+  en: {
+    freeBadge: '🎁 Complimentary Full Access (Your 1st Free Playbook)',
+    gateTitle: 'Unlock Full Access to All Executive Playbooks & Field Templates',
+    gateDesc: 'You have already viewed your complimentary playbook. Complete the quick profile below once to unlock this guide and all remaining toolkits across the site.',
+    nameLabel: 'Full Name',
+    namePh: 'e.g., Jordan Taylor',
+    emailLabel: 'Work Email',
+    emailPh: 'name@company.com',
+    industryLabel: 'Industry',
+    industryPh: 'e.g., Enterprise SaaS / Manufacturing / Healthcare',
+    roleLabel: 'Job Title / Role',
+    rolePh: 'e.g., VP of Sales / L&D Director / HRBP',
+    unlockBtn: 'Unlock Full Playbook Now →',
+    errMsg: 'Please complete your name, valid work email, industry, and job title.',
+    unlockedBanner: '✅ Full toolkit library unlocked! Enjoy unlimited access to all playbooks.',
+  },
+  fr: {
+    freeBadge: '🎁 Accès Gratuit Complet (Votre 1er Guide Offert)',
+    gateTitle: 'Débloquez l’Accès Complet à Tous Nos Guides Pratiques',
+    gateDesc: 'Vous avez déjà consulté votre premier guide offert. Renseignez ces informations une seule fois pour débloquer l’intégralité de la bibliothèque.',
+    nameLabel: 'Nom Complet',
+    namePh: 'ex. Camille Laurent',
+    emailLabel: 'E-mail Professionnel',
+    emailPh: 'nom@entreprise.com',
+    industryLabel: 'Secteur d’Activité',
+    industryPh: 'ex. Industrie / Logiciel B2B / Santé',
+    roleLabel: 'Fonction / Poste',
+    rolePh: 'ex. Directeur Commercial / DRH / Responsable Formation',
+    unlockBtn: 'Débloquer le Guide Complet →',
+    errMsg: 'Veuillez renseigner votre nom, e-mail valide, secteur et poste.',
+    unlockedBanner: '✅ Bibliothèque complète débloquée ! Bonne lecture.',
+  },
+  es: {
+    freeBadge: '🎁 Acceso Gratuito Completo (Tu 1.ª Guía de Cortesía)',
+    gateTitle: 'Desbloquea Acceso Completo a Todas las Guías y Plantillas',
+    gateDesc: 'Ya has consultado tu primera guía gratuita. Completa estos datos una sola vez para desbloquear este manual y toda la biblioteca.',
+    nameLabel: 'Nombre Completo',
+    namePh: 'ej. Carlos Mendoza',
+    emailLabel: 'Correo Corporativo',
+    emailPh: 'nombre@empresa.com',
+    industryLabel: 'Industria / Sector',
+    industryPh: 'ej. Manufactura / Software B2B / Salud',
+    roleLabel: 'Cargo / Puesto',
+    rolePh: 'ej. Director Comercial / Gerente de RR.HH. / L&D',
+    unlockBtn: 'Desbloquear Guía Completa →',
+    errMsg: 'Por favor completa tu nombre, correo válido, industria y cargo.',
+    unlockedBanner: '✅ ¡Biblioteca completa desbloqueada! Disfruta el acceso total.',
+  },
+};
+
+const gc = gateCopy[lang] || gateCopy.en;
 ---
 
 <BaseLayout title={article.title[lang]} description={article.summary[lang]} lang={lang}>
-  <div class="max-w-3xl mx-auto">
-    <div class="mb-6">
+  <div class="max-w-4xl mx-auto">
+    <div class="mb-6 flex items-center justify-between gap-4">
       <a
         href={buildLocalizedHref(lang, '/articles')}
         class="inline-flex items-center text-sm font-semibold hover:underline"
@@ -25,9 +109,13 @@ const t = UI_TEXT[lang];
       >
         {t.articles.back}
       </a>
+      <span class="text-xs text-slate-400 font-medium">{article.readTime[lang]}</span>
     </div>
 
-    <article class="bg-white rounded-2xl p-8 md:p-10 shadow-sm border border-slate-100">
+    <article class="bg-white rounded-2xl p-6 md:p-10 shadow-sm border border-slate-100 relative overflow-hidden">
+      <!-- 状态提示条（首篇免费 vs 已留资解锁） -->
+      <div id="accessStatusBanner" class="mb-5 px-4 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-semibold hidden"></div>
+
       <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 mb-4">
         {article.category[lang]}
       </span>
@@ -38,22 +126,48 @@ const t = UI_TEXT[lang];
         {article.summary[lang]}
       </p>
 
-      <div class="space-y-8">
-        {article.sections.map((sec) => (
-          <section class="space-y-4">
+      <!-- 第一部分（始终可见，作为深度预览或首篇全量内容） -->
+      <div id="articleBodyContainer" class="space-y-10">
+        {article.sections.map((sec, sIdx) => (
+          <section class={`space-y-4 ${sIdx > 0 ? 'gated-section' : ''}`}>
             <h2 class="text-xl font-bold text-slate-900">{sec.heading[lang]}</h2>
             <div class="space-y-3">
-              {sec.body[lang].map((para) => (
-                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/70 text-sm md:text-base text-slate-700 leading-relaxed">
+              {sec.paragraphs[lang].map((para) => (
+                <p class="text-sm md:text-base text-slate-700 leading-relaxed">
                   {para}
-                </div>
+                </p>
               ))}
             </div>
+
+            {sec.table && (
+              <div class="overflow-x-auto my-4 rounded-xl border border-slate-200">
+                <table class="w-full text-left border-collapse text-xs md:text-sm">
+                  <thead>
+                    <tr class="bg-slate-900 text-white">
+                      {sec.table.headers[lang].map((h) => (
+                        <th class="py-3 px-4 font-semibold">{h}</th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-200 bg-white">
+                    {sec.table.rows[lang].map((row) => (
+                      <tr class="hover:bg-slate-50">
+                        {row.map((cell, cIdx) => (
+                          <td class={`py-3 px-4 align-top leading-relaxed ${cIdx === 0 ? 'font-bold text-slate-900 whitespace-nowrap' : 'text-slate-700'}`}>
+                            {cell}
+                          </td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
 
             {sec.checklist && sec.checklist[lang] && (
               <div class="mt-4 p-5 rounded-xl bg-emerald-50/70 border border-emerald-200">
                 <div class="text-xs font-bold uppercase tracking-wider text-emerald-800 mb-3">
-                  {lang === 'zh' ? '✅ 实操自检清单' : lang === 'fr' ? '✅ Liste de Vérification' : lang === 'es' ? '✅ Lista de Verificación' : '✅ Actionable Verification Checklist'}
+                  {lang === 'zh' ? '✅ 落地执行与自检清单' : lang === 'fr' ? '✅ Liste de Vérification Terrain' : lang === 'es' ? '✅ Lista de Verificación' : '✅ Actionable Verification Checklist'}
                 </div>
                 <ul class="space-y-2 text-sm text-emerald-950 list-disc pl-5">
                   {sec.checklist[lang].map((item) => (
@@ -65,8 +179,130 @@ const t = UI_TEXT[lang];
           </section>
         ))}
       </div>
+
+      <!-- 渐进式留资门禁遮罩（仅在访问第 2 篇及以上且未留资时激活） -->
+      <div id="leadGateOverlay" class="hidden mt-6 pt-8 border-t-2 border-dashed border-slate-200">
+        <div class="bg-slate-50 rounded-2xl p-6 md:p-8 border border-slate-200 shadow-inner max-w-2xl mx-auto">
+          <div class="text-center mb-6">
+            <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-900 mb-2">
+              {currentSite.name} · VIP Toolkit Access
+            </span>
+            <h3 class="text-xl md:text-2xl font-bold text-slate-900 mb-2">{gc.gateTitle}</h3>
+            <p class="text-xs md:text-sm text-slate-600 leading-relaxed">{gc.gateDesc}</p>
+          </div>
+
+          <div class="grid md:grid-cols-2 gap-4 mb-4">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">{gc.nameLabel} *</label>
+              <input id="gateName" type="text" placeholder={gc.namePh} class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-sm focus:outline-none focus:border-slate-500" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">{gc.emailLabel} *</label>
+              <input id="gateEmail" type="email" placeholder={gc.emailPh} class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-sm focus:outline-none focus:border-slate-500" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">{gc.industryLabel} *</label>
+              <input id="gateIndustry" type="text" placeholder={gc.industryPh} class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-sm focus:outline-none focus:border-slate-500" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">{gc.roleLabel} *</label>
+              <input id="gateRole" type="text" placeholder={gc.rolePh} class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-sm focus:outline-none focus:border-slate-500" />
+            </div>
+          </div>
+
+          <p id="gateError" class="text-xs text-red-600 mb-3 hidden"></p>
+
+          <button
+            id="gateUnlockBtn"
+            type="button"
+            class="w-full py-3.5 rounded-xl text-white font-bold text-sm shadow hover:opacity-95 transition"
+            style={`background-color: ${currentSite.primaryColor}`}
+          >
+            {gc.unlockBtn}
+          </button>
+        </div>
+      </div>
     </article>
 
     <LeadCtaBox lang={lang} />
   </div>
+
+  <script define:vars={{ siteId: currentSite.id, slug: article.slug, lang, gc }}>
+    const UNLOCKED_KEY = `arizon_toolkit_unlocked_${siteId}`;
+    const FIRST_FREE_KEY = `arizon_first_free_slug_${siteId}`;
+
+    const isUnlocked = localStorage.getItem(UNLOCKED_KEY) === 'true';
+    let firstFreeSlug = localStorage.getItem(FIRST_FREE_KEY);
+
+    if (!firstFreeSlug) {
+      firstFreeSlug = slug;
+      localStorage.setItem(FIRST_FREE_KEY, slug);
+    }
+
+    const banner = document.getElementById('accessStatusBanner');
+    const gatedSections = document.querySelectorAll('.gated-section');
+    const gateOverlay = document.getElementById('leadGateOverlay');
+
+    if (isUnlocked) {
+      if (banner) {
+        banner.textContent = gc.unlockedBanner;
+        banner.className = 'mb-5 px-4 py-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold';
+      }
+    } else if (firstFreeSlug === slug) {
+      // 首篇全量免费开放
+      if (banner) {
+        banner.textContent = gc.freeBadge;
+        banner.className = 'mb-5 px-4 py-2.5 rounded-xl bg-sky-50 border border-sky-200 text-sky-800 text-xs font-semibold';
+      }
+    } else {
+      // 第二篇及以后：隐藏深度实操矩阵与清单，展示留资解锁门禁
+      gatedSections.forEach((sec) => sec.classList.add('hidden'));
+      if (gateOverlay) gateOverlay.classList.remove('hidden');
+    }
+
+    const unlockBtn = document.getElementById('gateUnlockBtn');
+    if (unlockBtn) {
+      unlockBtn.addEventListener('click', async () => {
+        const name = document.getElementById('gateName').value.trim();
+        const email = document.getElementById('gateEmail').value.trim();
+        const industry = document.getElementById('gateIndustry').value.trim();
+        const role = document.getElementById('gateRole').value.trim();
+        const errEl = document.getElementById('gateError');
+
+        if (!name || !email || !email.includes('@') || !industry || !role) {
+          errEl.textContent = gc.errMsg;
+          errEl.classList.remove('hidden');
+          return;
+        }
+        errEl.classList.add('hidden');
+        unlockBtn.textContent = '...';
+
+        try {
+          await fetch('/api/sales-lead', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              siteId,
+              lang,
+              name,
+              email,
+              industry,
+              role,
+              source: `toolkit_unlock:${slug}`,
+              profileCode: 'TOOLKIT',
+              scores: { D: 0, I: 0, S: 0, C: 0 },
+            }),
+          });
+        } catch (e) {}
+
+        localStorage.setItem(UNLOCKED_KEY, 'true');
+        gatedSections.forEach((sec) => sec.classList.remove('hidden'));
+        if (gateOverlay) gateOverlay.classList.add('hidden');
+        if (banner) {
+          banner.textContent = gc.unlockedBanner;
+          banner.className = 'mb-5 px-4 py-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold';
+        }
+      });
+    }
+  </script>
 </BaseLayout>

@@ -3,6 +3,9 @@ export const onRequestPost = async (context: any) => {
     const body = await context.request.json();
     const name = String(body.name || '').trim();
     const email = String(body.email || '').trim();
+    const industry = String(body.industry || '').trim();
+    const role = String(body.role || '').trim();
+    const source = String(body.source || 'assessment').trim();
     const profileCode = String(body.profileCode || '').trim().toUpperCase();
     const scores = body.scores || {};
     const siteId = String(body.siteId || context.env?.SITE_ID || 'salesmap').trim();
@@ -16,7 +19,6 @@ export const onRequestPost = async (context: any) => {
       );
     }
 
-    // 1. 写入 Cloudflare KV 潜客线索库
     const kv = context.env?.SALES_KV || context.env?.LEADS_KV || context.env?.HUHUI_KV;
     if (kv) {
       const storageKey = siteId === 'salesmap' ? 'sales_leads' : `leads_${siteId}`;
@@ -25,8 +27,11 @@ export const onRequestPost = async (context: any) => {
         id: String(Date.now()),
         siteId,
         lang,
+        source,
         name,
         email,
+        industry,
+        role,
         profileCode,
         scores,
         createdAt: new Date().toISOString(),
@@ -34,11 +39,10 @@ export const onRequestPost = async (context: any) => {
       await kv.put(storageKey, JSON.stringify(existing.slice(0, 1000)));
     }
 
-    // 2. 调用 Resend HTTP API 发送完整测评报告邮件
     let emailSent = false;
     let emailError = '';
     const resendKey = String(context.env?.RESEND_API_KEY || '').trim();
-    const fromEmail = String(context.env?.REPORT_FROM_EMAIL || 'Arizon Assessment <onboarding@resend.dev>').trim();
+    const fromEmail = String(context.env?.REPORT_FROM_EMAIL || 'Arizon Assessment <report@assessment.discthinking.com>').trim();
 
     if (resendKey && report) {
       const siteNames: Record<string, string> = {
@@ -93,44 +97,26 @@ export const onRequestPost = async (context: any) => {
             <h1 style="margin:0;font-size:22px;line-height:1.4;">${report.title}</h1>
             <p style="margin:8px 0 0;font-size:13px;color:#cbd5e1;">${report.badge} · ${name} (${profileCode})</p>
           </div>
-
           <div style="padding:28px 32px;">
             <p style="font-size:14px;line-height:1.7;color:#334155;margin-top:0;">${report.summary}</p>
-
             <table style="width:100%;border-collapse:collapse;margin:20px 0;background:#f8fafc;border-radius:10px;">
               <tr>
-                <td style="padding:12px;text-align:center;border-right:1px solid #e2e8f0;">
-                  <div style="font-size:12px;color:#64748b;font-weight:bold;">D</div>
-                  <div style="font-size:18px;font-weight:bold;color:#0f172a;">${pct(scores.D)}%</div>
-                </td>
-                <td style="padding:12px;text-align:center;border-right:1px solid #e2e8f0;">
-                  <div style="font-size:12px;color:#64748b;font-weight:bold;">I</div>
-                  <div style="font-size:18px;font-weight:bold;color:#0f172a;">${pct(scores.I)}%</div>
-                </td>
-                <td style="padding:12px;text-align:center;border-right:1px solid #e2e8f0;">
-                  <div style="font-size:12px;color:#64748b;font-weight:bold;">S</div>
-                  <div style="font-size:18px;font-weight:bold;color:#0f172a;">${pct(scores.S)}%</div>
-                </td>
-                <td style="padding:12px;text-align:center;">
-                  <div style="font-size:12px;color:#64748b;font-weight:bold;">C</div>
-                  <div style="font-size:18px;font-weight:bold;color:#0f172a;">${pct(scores.C)}%</div>
-                </td>
+                <td style="padding:12px;text-align:center;border-right:1px solid #e2e8f0;"><div style="font-size:12px;color:#64748b;font-weight:bold;">D</div><div style="font-size:18px;font-weight:bold;color:#0f172a;">${pct(scores.D)}%</div></td>
+                <td style="padding:12px;text-align:center;border-right:1px solid #e2e8f0;"><div style="font-size:12px;color:#64748b;font-weight:bold;">I</div><div style="font-size:18px;font-weight:bold;color:#0f172a;">${pct(scores.I)}%</div></td>
+                <td style="padding:12px;text-align:center;border-right:1px solid #e2e8f0;"><div style="font-size:12px;color:#64748b;font-weight:bold;">S</div><div style="font-size:18px;font-weight:bold;color:#0f172a;">${pct(scores.S)}%</div></td>
+                <td style="padding:12px;text-align:center;"><div style="font-size:12px;color:#64748b;font-weight:bold;">C</div><div style="font-size:18px;font-weight:bold;color:#0f172a;">${pct(scores.C)}%</div></td>
               </tr>
             </table>
-
             <div style="background:#ecfdf5;border:1px solid #a7f3d0;border-radius:10px;padding:16px;margin-bottom:16px;">
               <div style="font-weight:bold;font-size:14px;color:#065f46;margin-bottom:8px;">${report.advTitle}</div>
               <ul style="margin:0;padding-left:18px;font-size:13px;line-height:1.6;">${prioritiesHtml}</ul>
             </div>
-
             <div style="background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:16px;margin-bottom:24px;">
               <div style="font-weight:bold;font-size:14px;color:#92400e;margin-bottom:8px;">${report.blindTitle}</div>
               <ul style="margin:0;padding-left:18px;font-size:13px;line-height:1.6;">${blindSpotsHtml}</ul>
             </div>
-
             <h2 style="font-size:16px;color:#0f172a;margin-bottom:12px;">${report.playbookTitle}</h2>
             ${playbookHtml}
-
             <div style="margin-top:28px;padding-top:20px;border-top:1px solid #e2e8f0;text-align:center;">
               <a href="${siteUrl}/articles" style="display:inline-block;background:#0f172a;color:#ffffff;text-decoration:none;padding:12px 24px;border-radius:8px;font-size:13px;font-weight:bold;">
                 ${report.ctaExploreBtn || 'Explore Playbooks & Tools →'}
@@ -161,13 +147,10 @@ export const onRequestPost = async (context: any) => {
         if (mailRes.ok) {
           emailSent = true;
         } else {
-          const errText = await mailRes.text();
-          emailError = errText;
-          console.error('Resend API error:', errText);
+          emailError = await mailRes.text();
         }
       } catch (mailErr: any) {
         emailError = mailErr?.message || 'Email fetch error';
-        console.error('Email send exception:', mailErr);
       }
     }
 

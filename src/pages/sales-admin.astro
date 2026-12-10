@@ -1,62 +1,52 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { currentSite } from '../config/sites';
 ---
 
-<BaseLayout title="B2B 销售测评线索管理与导出后台" lang="zh">
-  <div class="max-w-5xl mx-auto">
-    <!-- 登录框 -->
+<BaseLayout title="潜客线索管理与 CSV 导出后台" lang="zh">
+  <div class="max-w-6xl mx-auto">
     <div id="loginBox" class="bg-white rounded-2xl p-8 shadow-sm border border-slate-100 max-w-md mx-auto">
-      <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-800 mb-3">
-        SalesMap 101 · 潜客线索中心
+      <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 mb-3">
+        {currentSite.name} · 潜客线索中心
       </span>
-      <h1 class="text-2xl font-bold text-slate-900 mb-2">销售测评线索管理后台</h1>
-      <p class="text-sm text-slate-500 mb-6">请输入管理密码，查看所有扫码完成 DISC 销售情景测评的客户名单并导出表格。</p>
+      <h1 class="text-2xl font-bold text-slate-900 mb-2">测评与工具解锁线索后台</h1>
+      <p class="text-sm text-slate-500 mb-6">请输入管理密码，查看所有完成 DISC 测评及解锁深度工具包的客户资料并导出 CSV。</p>
       <input
         id="passwordInput"
         type="password"
         placeholder="请输入后台管理密码"
-        class="w-full px-4 py-3 rounded-xl border border-slate-200 mb-4 focus:outline-none focus:border-amber-600"
+        class="w-full px-4 py-3 rounded-xl border border-slate-200 mb-4 focus:outline-none focus:border-slate-500"
       />
       <button
         id="loginBtn"
         type="button"
-        class="w-full py-3 rounded-xl bg-amber-700 text-white font-semibold hover:bg-amber-800 transition"
+        class="w-full py-3 rounded-xl text-white font-semibold hover:opacity-95 transition"
+        style={`background-color: ${currentSite.primaryColor}`}
       >
         登录查看线索
       </button>
       <p id="loginMsg" class="text-xs text-red-600 mt-3 hidden"></p>
     </div>
 
-    <!-- 线索看板与明细表 -->
     <div id="dashboardBox" class="hidden space-y-6">
-      <!-- 顶部操作栏 -->
       <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <h1 class="text-xl md:text-2xl font-bold text-slate-900">B2B 销售情景测评 · 已收集线索</h1>
-          <p class="text-xs text-slate-500 mt-1">来源入口：salesmap101.com/assessment（免邀请码扫码直测）</p>
+          <h1 class="text-xl md:text-2xl font-bold text-slate-900">{currentSite.name} · 潜客线索看板</h1>
+          <p class="text-xs text-slate-500 mt-1">涵盖：3 分钟 DISC 情景测评线索 + 实战工具库留资解锁线索</p>
         </div>
         <div class="flex flex-wrap gap-3">
-          <button
-            id="refreshBtn"
-            type="button"
-            class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition"
-          >
+          <button id="refreshBtn" type="button" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">
             🔄 刷新最新数据
           </button>
-          <button
-            id="exportCsvBtn"
-            type="button"
-            class="px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold shadow-sm transition"
-          >
+          <button id="exportCsvBtn" type="button" class="px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold shadow-sm transition">
             📥 导出 CSV 表格（Excel 打开）
           </button>
         </div>
       </div>
 
-      <!-- 风格分布统计卡片 (全大写 D / I / S / C) -->
       <div class="grid grid-cols-2 md:grid-cols-5 gap-4">
         <div class="bg-white p-5 rounded-2xl border border-slate-100 shadow-sm">
-          <div class="text-xs text-slate-500 font-medium">累计测评人数</div>
+          <div class="text-xs text-slate-500 font-medium">累计潜客总数</div>
           <div id="statTotal" class="text-2xl font-bold text-slate-900 mt-1">0</div>
         </div>
         <div class="bg-white p-5 rounded-2xl border border-slate-100 shadow-sm">
@@ -77,36 +67,32 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         </div>
       </div>
 
-      <!-- 搜索与筛选 -->
       <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100">
         <div class="flex flex-col sm:flex-row gap-3 mb-5">
           <input
             id="searchInput"
             type="text"
-            placeholder="按姓名或邮箱关键词搜索..."
-            class="flex-grow px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-amber-600"
+            placeholder="按姓名、邮箱、行业或职位搜索..."
+            class="flex-grow px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-slate-500"
           />
-          <select
-            id="filterType"
-            class="px-4 py-2.5 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:border-amber-600"
-          >
-            <option value="ALL">全部 DISC 风格</option>
-            <option value="D">D 主导（掌控结果型）</option>
-            <option value="I">I 主导（热情影响型）</option>
-            <option value="S">S 主导（诚意沉稳型）</option>
-            <option value="C">C 主导（质量严谨型）</option>
+          <select id="filterType" class="px-4 py-2.5 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:border-slate-500">
+            <option value="ALL">全部来源与风格</option>
+            <option value="D">D 主导（掌控型）</option>
+            <option value="I">I 主导（影响型）</option>
+            <option value="S">S 主导（沉稳型）</option>
+            <option value="C">C 主导（严谨型）</option>
+            <option value="TOOLKIT">工具库解锁留资</option>
           </select>
         </div>
 
-        <!-- 线索数据表 -->
         <div class="overflow-x-auto">
           <table class="w-full text-left border-collapse text-sm">
             <thead>
               <tr class="border-b border-slate-200 text-xs text-slate-500 uppercase bg-slate-50">
                 <th class="py-3 px-4 rounded-tl-lg">姓名</th>
                 <th class="py-3 px-4">工作邮箱</th>
-                <th class="py-3 px-4">DISC 风格代码</th>
-                <th class="py-3 px-4">四维得分 (D / I / S / C)</th>
+                <th class="py-3 px-4">行业 / 职位</th>
+                <th class="py-3 px-4">风格 / 来源</th>
                 <th class="py-3 px-4">提交时间</th>
                 <th class="py-3 px-4 rounded-tr-lg text-right">操作</th>
               </tr>
@@ -114,12 +100,12 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             <tbody id="leadsTableBody" class="divide-y divide-slate-100"></tbody>
           </table>
         </div>
-        <p id="emptyHint" class="text-center text-sm text-slate-400 py-8 hidden">暂无符合条件的测评线索记录</p>
+        <p id="emptyHint" class="text-center text-sm text-slate-400 py-8 hidden">暂无符合条件的线索记录</p>
       </div>
     </div>
   </div>
 
-  <script>
+  <script define:vars={{ siteId: currentSite.id, domain: currentSite.domain }}>
     let savedPassword = '';
     let allLeads = [];
 
@@ -131,20 +117,24 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
     function formatDate(isoStr) {
       if (!isoStr) return '-';
-      const d = new Date(isoStr);
-      return d.toLocaleString('zh-CN', { hour12: false });
+      return new Date(isoStr).toLocaleString('zh-CN', { hour12: false });
     }
 
     function updateStats(leads) {
       const total = leads.length;
       const counts = { D: 0, I: 0, S: 0, C: 0 };
+      let discTotal = 0;
       leads.forEach((item) => {
-        const primary = String(item.profileCode || '').charAt(0).toUpperCase();
-        if (counts[primary] !== undefined) counts[primary] += 1;
+        const code = String(item.profileCode || '').toUpperCase();
+        const primary = code.charAt(0);
+        if (counts[primary] !== undefined && code !== 'TOOLKIT') {
+          counts[primary] += 1;
+          discTotal += 1;
+        }
       });
       document.getElementById('statTotal').textContent = String(total);
       ['D', 'I', 'S', 'C'].forEach((k) => {
-        const pct = total > 0 ? Math.round((counts[k] / total) * 100) : 0;
+        const pct = discTotal > 0 ? Math.round((counts[k] / discTotal) * 100) : 0;
         document.getElementById(`stat${k}`).textContent = `${counts[k]} (${pct}%)`;
       });
     }
@@ -157,9 +147,14 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         const matchKw =
           !keyword ||
           String(item.name || '').toLowerCase().includes(keyword) ||
-          String(item.email || '').toLowerCase().includes(keyword);
-        const primary = String(item.profileCode || '').charAt(0).toUpperCase();
-        const matchType = typeFilter === 'ALL' || primary === typeFilter;
+          String(item.email || '').toLowerCase().includes(keyword) ||
+          String(item.industry || '').toLowerCase().includes(keyword) ||
+          String(item.role || '').toLowerCase().includes(keyword);
+        const code = String(item.profileCode || '').toUpperCase();
+        const matchType =
+          typeFilter === 'ALL' ||
+          (typeFilter === 'TOOLKIT' && code === 'TOOLKIT') ||
+          (typeFilter !== 'TOOLKIT' && code !== 'TOOLKIT' && code.startsWith(typeFilter));
         return matchKw && matchType;
       });
 
@@ -174,29 +169,21 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       emptyHint.classList.add('hidden');
 
       tbody.innerHTML = filtered.map((item) => {
-        const s = item.scores || {};
         const code = String(item.profileCode || '-').toUpperCase();
+        const indRole = [item.industry, item.role].filter(Boolean).join(' · ') || 'DISC 测评访客';
         return `
           <tr class="hover:bg-slate-50/80 transition">
             <td class="py-3.5 px-4 font-semibold text-slate-900">${item.name || '-'}</td>
             <td class="py-3.5 px-4 text-slate-600 font-mono text-xs">${item.email || '-'}</td>
+            <td class="py-3.5 px-4 text-xs text-slate-700">${indRole}</td>
             <td class="py-3.5 px-4">
-              <span class="inline-block px-2.5 py-0.5 rounded-md text-xs font-bold bg-amber-100 text-amber-900">
-                ${code}
+              <span class="inline-block px-2.5 py-0.5 rounded-md text-xs font-bold ${code === 'TOOLKIT' ? 'bg-sky-100 text-sky-900' : 'bg-amber-100 text-amber-900'}">
+                ${code === 'TOOLKIT' ? '工具包解锁' : code}
               </span>
-            </td>
-            <td class="py-3.5 px-4 text-xs font-mono text-slate-600">
-              D:${s.D ?? 0} / I:${s.I ?? 0} / S:${s.S ?? 0} / C:${s.C ?? 0}
             </td>
             <td class="py-3.5 px-4 text-xs text-slate-500">${formatDate(item.createdAt)}</td>
             <td class="py-3.5 px-4 text-right">
-              <button
-                type="button"
-                data-del-id="${item.id}"
-                class="text-xs text-red-600 hover:underline"
-              >
-                删除
-              </button>
+              <button type="button" data-del-id="${item.id}" class="text-xs text-red-600 hover:underline">删除</button>
             </td>
           </tr>
         `;
@@ -205,11 +192,11 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       tbody.querySelectorAll('[data-del-id]').forEach((btn) => {
         btn.addEventListener('click', async (e) => {
           const id = e.target.dataset.delId;
-          if (!confirm('确定要删除这条测试记录吗？删除后不可恢复。')) return;
+          if (!confirm('确定要删除这条记录吗？')) return;
           const res = await fetch('/api/sales-admin', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ action: 'delete', password: savedPassword, id }),
+            body: JSON.stringify({ action: 'delete', siteId, password: savedPassword, id }),
           });
           const json = await res.json();
           if (json.ok) {
@@ -225,12 +212,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       const res = await fetch('/api/sales-admin', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ action: 'list', password: pwd }),
+        body: JSON.stringify({ action: 'list', siteId, password: pwd }),
       });
       const json = await res.json();
-      if (!json.ok) {
-        throw new Error(json.error || '密码错误或读取失败');
-      }
+      if (!json.ok) throw new Error(json.error || '密码错误或读取失败');
       allLeads = json.leads || [];
       updateStats(allLeads);
       renderTable();
@@ -254,9 +239,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     }
 
     loginBtn.addEventListener('click', doLogin);
-    passwordInput.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') doLogin();
-    });
+    passwordInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') doLogin(); });
 
     document.getElementById('refreshBtn').addEventListener('click', async () => {
       const btn = document.getElementById('refreshBtn');
@@ -268,18 +251,21 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     document.getElementById('searchInput').addEventListener('input', renderTable);
     document.getElementById('filterType').addEventListener('change', renderTable);
 
-    // 导出带 UTF-8 BOM 的 CSV（防止 Excel 打开中文姓名乱码）
     document.getElementById('exportCsvBtn').addEventListener('click', () => {
       if (allLeads.length === 0) {
         alert('当前暂无可导出的线索数据');
         return;
       }
-      const headers = ['姓名', '工作邮箱', 'DISC风格代码', 'D得分', 'I得分', 'S得分', 'C得分', '测评时间'];
+      const headers = ['来源站点', '语种', '姓名', '工作邮箱', '所属行业', '职位', 'DISC风格或来源', 'D得分', 'I得分', 'S得分', 'C得分', '提交时间'];
       const rows = allLeads.map((item) => {
         const s = item.scores || {};
         return [
+          `"${domain}"`,
+          `"${item.lang || 'zh'}"`,
           `"${String(item.name || '').replace(/"/g, '""')}"`,
           `"${String(item.email || '').replace(/"/g, '""')}"`,
+          `"${String(item.industry || '').replace(/"/g, '""')}"`,
+          `"${String(item.role || '').replace(/"/g, '""')}"`,
           `"${String(item.profileCode || '').toUpperCase()}"`,
           s.D ?? 0,
           s.I ?? 0,
@@ -294,7 +280,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `salesmap101-disc-leads-${new Date().toISOString().slice(0, 10)}.csv`;
+      a.download = `${domain}-leads-${new Date().toISOString().slice(0, 10)}.csv`;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
