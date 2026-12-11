@@ -1,6 +1,172 @@
 {
   "salesmap": [
     {
+      "slug": "b2b-sales-d-type-dominant-buyer-budget-pushback-8752",
+      "category": {
+        "en": "DISC Sales Psychology",
+        "zh": "DISC销售心理学",
+        "fr": "Psychologie de vente DISC",
+        "es": "Psicología de ventas DISC"
+      },
+      "readTime": {
+        "en": "6 min read",
+        "zh": "阅读时间 6 分钟",
+        "fr": "6 min de lecture",
+        "es": "6 min de lectura"
+      },
+      "title": {
+        "en": "How should B2B sales handle the budget pushback and ROI challenge from D-type dominant buyers?",
+        "zh": "B2B 销售如何应对 D 型支配型买家在预算和投资回报率（ROI）上的严厉施压？",
+        "fr": "Comment les ventes B2B doivent-elles gérer la pression budgétaire et le défi du ROI des acheteurs de type D dominant ?",
+        "es": "¿Cómo deben las ventas B2B manejar la presión presupuestaria y el desafío de ROI de los compradores de tipo D dominante?"
+      },
+      "summary": {
+        "en": "D-type buyers demand speed and bottom-line ROI. Avoid long feature presentations; immediately anchor the conversation on risk mitigation, financial return speed, and executive control.",
+        "zh": "D 型买家看重速度与底线回报。切忌罗列长篇功能特性，应直接锁定风险控制、资金回报周期与高层掌控力来破局。",
+        "fr": "Les acheteurs de type D exigent rapidité et ROI net. Évitez les présentations de fonctionnalités et ancrez la discussion sur le contrôle des risques et le retour financier.",
+        "es": "Los compradores de tipo D exigen velocidad y ROI neto. Evite presentaciones largas y centre la discusión en el control de riesgos y el retorno financiero."
+      },
+      "sections": [
+        {
+          "heading": {
+            "en": "Psychological Diagnosis of D-Type Pushback and Immediate Strategy",
+            "zh": "D 型买家施压背后的心理诊断与破局策略",
+            "fr": "Diagnostic psychologique de la pression des acheteurs de type D et stratégie immédiate",
+            "es": "Diagnóstico psicológico de la presión de los compradores de tipo D y estrategia inmediata"
+          },
+          "diagram": {
+            "en": "flowchart LR\nA[D-Type Pressure] --> B[Anchor ROI First] --> C[Secure Executive Buy-in]",
+            "zh": "flowchart LR\nA[D型施压] --> B[锁定ROI回报] --> C[赢得高层拍板]",
+            "fr": "flowchart LR\nA[Pression Type D] --> B[Ancrer le ROI] --> C[Validation Exécutive]",
+            "es": "flowchart LR\nA[Presión Tipo D] --> B[Anclar el ROI] --> C[Aprobación Ejecutiva]"
+          },
+          "paragraphs": {
+            "en": [
+              "D-type dominant buyers are results-oriented, impatient with details, and obsessed with bottom-line business metrics. When they push back on budget, they are testing your commercial spine and financial acumen.",
+              "As an enterprise consultant, your countermeasure must shift from product features to executive business outcomes, demonstrating how your solution accelerates cash flow and reduces operational friction."
+            ],
+            "zh": [
+              "D 型支配型买家以结果为导向，对细节缺乏耐心，极度关注底线商业指标。当他们在预算上施压时，其实是在测试你的商业骨气与财务敏锐度。",
+              "作为企业顾问，你的应对策略必须从产品功能转向高层商业成果，展示你的方案如何加速现金流并减少运营摩擦。"
+            ],
+            "fr": [
+              "Les acheteurs de type D sont orientés vers les résultats et obsédés par les indicateurs financiers. Lorsqu'ils font pression sur le budget, ils testent votre sens commercial.",
+              "En tant que consultant, votre contre-mesure doit passer des fonctionnalités produit aux résultats commerciaux pour démontrer l'accélération du flux de trésorerie."
+            ],
+            "es": [
+              "Los compradores de tipo D están orientados a resultados y obsesionados con las métricas financieras. Cuando presionan el presupuesto, prueban su perspicacia comercial.",
+              "Como consultor, su contramedida debe pasar de las características del producto a los resultados comerciales demostrando la aceleración del flujo de caja."
+            ]
+          },
+          "scriptComparison": {
+            "wrong": {
+              "en": "Director, our software has many advanced modules, so the price is very fair and competitive in the market.",
+              "zh": "总监，我们的软件有很多高级模块，所以价格非常合理，在市场上很有竞争力。",
+              "fr": "Directeur, notre logiciel a de nombreux modules avancés, donc le prix est très compétitif.",
+              "es": "Director, nuestro software tiene muchos módulos avanzados, por lo que el precio es competitivo."
+            },
+            "right": {
+              "en": "Director, cutting this cost means delaying your Q3 expansion. This project cuts operational overhead by 18% within six months, funding itself.",
+              "zh": "总监，削减这笔费用意味着推迟您第三季度的扩张。本项目在六个月内可降低 18% 的运营成本，实现自我造血。",
+              "fr": "Directeur, couper ce budget retarde votre expansion. Ce projet réduit les coûts opérationnels de 18% en six mois.",
+              "es": "Director, recortar este presupuesto retrasa su expansión. Este proyecto reduce los costos operativos un 18% en seis meses."
+            }
+          },
+          "checklist": {
+            "en": [
+              "Lead with financial metrics and ROI within the first 60 seconds.",
+              "Never argue about features; focus exclusively on risk and speed.",
+              "Provide executive summaries suited for rapid decision-making."
+            ],
+            "zh": [
+              "在头 60 秒内直接切入财务指标与 ROI。",
+              "绝不纠缠于产品功能细节，聚焦风险与推进速度。",
+              "提供适合快速拍板的高管摘要方案。"
+            ],
+            "fr": [
+              "Présenter les indicateurs financiers et le ROI dès les 60 premières secondes.",
+              "Ne jamais débattre des fonctionnalités; se concentrer sur les risques.",
+              "Fournir des résumés exécutifs pour une prise de décision rapide."
+            ],
+            "es": [
+              "Presentar métricas financieras y ROI en los primeros 60 segundos.",
+              "Nunca debatir sobre funciones; centrarse en riesgos y velocidad.",
+              "Proporcionar resúmenes ejecutivos para una toma de decisiones rápida."
+            ]
+          }
+        },
+        {
+          "heading": {
+            "en": "Executing Executive Negotiation and Closing the D-Type Buyer",
+            "zh": "执行高管级谈判并最终敲定 D 型买家",
+            "fr": "Exécution de la négociation exécutive et conclusion avec l'acheteur de type D",
+            "es": "Ejecución de la negociación ejecutiva y cierre con el comprador de tipo D"
+          },
+          "diagram": {
+            "en": "flowchart LR\nA[Control Frame] --> B[Assertive Options] --> C[Close Contract]",
+            "zh": "flowchart LR\nA[掌控框架] --> B[果断二选一] --> C[签署合同]",
+            "fr": "flowchart LR\nA[Contrôler le Cadre] --> B[Options Affirmées] --> C[Clore le Contrat]",
+            "es": "flowchart LR\nA[Controlar el Marco] --> B[Opciones Asertivas] --> C[Cerrar el Contrato]"
+          },
+          "paragraphs": {
+            "en": [
+              "D-type buyers respect confidence, decisiveness, and peer-level professionalism. If you show hesitation or compliance, they will dominate and crush your margins.",
+              "Structure the final negotiation with clear trade-offs, giving them the feeling of ultimate control while steering them directly to your desired commercial outcome."
+            ],
+            "zh": [
+              "D 型买家尊重自信、果断和同级别的高度专业性。如果你表现出犹豫或顺从，他们会彻底压制并剥夺你的利润空间。",
+              "在最终谈判中构建清晰的权衡机制，让他们感受到掌控全局的同时，被引导至你所期望的商业结果。"
+            ],
+            "fr": [
+              "Les acheteurs de type D respectent la confiance et le professionnalisme. Si vous montrez de l'hésitation, ils domineront et écraseront vos marges.",
+              "Structurez la négociation finale avec des compromis clairs pour leur donner un sentiment de contrôle."
+            ],
+            "es": [
+              "Los compradores de tipo D respetan la confianza y el profesionalismo. Si muestra vacilación, dominarán y aplastarán sus márgenes.",
+              "Estructure la negociación final con compensaciones claras para darles sensación de control."
+            ]
+          },
+          "scriptComparison": {
+            "wrong": {
+              "en": "Let me check with my manager if we can offer you a bigger discount.",
+              "zh": "我需要回去向经理申请一下，看能不能给您更多折扣。",
+              "fr": "Laissez-moi vérifier avec mon manager si nous pouvons offrir une plus grande remise.",
+              "es": "Déjeme consultar con mi gerente si podemos ofrecerle un descuento mayor."
+            },
+            "right": {
+              "en": "We can secure this enterprise tier today, provided we finalize the implementation schedule by Friday to meet your Q3 deadline.",
+              "zh": "我们今天就可以敲定这个企业级方案，前提是在周五前确认实施排期，以确保满足您第三季度的截止日期。",
+              "fr": "Nous pouvons valider ce niveau entreprise aujourd'hui, à condition de finaliser le calendrier vendredi.",
+              "es": "Podemos asegurar este nivel empresarial hoy, siempre que finalicemos el cronograma el viernes."
+            }
+          },
+          "checklist": {
+            "en": [
+              "Maintain peer-level body language and tone of voice.",
+              "Offer bounded choices instead of open-ended negotiations.",
+              "Tie concessions strictly to timeline and commitment acceleration."
+            ],
+            "zh": [
+              "保持平等的肢体语言与坚定的语调。",
+              "提供限定范围的选择题，而非开放式谈判。",
+              "将任何让步严格绑定到时间节点与签约加速上。"
+            ],
+            "fr": [
+              "Maintenir un langage corporel et un ton de voix de pairs.",
+              "Offrir des choix limités au lieu de négociations ouvertes.",
+              "Lier strictement les concessions au calendrier."
+            ],
+            "es": [
+              "Mantener lenguaje corporal y tono de voz de pares.",
+              "Ofrecer opciones limitadas en lugar de negociaciones abiertas.",
+              "Vincular estrictamente las concesiones al cronograma."
+            ]
+          }
+        }
+      ],
+      "publishedAt": "2026-12-11"
+    },
+    {
       "slug": "b2b-sales-dealing-with-i-type-influential-buyers-chasing-shiny-objects-3547",
       "category": {
         "en": "B2B Sales Psychology",
@@ -219,6 +385,172 @@
   ],
   "tm": [
     {
+      "slug": "how-to-design-cross-departmental-disc-workshop-8458",
+      "category": {
+        "en": "L&D Strategy",
+        "zh": "学习与发展战略",
+        "fr": "Stratégie L&D",
+        "es": "Estrategia L&D"
+      },
+      "readTime": {
+        "en": "5 min read",
+        "zh": "阅读时间 5 分钟",
+        "fr": "5 min de lecture",
+        "es": "5 min de lectura"
+      },
+      "title": {
+        "en": "How to design a 3-hour cross-departmental DISC communication workshop to resolve friction between sales and R&D teams?",
+        "zh": "如何设计一场 3 小时的跨部门 DISC 沟通工作坊，化解销售与研发团队的摩擦？",
+        "fr": "Comment concevoir un atelier de communication DISC inter-départemental de 3 heures ?",
+        "es": "¿Cómo diseñar un taller de comunicación DISC interdepartamental de 3 horas?"
+      },
+      "summary": {
+        "en": "To resolve friction between sales and R&D, design a 3-hour DISC workshop that maps behavioral traits to business KPIs, replacing finger-pointing with objective collaboration frameworks.",
+        "zh": "化解销售与研发摩擦的核心在于设计 3 小时 DISC 工作坊，将行为特征与业务 KPI 挂钩，用客观协作框架取代互相指责。",
+        "fr": "Pour résoudre les frictions entre ventes et R&D, concevez un atelier DISC de 3 heures alignant les comportements sur les KPI.",
+        "es": "Para resolver fricciones entre ventas e I+D, diseñe un taller DISC de 3 horas alineando comportamientos con los KPI de negocio."
+      },
+      "sections": [
+        {
+          "heading": {
+            "en": "Diagnosing Behavioral Friction and Setting Workshop Objectives",
+            "zh": "诊断行为摩擦与设定工作坊目标",
+            "fr": "Diagnostic des frictions et objectifs de l'atelier",
+            "es": "Diagnóstico de fricciones y objetivos del taller"
+          },
+          "diagram": {
+            "en": "flowchart LR\nA[Friction Point] --> B[DISC Profile] --> C[Value Translation]",
+            "zh": "flowchart LR\nA[痛点识别] --> B[DISC测评] --> C[价值转化]",
+            "fr": "flowchart LR\nA[Point de friction] --> B[Profil DISC] --> C[Traduction de valeur]",
+            "es": "flowchart LR\nA[Punto de fricción] --> B[Perfil DISC] --> C[Traducción de valor]"
+          },
+          "paragraphs": {
+            "en": [
+              "Sales teams are typically high I and D, prioritizing speed, revenue, and aggressive closing. R&D teams are often high C and S, prioritizing accuracy, stability, and meticulous planning.",
+              "When these two distinct profiles collide without a shared language, communication breaks down into mutual blame. The workshop must bridge this gap by establishing DISC as a neutral operational vocabulary rather than a personality label."
+            ],
+            "zh": [
+              "销售团队通常偏向高 D 和高 I，追求速度、业绩与激进的推进；研发团队则偏向高 C 和高 S，注重准确性、系统稳定与严密规划。",
+              "当这两种截然不同的风格在没有共同语言的情况下碰撞时，沟通就会演变成互相指责。工作坊必须搭建桥梁，将 DISC 确立为中立的运营词汇，而非贴上固定的性格标签。"
+            ],
+            "fr": [
+              "Les équipes commerciales sont souvent orientées I et D, privilégiant la vitesse. Les équipes R&D privilégient C et S.",
+              "Sans langage commun, la communication échoue. L'atelier utilise le DISC comme vocabulaire opérationnel neutre."
+            ],
+            "es": [
+              "Los equipos de ventas suelen ser de alta I y D, priorizando la velocidad. Los equipos de I+D son de alta C y S.",
+              "Sin un lenguaje común, la comunicación fracasa. El taller establece el DISC como un vocabulario neutral."
+            ]
+          },
+          "scriptComparison": {
+            "wrong": {
+              "en": "Sales says: R&D is too slow and unresponsive to market changes. R&D says: Sales makes unrealistic promises just to close deals.",
+              "zh": "销售说：研发部门反应太慢，完全不顾市场变化。研发说：销售为了业绩瞎承诺，留下一堆烂摊子。",
+              "fr": "Ventes : La R&D est trop lente. R&D : Les ventes font des promesses irréalistes.",
+              "es": "Ventas: I+D es muy lento. I+D: Ventas hace promesas poco realistas."
+            },
+            "right": {
+              "en": "Facilitator guides them: Let us map how high D urgency clashes with high C precision, and build a standardized handoff protocol.",
+              "zh": "引导师引导：让我们来看看高 D 的急迫感如何与高 C 的严谨度产生冲突，并共同制定一套标准化的交接协议。",
+              "fr": "Facilitateur : Analysons le conflit entre l'urgence D et la précision C pour créer un protocole.",
+              "es": "Facilitador: Analicemos el choque entre la urgencia D y la precisión C para crear un protocolo."
+            }
+          },
+          "checklist": {
+            "en": [
+              "Pre-work DISC assessment completed by all participants",
+              "Pre-identified cross-departmental friction points documented",
+              "Leadership sponsorship secured to enforce post-workshop agreements"
+            ],
+            "zh": [
+              "所有参会者已完成前置的 DISC 测评",
+              "提前调研并文档化跨部门核心摩擦痛点",
+              "获得管理层背书以确保工作坊协议得到后续执行"
+            ],
+            "fr": [
+              "Évaluation DISC préalable complétée par tous",
+              "Points de friction inter-départementaux documentés",
+              "Soutien du leadership obtenu"
+            ],
+            "es": [
+              "Evaluación DISC previa completada por todos",
+              "Puntos de fricción interdepartamentales documentados",
+              "Apoyo del liderazgo asegurado"
+            ]
+          }
+        },
+        {
+          "heading": {
+            "en": "Execution Blueprint and 90-Day Behavioral Habit Building",
+            "zh": "执行蓝图与 90 天行为习惯固化",
+            "fr": "Plan d'exécution et ancrage comportemental sur 90 jours",
+            "es": "Plan de ejecución y anclaje de hábitos a 90 días"
+          },
+          "diagram": {
+            "en": "flowchart LR\nA[Workshop 3h] --> B[Action Commitments] --> C[90-Day Tracking]",
+            "zh": "flowchart LR\nA[3小时工作坊] --> B[行动承诺] --> C[90天行为追踪]",
+            "fr": "flowchart LR\nA[Atelier 3h] --> B[Engagements] --> C[Suivi 90 jours]",
+            "es": "flowchart LR\nRuta LR\nA[Taller 3h] --> B[Compromisos] --> C[Seguimiento 90 días]"
+          },
+          "paragraphs": {
+            "en": [
+              "During the final hour of the workshop, cross-functional pairs must co-create a 'Stop, Start, Continue' charter based on their DISC profiles. For instance, high I profiles commit to providing written specs to high C colleagues.",
+              "To prevent the workshop from fading into enthusiasm without action, implement a 90-day cadence with monthly check-ins led by internal champions."
+            ],
+            "zh": [
+              "在工作坊的最后阶段，跨部门搭档必须基于各自的 DISC 风格，共创一份“停止、开始、继续”的行为契约。例如，高 I 风格承诺向高 C 同事提供书面规格说明。",
+              "为防止工作坊出现“课堂很激动、回去一动不开动”的现象，必须建立为期 90 天的追踪节奏，由内部促动师进行月度复盘。"
+            ],
+            "fr": [
+              "Durant la dernière heure, les duos créent une charte basée sur leur profil DISC.",
+              "Pour éviter l'oubli, instaurez un suivi de 90 jours avec des points mensuels."
+            ],
+            "es": [
+              "Durante la última hora, las parejas crean una carta basada en su perfil DISC.",
+              "Para evitar que se olvide, implemente un seguimiento de 90 días con revisiones mensuales."
+            ]
+          },
+          "scriptComparison": {
+            "wrong": {
+              "en": "Trainer says: Remember to respect each other's DISC styles starting tomorrow!",
+              "zh": "培训师说：大家从明天开始一定要记住互相尊重对方的 DISC 风格哦！",
+              "fr": "Formateur : Souvenez-vous de respecter les styles DISC dès demain !",
+              "es": "Entrenador: ¡Recuerden respetar los estilos DISC a partir de mañana!"
+            },
+            "right": {
+              "en": "Trainer says: Every Tuesday sync meeting, high I sales reps will use the 3-point bullet template for high C engineers.",
+              "zh": "培训师说：在每周二的同步会上，高 I 销售代表必须使用针对高 C 工程师的 3 点要点模板进行汇报。",
+              "fr": "Formateur : Lors de chaque réunion du mardi, les commerciaux utiliseront le modèle à 3 points.",
+              "es": "Entrenador: En cada reunión de los martes, los comerciales usarán la plantilla de 3 puntos."
+            }
+          },
+          "checklist": {
+            "en": [
+              "Shared communication templates created and integrated into CRM/Jira",
+              "Monthly 30-60-90 day review meetings scheduled in calendars",
+              "Manager feedback loop established for behavioral adherence"
+            ],
+            "zh": [
+              "制定共享沟通模板并嵌入 CRM 或 Jira 系统",
+              "在日历中锁定 30-60-90 天的月度复盘会议",
+              "建立针对行为合规性的管理者反馈机制"
+            ],
+            "fr": [
+              "Modèles de communication partagés créés et intégrés",
+              "Réunions de suivi à 30-60-90 jours planifiées",
+              "Boucle de rétroaction managériale établie"
+            ],
+            "es": [
+              "Plantillas de comunicación compartidas creadas e integradas",
+              "Reuniones de seguimiento a 30-60-90 días programadas",
+              "Bucle de retroalimentación gerencial establecido"
+            ]
+          }
+        }
+      ],
+      "publishedAt": "2026-12-11"
+    },
+    {
       "slug": "how-to-use-tna-when-sales-director-wants-motivation-class-2984",
       "category": {
         "en": "Training Needs Analysis",
@@ -420,6 +752,172 @@
     }
   ],
   "chinahrd": [
+    {
+      "slug": "hrd-disc-action-learning-team-alignment-8772",
+      "category": {
+        "en": "HR Strategy & Executive Alignment",
+        "zh": "人力资源战略与高管对齐",
+        "fr": "Stratégie RH et Alignement Exécutif",
+        "es": "Estrategia de RRHH y Alineación Ejecutiva"
+      },
+      "readTime": {
+        "en": "6 min read",
+        "zh": "阅读时间 6 分钟",
+        "fr": "6 min de lecture",
+        "es": "6 min de lectura"
+      },
+      "title": {
+        "en": "How can an HRD use action learning and DISC styling to diagnose and resolve cross-departmental friction during rapid corporate expansion?",
+        "zh": "企业快速扩张期跨部门推诿严重，HRD 如何利用行动学习与 DISC 模型诊断高管团队的协作盲区？",
+        "fr": "Comment un DRH peut-il utiliser l'apprentissage par l'action et le DISC pour diagnostiquer les frictions interdépartementales ?",
+        "es": "¿Cómo puede un DRH utilizar el aprendizaje activo y el modelo DISC para diagnosticar fricciones interdepartamentales?"
+      },
+      "summary": {
+        "en": "HRDs can resolve cross-departmental friction by mapping executive behaviors using DISC and deploying action learning to bridge silos.",
+        "zh": "HRD 可通过应用 DISC 模型识别高管行为风格，并借助行动学习训战结合项目，打破部门墙，实现跨团队战略对齐。",
+        "fr": "Les DRH peuvent résoudre les frictions interdépartementales en cartographiant les comportements avec le DISC.",
+        "es": "Los DRH pueden resolver las fricciones interdepartamentales mapeando los comportamientos ejecutivos con DISC."
+      },
+      "sections": [
+        {
+          "heading": {
+            "en": "Diagnosing Cross-Departmental Silos Using Executive DISC Behavioral Mapping",
+            "zh": "运用高管 DISC 行为风格图谱诊断跨部门组织内耗与协作盲区",
+            "fr": "Diagnostic des silos interdépartementaux à l'aide de la cartographie comportementale DISC",
+            "es": "Diagnóstico de silos interdepartamentales mediante el mapeo de comportamiento DISC"
+          },
+          "diagram": {
+            "en": "flowchart LR\nA[Silo Symptoms] --> B[DISC Behavior Mapping] --> C[Action Learning Alignment]",
+            "zh": "flowchart LR\nA[内耗症状识别] --> B[高管DISC风格映射] --> C[行动学习训战破局]",
+            "fr": "flowchart LR\nA[Symptômes de silo] --> B[Cartographie DISC] --> C[Alignement par l'action]",
+            "es": "flowchart LR\nA[Síntomas de silo] --> B[Mapeo DISC] --> C[Alineación de aprendizaje]"
+          },
+          "paragraphs": {
+            "en": [
+              "During rapid expansion, business leaders often retreat into functional silos, blaming other departments for delayed execution. As an HRD, diagnosing the root cause requires looking beyond surface-level politics into individual executive behavioral patterns through DISC profiling.",
+              "High-D executives focus purely on bottom-line results and may steamroll collaborative efforts, while high-S leaders prioritize stability and resist fast-paced changes introduced by high-I innovators. Recognizing these dynamics allows the HRD to design precise executive alignment interventions."
+            ],
+            "zh": [
+              "在企业快速扩张期，业务负责人往往退守于职能部门墙内，互相指责执行延误。作为 HRD，诊断根本原因需要透过表面政治斗争，深入分析高管个体的 DISC 行为风格偏好。",
+              "高 D 风格高管追求极致结果并倾向于强推意见，而高 S 风格高管则注重稳定性并抗拒高 I 创新者带来的急剧变革。识别这些行为特征能让 HRD 精准设计高管对齐干预方案。"
+            ],
+            "fr": [
+              "Pendant une expansion rapide, les dirigeants se replient souvent dans des silos fonctionnels.",
+              "Comprendre les profils DISC aide le DRH à identifier les angles morts de la collaboration."
+            ],
+            "es": [
+              "Durante la expansión rápida, los líderes se refugian en silos funcionales.",
+              "Comprender los perfiles DISC ayuda al DRH a identificar los puntos ciegos de colaboración."
+            ]
+          },
+          "scriptComparison": {
+            "wrong": {
+              "en": "You guys just need to talk to each other more often and stop arguing in meetings.",
+              "zh": "你们大家平时多开开会沟通一下，别在会议上总吵架就行了。",
+              "fr": "Vous devez juste vous parler plus souvent.",
+              "es": "Ustedes solo necesitan hablar más a menudo."
+            },
+            "right": {
+              "en": "Let's analyze how our high-D drive for speed and high-S preference for stability created this friction, and use our action learning framework to realign.",
+              "zh": "我们来剖析一下高 D 的效率导向与高 S 的求稳偏好是如何引发冲突的，并通过行动学习框架重新对齐目标。",
+              "fr": "Analysons comment notre dynamisme de type D et notre préférence pour la stabilité de type S créent ces frictions.",
+              "es": "Analicemos cómo nuestro impulso tipo D y la preferencia por la estabilidad tipo S generan esta fricción."
+            }
+          },
+          "checklist": {
+            "en": [
+              "Map all executive team members using official DISC behavioral assessments.",
+              "Identify structural points of friction between high-D/high-I and high-S/high-C leaders.",
+              "Establish an executive alignment charter focusing on shared KPIs rather than departmental metrics."
+            ],
+            "zh": [
+              "使用官方 DISC 行为风格评估对所有高管团队成员进行画像分析。",
+              "识别高 D/高 I 与高 S/高 C 领导者之间的结构性冲突盲区。",
+              "建立聚焦于共享 KPI 而非部门指标的高管对齐宪章。"
+            ],
+            "fr": [
+              "Cartographier tous les membres de l'équipe exécutive à l'aide des évaluations DISC.",
+              "Identifier les points de friction structurelle entre les dirigeants.",
+              "Établir une charte d'alignement exécutif axée sur des KPI partagés."
+            ],
+            "es": [
+              "Mapear a todos los miembros del equipo ejecutivo utilizando evaluaciones DISC.",
+              "Identificar puntos de fricción estructural entre los líderes.",
+              "Establecer una carta de alineación ejecutiva centrada en KPI compartidos."
+            ]
+          }
+        },
+        {
+          "heading": {
+            "en": "Designing 90-Day Action Learning Interventions for Executive Team Alignment",
+            "zh": "设计 90 天行动学习训战结合项目：推动高管团队从对立走向深度对齐",
+            "fr": "Conception d'interventions d'apprentissage par l'action de 90 jours pour l'alignement exécutif",
+            "es": "Diseño de intervenciones de aprendizaje activo de 90 días para la alineación ejecutiva"
+          },
+          "diagram": {
+            "en": "flowchart LR\nA[Real Business Challenge] --> B[Cross-Functional Action Learning] --> C[Executive Calibration & Ownership]",
+            "zh": "flowchart LR\nA[真实业务痛点课题] --> B[跨职能行动学习训战] --> C[高管团队校准与共担]",
+            "fr": "flowchart LR\nA[Défi commercial réel] --> B[Apprentissage par l'action] --> C[Calibration exécutive]",
+            "es": "flowchart LR\nA[Desafío comercial real] --> B[Aprendizaje activo] --> C[Calibración ejecutiva]"
+          },
+          "paragraphs": {
+            "en": [
+              "To transform theoretical executive alignment into practical execution, HRDs must deploy action learning workshops centered on real corporate bottlenecks. By forcing leaders from different DISC profiles to co-solve a critical business crisis, silos naturally dissolve under shared accountability.",
+              "During calibration sessions, the HRD acts as a neutral facilitator, ensuring that high-D pushback does not silence high-S cautiousness, creating a balanced and robust decision-making ecosystem."
+            ],
+            "zh": [
+              "为了将理论上的高管对齐转化为实际执行力，HRD 必须部署以真实企业痛点为核心的行动学习训战工坊。通过迫使不同 DISC 风格的领导者共同解决核心业务危机，部门墙在共同担责下自然消融。",
+              "在校准会议中，HRD 充当独立引导者，确保高 D 的强势压制不会压垮高 S 的审慎反馈，从而构建平衡且稳健的决策生态。"
+            ],
+            "fr": [
+              "Pour transformer l'alignement en exécution, les DRH doivent déployer des ateliers d'apprentissage par l'action.",
+              "Le DRH agit en tant que facilitateur neutre lors des sessions de calibration."
+            ],
+            "es": [
+              "Para transformar la alineación en ejecución, los DRH deben desplegar talleres de aprendizaje activo.",
+              "El DRH actúa como facilitador neutral durante las sesiones de calibración."
+            ]
+          },
+          "scriptComparison": {
+            "wrong": {
+              "en": "Let's run a standard team-building seminar this weekend and hope everyone gets along better.",
+              "zh": "我们这周末搞个常规的团队建设拓展培训吧，希望大家以后能处得更好。",
+              "fr": "Organisons un séminaire de team-building ce week-end.",
+              "es": "Organicemos un seminario de team-building este fin de semana."
+            },
+            "right": {
+              "en": "We are launching a 90-day action learning challenge targeting our top cross-departmental bottleneck, leveraging each leader's DISC strengths.",
+              "zh": "我们将启动一项针对核心跨部门瓶颈的 90 天行动学习训战项目，充分发挥每位高管的 DISC 优势解决真实课题。",
+              "fr": "Nous lançons un défi d'apprentissage par l'action de 90 jours ciblant notre principal goulet d'étranglement.",
+              "es": "Lanzamos un desafío de aprendizaje activo de 90 días dirigido a nuestro cuello de botella principal."
+            }
+          },
+          "checklist": {
+            "en": [
+              "Select a high-stakes cross-departmental business problem for the action learning project.",
+              "Form mixed-DISC project teams to ensure cognitive diversity and balanced execution.",
+              "Implement milestone calibration check-ins every 30 days to measure behavioral and strategic alignment."
+            ],
+            "zh": [
+              "为行动学习项目挑选一个高风险、跨部门的真实业务痛点课题。",
+              "组建混合 DISC 风格的项目团队，以确保认知多样性与执行平衡。",
+              "每 30 天实施一次里程碑校准复盘，衡量行为与战略对齐成果。"
+            ],
+            "fr": [
+              "Sélectionner un problème commercial interdépartemental à fort enjeu.",
+              "Former des équipes de projet mixtes DISC.",
+              "Mettre en place des points de contrôle de calibration tous les 30 jours."
+            ],
+            "es": [
+              "Seleccionar un problema comercial interdepartamental de alto riesgo.",
+              "Formar equipos de proyecto con perfiles DISC mixtos.",
+              "Implementar puntos de control de calibración cada 30 días."
+            ]
+          }
+        }
+      ],
+      "publishedAt": "2026-12-11"
+    },
     {
       "slug": "hrd-nine-box-calibration-leniency-bias-3378",
       "category": {
